@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fußball">
+<meta name="theme-color" content="#0b7a4b">
+<meta name="robots" content="noindex">
+<title>Fußball bei WOW, DAZN &amp; Prime</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: eine Spalte wie ein Spieltagsheft — Tage als Abschnitte, gleiche Anstoßzeiten als Block, Zeit links */
+:root {
+  --bg: #f3f5f2; --surface: #ffffff; --fg: #16201b; --muted: #5d6b63; --line: #dfe5df;
+  --accent: #0b7a4b;
+  --bl: #c8102e; --bl2: #1d4fa3; --pokal: #8a6a00; --pl: #5b2a86; --cl: #0d1f6b; --prime: #0a7fb0; --other: #4d5b54;
+  --laliga: #d4561f; --seriea: #0a6e8f; --ligue1: #2f5d1e; --frauen: #a8326e; --dazn: #8a7a00;
+  --el: #a35a00; --ecl: #0f7d66; --wow: #3348c8; --stern: #c99700;
+  --chip-bg: #e7ece7;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1512; --surface: #18211c; --fg: #e8eee9; --muted: #9aa8a0; --line: #26312b;
+  --accent: #3fcf8e; --bl: #ff5a6e; --bl2: #6f9bff; --pokal: #e0b93a; --pl: #b98cf0; --cl: #8fa3ff; --prime: #2ec1f0; --other: #a3b0a9;
+  --laliga: #ff8a5c; --seriea: #4fc3e6; --ligue1: #8fd36b; --frauen: #f27ab4; --dazn: #f2e22c;
+  --el: #f0a64a; --ecl: #4fd1b5; --wow: #9fb3ff; --stern: #f2c94c;
+  --chip-bg:#222d27; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1512; --surface: #18211c; --fg: #e8eee9; --muted: #9aa8a0; --line: #26312b;
+  --accent: #3fcf8e; --bl: #ff5a6e; --bl2: #6f9bff; --pokal: #e0b93a; --pl: #b98cf0; --cl: #8fa3ff; --prime: #2ec1f0; --other: #a3b0a9;
+  --laliga: #ff8a5c; --seriea: #4fc3e6; --ligue1: #8fd36b; --frauen: #f27ab4; --dazn: #f2e22c;
+  --el: #f0a64a; --ecl: #4fd1b5; --wow: #9fb3ff; --stern: #f2c94c;
+  --chip-bg: #222d27; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.4; }
+.wrap { max-width: 640px; margin: 0 auto; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: 2.1rem; letter-spacing: .01em; line-height: 1; margin: 0; text-wrap: balance; }
+.stand { color: var(--muted); font-size: .82rem; }
+.stand.alt { color: var(--bl); font-weight: 600; }
+
+/* Filter: kompakte Knöpfe, die umbrechen — alles auf einen Blick, ohne Seitwärtswischen */
+.filterbereich { margin: 8px 0 14px; display: flex; flex-direction: column; gap: 6px; }
+
+/* Tagesleiste: kleiner Kalender Mo–So, ein Tipp zeigt nur diesen Tag (Springen per Scrollen geht im App-Rahmen nicht) */
+.tagleiste { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 0 0 20px; text-align: center; }
+.tagleiste .wt { font: 600 .66rem var(--body); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+.tz { font: 700 1.05rem var(--display); font-variant-numeric: tabular-nums; height: 34px; display: flex; align-items: center;
+  justify-content: center; border-radius: 8px; position: relative; }
+button.tz { border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; padding: 0;
+  -webkit-tap-highlight-color: transparent; }
+button.tz:active { background: var(--chip-bg); }
+button.tz:focus-visible, .tagwahl button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tz.alt, .tz.frei { color: var(--muted); opacity: .4; }
+.tz.heute { background: var(--accent); border: 1px solid var(--accent); color: var(--surface); opacity: 1; }
+.tz.fav::after { content: ""; position: absolute; top: 4px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--stern); }
+.tz.gewaehlt { box-shadow: 0 0 0 2px var(--fg); }
+.tagwahl { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -8px 0 14px; font-size: .85rem; color: var(--muted); }
+.tagwahl button { font: 600 .85rem var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.filter { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.filter button { font: 500 .78rem var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  border-radius: 999px; padding: 5px 4px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  white-space: nowrap; min-width: 0; overflow: hidden; }
+.filter button[aria-pressed="false"] { opacity: .45; }
+.filter button.meine[aria-pressed="false"] { opacity: 1; }
+.filter button.meine[aria-pressed="true"] { background: var(--stern); border-color: var(--stern); color: #1b1600; font-weight: 600; }
+.filter button:focus-visible, .stern:focus-visible, .wahl button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
+
+section.tag { margin-bottom: 22px; scroll-margin-top: 12px; }
+section.tag h2 { font-family: var(--display); font-weight: 600; font-size: 1.25rem; letter-spacing: .03em; text-transform: uppercase;
+  margin: 0 0 8px; display: flex; align-items: baseline; gap: 10px; }
+section.tag h2 .heute { font: 600 .7rem var(--body); letter-spacing: .08em; color: var(--surface); background: var(--accent);
+  border-radius: 4px; padding: 2px 6px; }
+.liste { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+
+/* Zeitblock: eine Anstoßzeit, darunter alle Spiele dieser Zeit */
+.block { display: grid; grid-template-columns: 4.1rem 1fr; border-top: 1px solid var(--line); }
+.block:first-child { border-top: 0; }
+.zeit { font-family: var(--display); font-weight: 700; font-size: 1.3rem; font-variant-numeric: tabular-nums; line-height: 1.1; padding: 10px 8px 10px 12px; }
+.block.laeuft .zeit { color: var(--accent); }
+.block.vorbei .zeit { opacity: .5; }
+.spiele { min-width: 0; }
+.zeile { display: flex; border-top: 1px solid var(--line); border-left: 4px solid var(--c); }
+.spiele > .zeile:first-child { border-top: 0; }
+.zeile.vorbei { opacity: .5; }
+.zeile.fav { background: color-mix(in srgb, var(--stern) 12%, var(--surface)); }
+.zeile.fav .titel { font-weight: 700; }
+a.ziel { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 10px 4px 10px 12px;
+  color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+a.ziel:active { background: var(--chip-bg); }
+a.ziel:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.titel { font-weight: 600; overflow-wrap: anywhere; }
+.meta { color: var(--muted); font-size: .8rem; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.wb { color: var(--c); font-weight: 600; }
+.anb { font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 4px; padding: 1px 6px;
+  color: var(--a); background: color-mix(in srgb, var(--a) 14%, transparent); }
+.badge { font-size: .68rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; border-radius: 4px; padding: 1px 5px;
+  background: var(--chip-bg); color: var(--muted); }
+.badge.live { background: var(--accent); color: var(--surface); }
+.badge.top { background: var(--stern); color: #1b1600; margin-right: 6px; vertical-align: 2px; }
+.stern { flex: none; width: 44px; border: 0; background: none; color: var(--muted); font-size: 1.3rem; cursor: pointer; padding: 0;
+  -webkit-tap-highlight-color: transparent; }
+.zeile.fav .stern { color: var(--stern); }
+/* Live-Stand rechts in der Zeile: Tore groß, darunter Minute oder „Ende“ */
+.ergebnis { flex: none; min-width: 3.4rem; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 6px 2px; text-align: center; }
+.ergebnis b { font: 700 1.45rem/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.ergebnis small { font-size: .68rem; font-weight: 600; color: var(--muted); margin-top: 3px; white-space: nowrap; }
+.ergebnis.in b, .ergebnis.in small { color: var(--accent); }
+.zeile.vorbei .ergebnis { opacity: 1; }
+.wahl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px 10px; border-left: 4px solid var(--c);
+  background: var(--chip-bg); font-size: .8rem; color: var(--muted); }
+.wahl button { font: 500 .85rem var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+.wahl button[aria-pressed="true"] { border-color: var(--stern); background: color-mix(in srgb, var(--stern) 18%, var(--surface)); font-weight: 600; }
+.leer, .hinweis { color: var(--muted); font-size: .85rem; }
+.hinweis { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 12px; }
+.leer { background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; padding: 14px; }
+@media (prefers-reduced-motion: no-preference) { .zeile { transition: opacity .2s; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>Fußball bei WOW, DAZN &amp; Prime</h1>
+    <div class="stand" id="stand">Programm wird geladen …</div>
+  </header>
+  <div class="filterbereich">
+    <div class="filter" id="filter-anbieter" role="group" aria-label="Anbieter und Lieblingsvereine"></div>
+    <div class="filter" id="filter" role="group" aria-label="Wettbewerbe ein- und ausblenden"></div>
+  </div>
+  <nav class="tagleiste" id="tagleiste" aria-label="Zu einem Tag springen"></nav>
+  <main id="tage">
+    <div class="leer">Hier erscheinen die Fußballspiele, die bei WOW (Sky Sport), DAZN und Prime Video laufen — heute zuerst, dann die nächsten Tage.</div>
+  </main>
+  <p class="hinweis">Bei laufenden Spielen steht der Spielstand rechts in der Zeile, mit Spielminute; er wird jede Minute erneuert, solange die Seite offen ist (Quelle: ESPN; nicht für die Frauen-Bundesliga und die Konferenzen). Ein Tipp auf ein Spiel öffnet die Google-Suche dazu. Der Stern ☆ rechts merkt einen Verein: seine Spiele werden hervorgehoben, und „★ Meine“ zeigt nur sie. Kurznamen oben: 1. BL/2. BL = Bundesliga, CL = Champions League, EL = Europa League, ECL = Conference League, PL = Premier League, EFL = englische Ligen. Große Uhrzeit = Anstoß; der Beginn der Übertragung steht darunter. Bei Re-Live-Sendungen und Spielen ohne bekannten Anstoß gilt der Sendebeginn. Die Samstags-Konferenz und die Sonntagsspiele der Bundesliga laufen live bei DAZN; DAZN zeigt außerdem die Champions League, LaLiga, Serie A, Ligue 1 und die Frauen-Bundesliga. Europa League und Conference League laufen bei WOW. Prime Video zeigt je Champions-League-Spieltag ein Dienstagsspiel; es erscheint hier, sobald Amazon die Partie bekanntgegeben hat. Quellen: wowtv.de/live-sport, dazn.com (Programmkalender), Anstoßzeiten von OpenLigaDB und fixturedownload.com, Prime-Spiele aus der Websuche; täglich mittags aktualisiert.</p>
+</div>
+
+<script>
+(function () {
+  const TZ = "Europe/Berlin";
+  const FARBEN = { "Bundesliga": "--bl", "2. Bundesliga": "--bl2", "DFB-Pokal": "--pokal", "Premier League": "--pl", "Champions League": "--cl",
+    "Europa League": "--el", "Conference League": "--ecl", "LaLiga": "--laliga", "Serie A": "--seriea", "Ligue 1": "--ligue1", "Frauen-Bundesliga": "--frauen" };
+  const REIHE = ["Bundesliga", "2. Bundesliga", "DFB-Pokal", "Champions League", "Europa League", "Conference League", "Premier League", "LaLiga", "Serie A", "Ligue 1", "FA Cup", "Copa del Rey", "Coppa Italia", "Englische Ligen", "Frauen-Bundesliga", "Fußball"];
+  const ANBIETER = { "WOW": "--wow", "DAZN": "--dazn", "Prime Video": "--prime" };
+  // Kurznamen nur für die Filterknöpfe, damit alles in wenige Zeilen passt; in den Spielzeilen steht der volle Name.
+  const KURZ = { "Bundesliga": "1. BL", "2. Bundesliga": "2. BL", "DFB-Pokal": "Pokal", "Champions League": "CL", "Europa League": "EL",
+    "Conference League": "ECL", "Premier League": "PL", "Copa del Rey": "Copa", "Coppa Italia": "Coppa", "Englische Ligen": "EFL",
+    "Frauen-Bundesliga": "Frauen", "Fußball": "Sonst.", "Prime Video": "Prime" };
+  const farbe = w => `var(${FARBEN[w] || "--other"})`;
+  const tagKey = ts => new Intl.DateTimeFormat("sv-SE", { timeZone: TZ }).format(new Date(ts * 1000));
+  const uhr = ts => new Intl.DateTimeFormat("de-DE", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }).format(new Date(ts * 1000));
+  const zp = s => s.anstoss || s.start;
+  const anb = s => s.anbieter || "WOW";
+  const tagName = ts => new Intl.DateTimeFormat("de-DE", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" }).format(new Date(ts * 1000));
+
+  const lesen = k => { try { return new Set(JSON.parse(localStorage.getItem(k) || "[]")); } catch (e) { return new Set(); } };
+  const merken = (k, v) => { try { localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify([...v])); } catch (e) {} };
+  let aus = lesen("wow-aus"), anbAus = lesen("wow-anb-aus"), vereine = lesen("wow-vereine");
+  let nurMeine = false;
+  try { nurMeine = localStorage.getItem("wow-nur-meine") === "1"; } catch (e) {}
+  let daten = null, offen = null, nurTag = null;
+
+  // Vereine: Name -> kennzeichnende Wörter, damit "FC Bayern München" und "Bayern München" dasselbe sind.
+  const FUELL = new Set("fc sv sc vfl vfb tsg rsc afc fsv spvgg bsc ssc cfc borussia eintracht the".split(" "));
+  const kenn = n => n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().split(/[^a-z0-9']+/)
+    .filter(w => w.length >= 3 && !/^\d+$/.test(w) && !FUELL.has(w)).sort().join(" ");
+  const passt = (name, v) => {
+    const a = kenn(name).split(" ").filter(Boolean), b = v.split(" ").filter(Boolean);
+    return a.length > 0 && b.length > 0 && (a.every(x => b.includes(x)) || b.every(x => a.includes(x)));
+  };
+  const meins = name => [...vereine].some(v => passt(name, v));
+  const teams = s => {
+    if (s.konferenz) return null;
+    const p = s.titel.replace(/^Re-live:\s*/i, "").split(",")[0].split(/\s+[-–]\s+/);
+    return p.length === 2 ? p.map(x => x.trim()) : null;
+  };
+  const favSpiel = s => { const t = teams(s); return !!t && t.some(meins); };
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+  function knopf(text, an, klick, farbVar, klasse, lang) {
+    const b = document.createElement("button");
+    b.type = "button";
+    if (lang && lang !== text) { b.title = lang; b.setAttribute("aria-label", lang); }
+    if (klasse) b.className = klasse;
+    if (farbVar) b.style.setProperty("--c", `var(${farbVar})`);
+    b.setAttribute("aria-pressed", an ? "true" : "false");
+    b.innerHTML = (farbVar ? '<span class="dot"></span>' : "") + esc(text);
+    b.addEventListener("click", () => { klick(); filterBauen(); zeichnen(); });
+    return b;
+  }
+
+  function filterBauen() {
+    const fa = document.getElementById("filter-anbieter"), fw = document.getElementById("filter");
+    fa.innerHTML = ""; fw.innerHTML = "";
+    fa.appendChild(knopf("★ Meine", nurMeine, () => { nurMeine = !nurMeine; merken("wow-nur-meine", nurMeine ? "1" : "0"); }, null, "meine", "Nur meine Vereine"));
+    const anbs = new Set(daten.spiele.map(anb));
+    Object.keys(ANBIETER).filter(a => anbs.has(a)).forEach(a =>
+      fa.appendChild(knopf(KURZ[a] || a, !anbAus.has(a), () => { anbAus.has(a) ? anbAus.delete(a) : anbAus.add(a); merken("wow-anb-aus", anbAus); }, ANBIETER[a], null, a)));
+    const wbs = new Set(daten.spiele.map(s => s.wettbewerb));
+    REIHE.concat([...wbs].filter(w => !REIHE.includes(w))).filter(w => wbs.has(w)).forEach(w =>
+      fw.appendChild(knopf(KURZ[w] || w, !aus.has(w), () => { aus.has(w) ? aus.delete(w) : aus.add(w); merken("wow-aus", aus); }, FARBEN[w] || "--other", null, w)));
+  }
+
+  function zeile(s, jetzt) {
+    const i = daten.spiele.indexOf(s);
+    const ende = s.start + (s.dauer || 7200);
+    const ls = live.get(i);
+    const zust = ls && ls.zust === "in" ? "laeuft" : ls && ls.zust === "post" ? "vorbei" : jetzt >= ende ? "vorbei" : jetzt >= s.start ? "laeuft" : "";
+    const t = teams(s), fav = favSpiel(s);
+    const badges = [];
+    if (zust === "laeuft" && !ls) badges.push('<span class="badge live">läuft</span>');
+    if (s.relive) badges.push('<span class="badge">Re-Live</span>');
+    if (s.konferenz) badges.push('<span class="badge">Konferenz</span>');
+    const frage = s.konferenz ? `${s.wettbewerb} Ergebnisse` : s.titel.split(",")[0].replace(/\s+[-–]\s+/, " ");
+    const link = "https://www.google.com/search?q=" + encodeURIComponent(frage);
+    const a = anb(s);
+    // "…, tipico Topspiel der Woche" / "…, Match of the Week": Zusatz aus dem Titel nehmen, goldenes Etikett davor.
+    const TOP = /,\s*(?:[\w-]+\s+)?(?:Topspiel(?: der Woche)?|Match of the Week)\s*$/i;
+    const top = TOP.test(s.titel), anzeige = s.titel.replace(TOP, "");
+    let h = `<div class="zeile ${zust}${fav ? " fav" : ""}" style="--c:${farbe(s.wettbewerb)}">
+      <a class="ziel" href="${esc(link)}" target="_blank" rel="noopener" aria-label="${esc(s.titel)}: Spielstand bei Google">
+        <span class="titel">${top ? '<span class="badge top">Topspiel</span>' : ""}${esc(anzeige)}</span>
+        <span class="meta"><span class="anb" style="--a:var(${ANBIETER[a] || "--other"})">${esc(a)}</span><span class="wb">${esc(s.wettbewerb)}</span>${s.sender && s.sender !== a ? `<span>${esc(s.sender)}</span>` : ""}${s.anstoss && s.anstoss !== s.start ? `<span>Übertragung ab ${uhr(s.start)}</span>` : ""}${badges.join("")}</span>
+      </a>`;
+    if (ls) h += `<div class="ergebnis ${ls.zust}" aria-label="Spielstand ${esc(ls.tore || "")} ${esc(ls.text)}">${ls.tore ? `<b>${esc(ls.tore)}</b>` : ""}<small>${esc(ls.text)}</small></div>`;
+    if (t) h += `<button type="button" class="stern" data-i="${i}" aria-expanded="${offen === i}" aria-label="Verein merken">${fav ? "★" : "☆"}</button>`;
+    h += `</div>`;
+    if (t && offen === i) {
+      h += `<div class="wahl" style="--c:${farbe(s.wettbewerb)}"><span>Verein merken:</span>` +
+        t.map(n => `<button type="button" data-verein="${esc(n)}" aria-pressed="${meins(n)}">${meins(n) ? "★" : "☆"} ${esc(n)}</button>`).join("") + `</div>`;
+    }
+    return { html: h, zust };
+  }
+
+  function zeichnen() {
+    const jetzt = Date.now() / 1000;
+    const heute = tagKey(jetzt);
+    const spiele = daten.spiele.filter(s => !aus.has(s.wettbewerb) && !anbAus.has(anb(s)) && (!nurMeine || favSpiel(s)) && tagKey(zp(s)) >= heute)
+      .sort((a, b) => zp(a) - zp(b) || a.start - b.start);
+    const tage = new Map();
+    spiele.forEach(s => { const k = tagKey(zp(s)); if (!tage.has(k)) tage.set(k, []); tage.get(k).push(s); });
+    const gefiltert = aus.size || anbAus.size || nurMeine;
+    let html = "";
+    if (nurMeine && !vereine.size) {
+      html += `<div class="leer">Noch keine Vereine gemerkt. Tippe bei einem Spiel auf den Stern ☆ und wähle den Verein.</div>`;
+    } else if (!tage.has(heute)) {
+      html += `<section class="tag" id="tag-${heute}"><h2>${esc(tagName(jetzt))} <span class="heute">HEUTE</span></h2><div class="leer">Heute läuft kein Fußball${gefiltert ? " in der gewählten Auswahl" : " bei WOW, DAZN und Prime Video"}.</div></section>`;
+    }
+    if (nurTag && !tage.has(nurTag)) nurTag = null;
+    if (nurTag) html = `<div class="tagwahl"><span>Nur ein Tag gewählt</span><button type="button" id="alleTage">Alle Tage zeigen</button></div>`;
+    for (const [k, liste] of tage) {
+      if (nurTag && k !== nurTag) continue;
+      html += `<section class="tag" id="tag-${k}"><h2>${esc(tagName(zp(liste[0])))}${k === heute ? ' <span class="heute">HEUTE</span>' : ""}</h2><div class="liste">`;
+      const bloecke = new Map();
+      liste.forEach(s => { const u = uhr(zp(s)); if (!bloecke.has(u)) bloecke.set(u, []); bloecke.get(u).push(s); });
+      for (const [u, gruppe] of bloecke) {
+        const z = gruppe.map(s => zeile(s, jetzt));
+        const klasse = z.some(x => x.zust === "laeuft") ? " laeuft" : z.every(x => x.zust === "vorbei") ? " vorbei" : "";
+        html += `<div class="block${klasse}"><div class="zeit">${u}</div><div class="spiele">${z.map(x => x.html).join("")}</div></div>`;
+      }
+      html += `</div></section>`;
+    }
+    if (!spiele.length && gefiltert && !(nurMeine && !vereine.size)) html += `<div class="leer">Nichts in der gewählten Auswahl. Oben einen Filter antippen, um mehr zu zeigen.</div>`;
+    document.getElementById("tage").innerHTML = html;
+    leisteBauen(tage, heute, new Set(spiele.filter(favSpiel).map(s => tagKey(zp(s)))));
+  }
+
+  // Kalender ab dem Montag dieser Woche bis zum Sonntag nach dem letzten Spieltag; Tage ohne Spiel sind blass.
+  function leisteBauen(tage, heute, favTage) {
+    const keys = [...tage.keys()];
+    const tag = k => new Date(k + "T12:00:00Z");
+    const von = tag(heute); von.setUTCDate(von.getUTCDate() - (von.getUTCDay() + 6) % 7);
+    const bis = tag(keys.length ? keys[keys.length - 1] : heute); bis.setUTCDate(bis.getUTCDate() + (7 - bis.getUTCDay()) % 7);
+    let h = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(w => `<span class="wt">${w}</span>`).join("");
+    for (const d = new Date(von); d <= bis; d.setUTCDate(d.getUTCDate() + 1)) {
+      const k = d.toISOString().slice(0, 10), n = d.getUTCDate();
+      const z = n === 1 ? `1.${d.getUTCMonth() + 1}.` : String(n);
+      const kl = (k === heute ? " heute" : "") + (favTage.has(k) ? " fav" : "") + (k === nurTag ? " gewaehlt" : "");
+      if (tage.has(k) || k === heute) h += `<button type="button" class="tz${kl}" data-tag="${k}" aria-label="${esc(tagName(d.getTime() / 1000))}">${z}</button>`;
+      else h += `<span class="tz ${k < heute ? "alt" : "frei"}">${z}</span>`;
+    }
+    document.getElementById("tagleiste").innerHTML = h;
+  }
+
+  document.getElementById("tage").addEventListener("click", ev => {
+    if (ev.target.closest("#alleTage")) { nurTag = null; zeichnen(); return; }
+    const st = ev.target.closest(".stern");
+    if (st) { const i = Number(st.dataset.i); offen = offen === i ? null : i; zeichnen(); return; }
+    const v = ev.target.closest("[data-verein]");
+    if (v) {
+      const n = v.dataset.verein;
+      const treffer = [...vereine].filter(x => passt(n, x));
+      if (treffer.length) treffer.forEach(x => vereine.delete(x)); else if (kenn(n)) vereine.add(kenn(n));
+      merken("wow-vereine", vereine);
+      zeichnen();
+    }
+  });
+
+  document.getElementById("tagleiste").addEventListener("click", ev => {
+    const b = ev.target.closest("[data-tag]");
+    if (!b) return;
+    nurTag = nurTag === b.dataset.tag ? null : b.dataset.tag;
+    zeichnen();
+  });
+
+  function standZeigen() {
+    const el = document.getElementById("stand");
+    const st = daten.stand;
+    const alter = (Date.now() / 1000 - st) / 3600;
+    const txt = new Intl.DateTimeFormat("de-DE", { timeZone: TZ, day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(st * 1000));
+    const letzter = daten.spiele.length ? tagName(Math.max(...daten.spiele.map(zp))) : "";
+    el.textContent = `Stand: ${txt} Uhr` + (letzter ? ` · Programm bis ${letzter}` : "");
+    if (alter > 36) { el.classList.add("alt"); el.textContent += " · seit über einem Tag nicht aktualisiert"; }
+    if (liveZeit) el.textContent += ` · Spielstände ${uhr(liveZeit)} Uhr`;
+    else if (liveFehler) el.textContent += " · Spielstände gerade nicht abrufbar";
+  }
+
+  // ---------- Live-Stände ----------
+  // Quelle: ESPN (öffentliche, inoffizielle Schnittstelle, ohne Anmeldung). Abgefragt wird nur, solange heute ein Spiel
+  // läuft oder gerade gelaufen ist, und nur die Ligen dieser Spiele; beendete Spiele werden nicht erneut abgefragt.
+  const LIGEN = { "Bundesliga": ["ger.1"], "2. Bundesliga": ["ger.2"], "DFB-Pokal": ["ger.dfb_pokal"], "Champions League": ["uefa.champions"],
+    "Europa League": ["uefa.europa"], "Conference League": ["uefa.europa.conf"], "Premier League": ["eng.1"], "LaLiga": ["esp.1"],
+    "Serie A": ["ita.1"], "Ligue 1": ["fra.1"], "FA Cup": ["eng.fa"], "Copa del Rey": ["esp.copa_del_rey"], "Coppa Italia": ["ita.coppa_italia"],
+    "Englische Ligen": ["eng.2", "eng.3", "eng.4", "eng.league_cup"] };
+  // Deutsche Namen in den Programmtiteln -> Schreibweise bei ESPN
+  const ALIAS = { muenchen: "munich", munchen: "munich", koln: "cologne", mailand: "milan", neapel: "napoli", rom: "roma", turin: "torino",
+    florenz: "fiorentina", genua: "genoa", lissabon: "lisbon", kopenhagen: "kobenhavn", prag: "prague", belgrad: "belgrade", athen: "athens",
+    bilbao: "athletic", glasgow: "celtic", sevilla: "sevilla", brugge: "brugge", brugges: "brugge", eindhoven: "psv", gladbach: "monchengladbach" };
+  const LFUELL = new Set("fc sv sc vfl vfb tsg rsc afc fsv spvgg bsc ssc cfc borussia eintracht the city united real club".split(" "));
+  const lnorm = n => n.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ø/g, "o").toLowerCase().split(/[^a-z0-9]+/)
+    .filter(w => w.length >= 3 && !/^\d+$/.test(w) && !LFUELL.has(w)).map(w => ALIAS[w] || w);
+  const lgleich = (a, b) => { const A = lnorm(a), B = lnorm(b);
+    return A.some(x => B.some(y => x === y || (Math.min(x.length, y.length) >= 5 && (x.startsWith(y) || y.startsWith(x))))); };
+  const live = new Map();          // Index in daten.spiele -> { tore, text, zust }
+  let liveZeit = null, liveFehler = false, laufend = false;
+
+  function statusText(st) {
+    const n = st.type.name || "";
+    if (/POSTPONED|CANCELED|ABANDONED|SUSPENDED/.test(n)) return "abgesagt";
+    if (st.type.state === "post") return /AET/.test(n) ? "Ende n. V." : /PEN/.test(n) ? "Ende i. E." : "Ende";
+    if (/HALFTIME/.test(n)) return "Halbzeit";
+    if (/SHOOTOUT/.test(n)) return "Elfmeter";
+    return st.displayClock || st.type.shortDetail || "läuft";
+  }
+
+  function zuordnen(s, events) {
+    const t = teams(s);
+    if (!t) return null;
+    let best = null;
+    for (const ev of events) {
+      const ts = Date.parse(ev.date) / 1000;
+      if (Math.abs(ts - zp(s)) > 3 * 3600) continue;
+      const c = ev.competitions && ev.competitions[0];
+      if (!c) continue;
+      const heim = c.competitors.find(x => x.homeAway === "home"), gast = c.competitors.find(x => x.homeAway === "away");
+      if (!heim || !gast) continue;
+      const nh = [heim.team.displayName, heim.team.shortDisplayName].join(" "), ng = [gast.team.displayName, gast.team.shortDisplayName].join(" ");
+      const gerade = lgleich(t[0], nh) + lgleich(t[1], ng), gedreht = lgleich(t[0], ng) + lgleich(t[1], nh);
+      const p = Math.max(gerade, gedreht);
+      if (!p) continue;
+      const abstand = Math.abs(ts - zp(s));
+      if (!best || p > best.p || (p === best.p && abstand < best.abstand)) best = { p, abstand, ev, heim, gast, dreh: gedreht > gerade };
+    }
+    if (!best) return null;
+    const st = best.ev.status, zust = st.type.state;
+    const text = statusText(st);
+    if (zust === "pre" && text !== "abgesagt") return null;
+    let tore = null;
+    if (text !== "abgesagt") {
+      const a = best.dreh ? best.gast : best.heim, b = best.dreh ? best.heim : best.gast;
+      tore = `${a.score ?? "–"}:${b.score ?? "–"}`;
+      if (/i\. E\./.test(text) && a.shootoutScore != null) tore += ` (${a.shootoutScore}:${b.shootoutScore})`;
+    }
+    return { tore, text, zust: text === "abgesagt" ? "post" : zust };
+  }
+
+  async function liveHolen() {
+    if (laufend || !daten || document.hidden) return;
+    const jetzt = Date.now() / 1000, heute = tagKey(jetzt);
+    // Spiele von heute, die angepfiffen sind (15 Minuten Vorlauf) und noch kein Endergebnis haben
+    const offen = daten.spiele.map((s, i) => ({ s, i })).filter(({ s, i }) => LIGEN[s.wettbewerb] && !s.konferenz && !s.relive && teams(s)
+      && tagKey(zp(s)) === heute && zp(s) - 900 <= jetzt && zp(s) + 5 * 3600 >= jetzt && !(live.get(i) && live.get(i).zust === "post"));
+    if (!offen.length) return;
+    laufend = true;
+    const ligen = [...new Set(offen.flatMap(({ s }) => LIGEN[s.wettbewerb]))];
+    const datum = heute.replace(/-/g, "");
+    let ok = 0;
+    const events = {};
+    await Promise.all(ligen.map(l => fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${l}/scoreboard?dates=${datum}`, { cache: "no-store" })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(j => { events[l] = j.events || []; ok++; })
+      .catch(() => {})));
+    laufend = false;
+    liveFehler = ok === 0;
+    if (ok) liveZeit = Date.now() / 1000;
+    for (const { s, i } of offen) {
+      const evs = LIGEN[s.wettbewerb].flatMap(l => events[l] || []);
+      const r = zuordnen(s, evs);
+      if (r) live.set(i, r);
+    }
+    standZeigen(); zeichnen();
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) liveHolen(); });
+
+  fetch("spiele.json", { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => {
+      daten = d;
+      daten.spiele = daten.spiele.filter(s => s.titel && s.titel.trim());
+      filterBauen(); standZeigen(); zeichnen();
+      liveHolen();
+      setInterval(() => { zeichnen(); liveHolen(); }, 60000);
+    })
+    .catch(() => { document.getElementById("stand").textContent = "Das Programm konnte nicht geladen werden. Bitte später neu öffnen."; });
+})();
+</script>
+
+</body></html></body></html>
