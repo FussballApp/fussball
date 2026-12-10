@@ -235,6 +235,33 @@ def prime_laden(pfad, fehler):
             fehler.append(f"prime.json {p}: {ex}")
     return out
 
+# ---------- 1. FC Bocholt (Regionalliga West, DFB-Datencenter) ----------
+def bocholt_laden(fehler):
+    """Alle Ligaspiele der laufenden Saison von der Mannschaftsseite des DFB-Datencenters:
+    {"start", "heim", "gast", "tore" ("2:1" oder None), "hinweis" ("verlegt"/"abgesagt"/""), "link"}."""
+    j = saison(time.time())
+    url = f"https://datencenter.dfb.de/de/competitions/regionalliga-west/seasons/{j}-{j + 1}/teams/1-fc-bocholt"
+    try:
+        h = holen(url)
+    except Exception as ex:
+        fehler.append(f"Bocholt: {ex}"); return []
+    out = []
+    for z in h.split('class="c-MatchTable-row"')[1:]:
+        z = re.sub(r"<svg.*?</svg>", "", z, flags=re.S)
+        # "Samstag, 21.11.2026 14:00 Uhr"; bei verlegten Spielen fehlt die Uhrzeit
+        d = re.search(r"(\d{2})\.(\d{2})\.(\d{4})(?:\s+(\d{1,2}:\d{2}))?", z)
+        teams_ = re.findall(r'c-MatchTable-team--(?:home|away)".*?<a [^>]*>([^<]+)</a>', z, re.S)
+        sc = re.search(r'c-MatchTable-score">\s*<a href="([^"]+)">(.*?)</a>', z, re.S)
+        if not (d and len(teams_) == 2 and sc): continue
+        roh = re.sub(r"<[^>]+>|\s+", "", sc.group(2))
+        m = re.match(r"(\d+):(\d+)", roh)
+        hinweis = "verlegt" if re.search(r"verl\.|verlegt|moved", z, re.I) else "abgesagt" if re.search(r"abges|abgesagt|cancel", z, re.I) else ""
+        out.append({"start": berlin(f"{d.group(3)}-{d.group(2)}-{d.group(1)}", d.group(4) or "12:00"), "uhrzeit": bool(d.group(4)),
+                    "heim": re.sub(r"\s+", " ", teams_[0]).strip(), "gast": re.sub(r"\s+", " ", teams_[1]).strip(),
+                    "tore": f"{m.group(1)}:{m.group(2)}" if m and not hinweis else None, "hinweis": hinweis, "link": sc.group(1)})
+    if not out: fehler.append("Bocholt: keine Spiele gefunden")
+    return sorted(out, key=lambda s: s["start"])
+
 def main(ziel, prime=None):
     roh, fehler = [], []
     for slug in SEITEN:
@@ -288,13 +315,14 @@ def main(ziel, prime=None):
         if s["anstoss"] is None and not s["relive"] and s["wettbewerb"] in quelle: ohne += 1
     if prime: spiele += prime_laden(prime, fehler)
     spiele.sort(key=lambda s: (s["anstoss"] or s["start"], s["start"]))
+    bocholt = bocholt_laden(fehler)
     daten = {"stand": int(time.time()),
-             "quelle": "wowtv.de/live-sport; dazn.com (Programmkalender); Anstoss: openligadb.de, fixturedownload.com; Prime Video: Websuche",
-             "fehler": fehler, "spiele": spiele}
+             "quelle": "wowtv.de/live-sport; dazn.com (Programmkalender); Anstoss: openligadb.de, fixturedownload.com; Prime Video: Websuche; 1. FC Bocholt: datencenter.dfb.de",
+             "fehler": fehler, "spiele": spiele, "bocholt": bocholt}
     with open(ziel, "w", encoding="utf-8") as f: json.dump(daten, f, ensure_ascii=False, indent=0)
     mit = sum(1 for s in spiele if s["anstoss"])
     np = sum(1 for s in spiele if s["anbieter"] == "Prime Video")
-    print(f"{len(spiele) - len(dazn) - np} Sendungen WOW, {len(dazn)} DAZN, {np} Prime Video, {mit} mit Anstoss, {ohne} ohne Zuordnung, "
+    print(f"{len(spiele) - len(dazn) - np} Sendungen WOW, {len(dazn)} DAZN, {np} Prime Video, {mit} mit Anstoss, {ohne} ohne Zuordnung, {len(bocholt)} Bocholt-Spiele, "
           f"{len(fehler)} Fehler, bis {datetime.datetime.fromtimestamp(spiele[-1]['start']):%d.%m.%Y}")
 
 if __name__ == "__main__":
