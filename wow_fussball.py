@@ -316,6 +316,14 @@ def main(ziel, prime=None):
     if prime: spiele += prime_laden(prime, fehler)
     spiele.sort(key=lambda s: (s["anstoss"] or s["start"], s["start"]))
     bocholt = bocholt_laden(fehler)
+    if not bocholt:
+        # DFB-Datencenter nicht erreichbar: letzte bekannte Bocholt-Spiele aus der spiele.json neben dem Skript behalten
+        try:
+            import os
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "spiele.json"), encoding="utf-8") as f:
+                bocholt = json.load(f).get("bocholt", [])
+        except Exception:
+            pass
     daten = {"stand": int(time.time()),
              "quelle": "wowtv.de/live-sport; dazn.com (Programmkalender); Anstoss: openligadb.de, fixturedownload.com; Prime Video: Websuche; 1. FC Bocholt: datencenter.dfb.de",
              "fehler": fehler, "spiele": spiele, "bocholt": bocholt}
