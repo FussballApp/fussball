@@ -140,7 +140,7 @@ a.ziel:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   <main id="tage">
     <div class="leer">Hier erscheinen die Fußballspiele, die bei WOW (Sky Sport), DAZN und Prime Video laufen — heute zuerst, dann die nächsten Tage.</div>
   </main>
-  <p class="hinweis">Bei laufenden Spielen steht der Spielstand rechts in der Zeile, mit Spielminute; er wird jede Minute erneuert, solange die Seite offen ist (Quelle: ESPN; nicht für die Frauen-Bundesliga und die Konferenzen). Ein Tipp auf ein Spiel öffnet die Google-Suche dazu. Der Stern ☆ rechts merkt einen Verein: seine Spiele werden hervorgehoben, und „★ Meine“ zeigt nur sie. Kurznamen oben: 1. BL/2. BL = Bundesliga, CL = Champions League, EL = Europa League, ECL = Conference League, PL = Premier League, EFL = englische Ligen. Große Uhrzeit = Anstoß; der Beginn der Übertragung steht darunter. Bei Re-Live-Sendungen und Spielen ohne bekannten Anstoß gilt der Sendebeginn. Die Samstags-Konferenz und die Sonntagsspiele der Bundesliga laufen live bei DAZN; DAZN zeigt außerdem die Champions League, LaLiga, Serie A, Ligue 1 und die Frauen-Bundesliga. Europa League und Conference League laufen bei WOW. Prime Video zeigt je Champions-League-Spieltag ein Dienstagsspiel; es erscheint hier, sobald Amazon die Partie bekanntgegeben hat. Quellen: wowtv.de/live-sport, dazn.com (Programmkalender), Anstoßzeiten von OpenLigaDB und fixturedownload.com, Prime-Spiele aus der Websuche; täglich mittags aktualisiert.</p>
+  <p class="hinweis">Bei laufenden Spielen steht der Spielstand rechts in der Zeile, mit Spielminute; er wird alle 10 Sekunden erneuert, solange die Seite offen ist (Quelle: ESPN; nicht für die Frauen-Bundesliga und die Konferenzen). Ein Tipp auf ein Spiel öffnet die Google-Suche dazu. Der Stern ☆ rechts merkt einen Verein: seine Spiele werden hervorgehoben, und „★ Meine“ zeigt nur sie. Kurznamen oben: 1. BL/2. BL = Bundesliga, CL = Champions League, EL = Europa League, ECL = Conference League, PL = Premier League, EFL = englische Ligen. Große Uhrzeit = Anstoß; der Beginn der Übertragung steht darunter. Bei Re-Live-Sendungen und Spielen ohne bekannten Anstoß gilt der Sendebeginn. Die Samstags-Konferenz und die Sonntagsspiele der Bundesliga laufen live bei DAZN; DAZN zeigt außerdem die Champions League, LaLiga, Serie A, Ligue 1 und die Frauen-Bundesliga. Europa League und Conference League laufen bei WOW. Prime Video zeigt je Champions-League-Spieltag ein Dienstagsspiel; es erscheint hier, sobald Amazon die Partie bekanntgegeben hat. Quellen: wowtv.de/live-sport, dazn.com (Programmkalender), Anstoßzeiten von OpenLigaDB und fixturedownload.com, Prime-Spiele aus der Websuche; täglich mittags aktualisiert.</p>
 </div>
 
 <script>
@@ -418,7 +418,8 @@ a.ziel:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
       daten.spiele = daten.spiele.filter(s => s.titel && s.titel.trim());
       filterBauen(); standZeigen(); zeichnen();
       liveHolen();
-      setInterval(() => { zeichnen(); liveHolen(); }, 60000);
+      setInterval(zeichnen, 60000);
+      setInterval(liveHolen, 10000);   // Spielstände alle 10 Sekunden (nur wenn heute ein Spiel läuft)
     })
     .catch(() => { document.getElementById("stand").textContent = "Das Programm konnte nicht geladen werden. Bitte später neu öffnen."; });
 })();
