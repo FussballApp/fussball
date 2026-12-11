@@ -1,107 +1,8 @@
 {
-"stand": 1796900879,
+"stand": 1796987287,
 "quelle": "wowtv.de/live-sport; dazn.com (Programmkalender); Anstoss: openligadb.de, fixturedownload.com; Prime Video: Websuche; 1. FC Bocholt: datencenter.dfb.de",
 "fehler": [],
 "spiele": [
-{
-"start": 1796924100,
-"dauer": 8100,
-"wettbewerb": "Europa League",
-"titel": "RSC Anderlecht - 1899 Hoffenheim, Ligaphase, 6. Spieltag",
-"sender": "Sky Sport 1",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1796924700
-},
-{
-"start": 1796924100,
-"dauer": 8100,
-"wettbewerb": "Conference League",
-"titel": "SC Freiburg - Panathinaikos Athen, Ligaphase, 5. Spieltag",
-"sender": "Sky Sport 2",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1796924700
-},
-{
-"start": 1796924100,
-"dauer": 8100,
-"wettbewerb": "Europa League",
-"titel": "Olympique Marseille - Celta Vigo, Ligaphase, 6. Spieltag",
-"sender": "Sky Sport 3",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1796924700
-},
-{
-"start": 1796924100,
-"dauer": 8100,
-"wettbewerb": "Europa League",
-"titel": "Jagiellonia Bialystok - Crystal Palace, Ligaphase, 6. Spieltag",
-"sender": "Sky Sport 4",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1796924700
-},
-{
-"start": 1796930100,
-"dauer": 11700,
-"wettbewerb": "Europa League",
-"titel": "FC Salzburg - Sparta Prag, Ligaphase, 6. Spieltag",
-"sender": "Sky Sport 5",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1796932800
-},
-{
-"start": 1796932200,
-"dauer": 8100,
-"wettbewerb": "Europa League",
-"titel": "Bayer 04 Leverkusen - Besiktas Istanbul",
-"sender": "Sky Sport 1",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1796932800
-},
-{
-"start": 1796932200,
-"dauer": 9600,
-"wettbewerb": "Conference League",
-"titel": "Brighton & Hove Albion - AS Monaco, Ligaphase, 5. Spieltag",
-"sender": "Sky Sport 2",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1796932800
-},
-{
-"start": 1796932200,
-"dauer": 9600,
-"wettbewerb": "Europa League",
-"titel": "AC Mailand - AFC Sunderland, Ligaphase, 6. Spieltag",
-"sender": "Sky Sport 3",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1796932800
-},
-{
-"start": 1796932200,
-"dauer": 9600,
-"wettbewerb": "Europa League",
-"titel": "Olympique Lyon - Union Saint-Gilloise, Ligaphase, 6. Spieltag",
-"sender": "Sky Sport 4",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1796932800
-},
 {
 "start": 1797008400,
 "dauer": 9000,
@@ -435,6 +336,17 @@
 {
 "start": 1797104700,
 "dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Como - Bologna",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1797104700,
+"dauer": 0,
 "wettbewerb": "Ligue 1",
 "titel": "Nizza - Lens",
 "sender": "DAZN",
@@ -448,17 +360,6 @@
 "dauer": 0,
 "wettbewerb": "Ligue 1",
 "titel": "Angers - Straßburg",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797104700,
-"dauer": 0,
-"wettbewerb": "Serie A",
-"titel": "Como - Bologna",
 "sender": "DAZN",
 "anbieter": "DAZN",
 "relive": false,
@@ -1261,7 +1162,7 @@
 "start": 1797709500,
 "dauer": 0,
 "wettbewerb": "Serie A",
-"titel": "Roma - Juventus",
+"titel": "AS Rom - Juventus",
 "sender": "DAZN",
 "anbieter": "DAZN",
 "relive": false,
