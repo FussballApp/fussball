@@ -1,327 +1,8 @@
 {
-"stand": 1797073679,
-"quelle": "wowtv.de/live-sport; dazn.com (Programmkalender); Anstoss: openligadb.de, fixturedownload.com; Prime Video: Websuche; 1. FC Bocholt: datencenter.dfb.de",
+"stand": 1797160084,
+"quelle": "wowtv.de/live-sport; dazn.com (Programmkalender); Anstoss: openligadb.de, fixturedownload.com; Prime Video: Websuche; 1. FC Bocholt, Fortuna Duesseldorf: datencenter.dfb.de",
 "fehler": [],
 "spiele": [
-{
-"start": 1797073200,
-"dauer": 9000,
-"wettbewerb": "Frauen-Bundesliga",
-"titel": "SV Werder Bremen - Eintracht Frankfurt",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797075000,
-"dauer": 9000,
-"wettbewerb": "Fußball",
-"titel": "Samstags-Konferenz, 15. Spieltag",
-"sender": "Sky Sport Bundesliga 7",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": true,
-"anstoss": null
-},
-{
-"start": 1797075000,
-"dauer": 9000,
-"wettbewerb": "2. Bundesliga",
-"titel": "Eintracht Braunschweig - Karlsruher SC",
-"sender": "Sky Sport Bundesliga 5",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797076800
-},
-{
-"start": 1797075000,
-"dauer": 9000,
-"wettbewerb": "2. Bundesliga",
-"titel": "Hertha BSC - SV Darmstadt 98",
-"sender": "Sky Sport Bundesliga 3",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797076800
-},
-{
-"start": 1797075000,
-"dauer": 9000,
-"wettbewerb": "2. Bundesliga",
-"titel": "Holstein Kiel - Hannover 96",
-"sender": "Sky Sport Bundesliga 4",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797076800
-},
-{
-"start": 1797078300,
-"dauer": 8700,
-"wettbewerb": "Englische Ligen",
-"titel": "Stoke City - West Bromwich Albion",
-"sender": "Sky Sport Premier League",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797080400,
-"dauer": 0,
-"wettbewerb": "Frauen-Bundesliga",
-"titel": "TSG Hoffenheim - Hamburger SV",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797080400,
-"dauer": 0,
-"wettbewerb": "LaLiga",
-"titel": "Levante - Alaves",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797084000,
-"dauer": 0,
-"wettbewerb": "Serie A",
-"titel": "Cagliari - Venedig",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797080400,
-"dauer": 13500,
-"wettbewerb": "Bundesliga",
-"titel": "Borussia Dortmund - FC Augsburg",
-"sender": "Sky Sport Bundesliga 1",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797085800
-},
-{
-"start": 1797080400,
-"dauer": 0,
-"wettbewerb": "Bundesliga",
-"titel": "Bundesliga-Konferenz | 13. Spieltag",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": true,
-"anstoss": 1797085800
-},
-{
-"start": 1797084000,
-"dauer": 9000,
-"wettbewerb": "Bundesliga",
-"titel": "1. FC Köln - RB Leipzig",
-"sender": "Sky Sport Bundesliga 2",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797085800
-},
-{
-"start": 1797084000,
-"dauer": 9900,
-"wettbewerb": "Bundesliga",
-"titel": "SC Paderborn 07 - SV Elversberg",
-"sender": "Sky Sport Bundesliga 3",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797085800
-},
-{
-"start": 1797084000,
-"dauer": 9900,
-"wettbewerb": "Bundesliga",
-"titel": "VfB Stuttgart - 1. FC Union Berlin",
-"sender": "Sky Sport Bundesliga 4",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797085800
-},
-{
-"start": 1797087000,
-"dauer": 9000,
-"wettbewerb": "Premier League",
-"titel": "FC Liverpool - Leeds United",
-"sender": "Sky Sport Premier League",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797087600
-},
-{
-"start": 1797087000,
-"dauer": 7800,
-"wettbewerb": "Premier League",
-"titel": "FC Fulham - FC Brentford",
-"sender": "Sky Sport Mix",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797087600
-},
-{
-"start": 1797088500,
-"dauer": 0,
-"wettbewerb": "LaLiga",
-"titel": "Villarreal - Vallecano",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797092100,
-"dauer": 0,
-"wettbewerb": "Ligue 1",
-"titel": "PSG - Paris FC",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797094800,
-"dauer": 0,
-"wettbewerb": "Serie A",
-"titel": "Lecce - Sassuolo",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797093000,
-"dauer": 13500,
-"wettbewerb": "Bundesliga",
-"titel": "Borussia M'gladbach - Eintracht Frankfurt, tipico Topspiel der Woche",
-"sender": "Sky Sport Bundesliga",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797096600
-},
-{
-"start": 1797096600,
-"dauer": 7200,
-"wettbewerb": "Premier League",
-"titel": "Manchester City - FC Chelsea",
-"sender": "Sky Sport Premier League",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797096600
-},
-{
-"start": 1797096600,
-"dauer": 0,
-"wettbewerb": "LaLiga",
-"titel": "Malaga - FC Barcelona",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797102000,
-"dauer": 10800,
-"wettbewerb": "2. Bundesliga",
-"titel": "Dynamo Dresden - Energie Cottbus, tipico Topspiel der Woche",
-"sender": "Sky Sport Bundesliga 2",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797103800
-},
-{
-"start": 1797104700,
-"dauer": 0,
-"wettbewerb": "Serie A",
-"titel": "Como - Bologna",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797104700,
-"dauer": 0,
-"wettbewerb": "Ligue 1",
-"titel": "Nizza - Lens",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797104700,
-"dauer": 0,
-"wettbewerb": "Ligue 1",
-"titel": "Angers - Straßburg",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797104700,
-"dauer": 0,
-"wettbewerb": "Ligue 1",
-"titel": "Le Havre - Le Mans",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797104700,
-"dauer": 0,
-"wettbewerb": "Ligue 1",
-"titel": "Brest - Troyes",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797105600,
-"dauer": 0,
-"wettbewerb": "LaLiga",
-"titel": "Real Betis - Santander",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
 {
 "start": 1797161400,
 "dauer": 0,
@@ -1454,6 +1135,83 @@
 "relive": false,
 "konferenz": false,
 "anstoss": 1798297200
+},
+{
+"start": 1798305600,
+"dauer": 7800,
+"wettbewerb": "Premier League",
+"titel": "Hull City - FC Liverpool",
+"sender": "Sky Sport Premier League",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1798306200
+},
+{
+"start": 1798313400,
+"dauer": 9000,
+"wettbewerb": "Premier League",
+"titel": "Newcastle United - Manchester City, Match of the Week",
+"sender": "Sky Sport Premier League",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1798315200
+},
+{
+"start": 1798379400,
+"dauer": 7800,
+"wettbewerb": "Premier League",
+"titel": "Coventry City - FC Chelsea",
+"sender": "Sky Sport Premier League",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1798380000
+},
+{
+"start": 1798889400,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Cagliari - CFC Genua",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1798898400,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "FC Turin - Venedig",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1798909200,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "AS Rom - Frosinone",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1798919100,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Monza - Milan",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
 }
 ],
 "bocholt": [
@@ -1464,7 +1222,8 @@
 "gast": "1. FC Bocholt",
 "tore": "0:0",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/1-spieltag/vfb-03-hilden-1-fc-bocholt-2425378"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/1-spieltag/vfb-03-hilden-1-fc-bocholt-2425378",
+"liga": "Regionalliga West"
 },
 {
 "start": 1786190400,
@@ -1473,7 +1232,8 @@
 "gast": "FC Schalke 04 II",
 "tore": "4:5",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/2-spieltag/1-fc-bocholt-fc-schalke-04-ii-2425386"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/2-spieltag/1-fc-bocholt-fc-schalke-04-ii-2425386",
+"liga": "Regionalliga West"
 },
 {
 "start": 1786795200,
@@ -1482,7 +1242,8 @@
 "gast": "1. FC Bocholt",
 "tore": "2:3",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/3-spieltag/borussia-moenchengladbach-ii-1-fc-bocholt-2425396"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/3-spieltag/borussia-moenchengladbach-ii-1-fc-bocholt-2425396",
+"liga": "Regionalliga West"
 },
 {
 "start": 1787400000,
@@ -1491,7 +1252,8 @@
 "gast": "SV Rödinghausen",
 "tore": "2:2",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/4-spieltag/1-fc-bocholt-sv-roedinghausen-2425407"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/4-spieltag/1-fc-bocholt-sv-roedinghausen-2425407",
+"liga": "Regionalliga West"
 },
 {
 "start": 1788004800,
@@ -1500,7 +1262,8 @@
 "gast": "1. FC Bocholt",
 "tore": "2:4",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/5-spieltag/sc-paderborn-07-ii-1-fc-bocholt-2425416"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/5-spieltag/sc-paderborn-07-ii-1-fc-bocholt-2425416",
+"liga": "Regionalliga West"
 },
 {
 "start": 1788283800,
@@ -1509,7 +1272,8 @@
 "gast": "Bonner SC",
 "tore": "2:2",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/6-spieltag/1-fc-bocholt-bonner-sc-2425425"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/6-spieltag/1-fc-bocholt-bonner-sc-2425425",
+"liga": "Regionalliga West"
 },
 {
 "start": 1788609600,
@@ -1518,7 +1282,8 @@
 "gast": "Sportfreunde Siegen",
 "tore": "1:3",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/7-spieltag/1-fc-bocholt-sportfreunde-siegen-2425434"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/7-spieltag/1-fc-bocholt-sportfreunde-siegen-2425434",
+"liga": "Regionalliga West"
 },
 {
 "start": 1789214400,
@@ -1527,7 +1292,8 @@
 "gast": "1. FC Bocholt",
 "tore": "1:1",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/8-spieltag/sg-wattenscheid-09-1-fc-bocholt-2425443"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/8-spieltag/sg-wattenscheid-09-1-fc-bocholt-2425443",
+"liga": "Regionalliga West"
 },
 {
 "start": 1789819200,
@@ -1536,7 +1302,8 @@
 "gast": "SC Wiedenbrück",
 "tore": "2:1",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/9-spieltag/1-fc-bocholt-sc-wiedenbrueck-2425449"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/9-spieltag/1-fc-bocholt-sc-wiedenbrueck-2425449",
+"liga": "Regionalliga West"
 },
 {
 "start": 1790424000,
@@ -1545,7 +1312,8 @@
 "gast": "1. FC Bocholt",
 "tore": "4:2",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/10-spieltag/borussia-dortmund-ii-1-fc-bocholt-2425465"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/10-spieltag/borussia-dortmund-ii-1-fc-bocholt-2425465",
+"liga": "Regionalliga West"
 },
 {
 "start": 1791028800,
@@ -1554,7 +1322,8 @@
 "gast": "FC Gütersloh",
 "tore": "3:4",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/11-spieltag/1-fc-bocholt-fc-guetersloh-2425467"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/11-spieltag/1-fc-bocholt-fc-guetersloh-2425467",
+"liga": "Regionalliga West"
 },
 {
 "start": 1791633600,
@@ -1563,7 +1332,8 @@
 "gast": "1. FC Bocholt",
 "tore": "3:1",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/12-spieltag/rot-weiss-oberhausen-1-fc-bocholt-2425484"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/12-spieltag/rot-weiss-oberhausen-1-fc-bocholt-2425484",
+"liga": "Regionalliga West"
 },
 {
 "start": 1792238400,
@@ -1572,7 +1342,8 @@
 "gast": "Sportfreunde Lotte",
 "tore": "1:0",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/13-spieltag/1-fc-bocholt-sportfreunde-lotte-2425485"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/13-spieltag/1-fc-bocholt-sportfreunde-lotte-2425485",
+"liga": "Regionalliga West"
 },
 {
 "start": 1792843200,
@@ -1581,7 +1352,8 @@
 "gast": "1. FC Bocholt",
 "tore": "3:3",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/14-spieltag/vfl-bochum-ii-1-fc-bocholt-2425497"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/14-spieltag/vfl-bochum-ii-1-fc-bocholt-2425497",
+"liga": "Regionalliga West"
 },
 {
 "start": 1793552400,
@@ -1590,7 +1362,8 @@
 "gast": "1. FC Köln II",
 "tore": "2:2",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/15-spieltag/1-fc-bocholt-1-fc-koeln-ii-2425503"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/15-spieltag/1-fc-bocholt-1-fc-koeln-ii-2425503",
+"liga": "Regionalliga West"
 },
 {
 "start": 1794056400,
@@ -1599,7 +1372,8 @@
 "gast": "1. FC Bocholt",
 "tore": "4:5",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/16-spieltag/sv-bergisch-gladbach-09-1-fc-bocholt-2425516"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/16-spieltag/sv-bergisch-gladbach-09-1-fc-bocholt-2425516",
+"liga": "Regionalliga West"
 },
 {
 "start": 1795266000,
@@ -1608,7 +1382,8 @@
 "gast": "SV Westfalia Rhynern",
 "tore": "0:0",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/17-spieltag/1-fc-bocholt-sv-westfalia-rhynern-2425524"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/17-spieltag/1-fc-bocholt-sv-westfalia-rhynern-2425524",
+"liga": "Regionalliga West"
 },
 {
 "start": 1795863600,
@@ -1617,7 +1392,8 @@
 "gast": "VfB 03 Hilden",
 "tore": null,
 "hinweis": "verlegt",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/18-spieltag/1-fc-bocholt-vfb-03-hilden-2425536"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/18-spieltag/1-fc-bocholt-vfb-03-hilden-2425536",
+"liga": "Regionalliga West"
 },
 {
 "start": 1796409000,
@@ -1626,16 +1402,18 @@
 "gast": "1. FC Bocholt",
 "tore": "2:2",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/19-spieltag/fc-schalke-04-ii-1-fc-bocholt-2425539"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/19-spieltag/fc-schalke-04-ii-1-fc-bocholt-2425539",
+"liga": "Regionalliga West"
 },
 {
 "start": 1797080400,
 "uhrzeit": true,
 "heim": "1. FC Bocholt",
 "gast": "Borussia Mönchengladbach II",
-"tore": null,
+"tore": "0:1",
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/20-spieltag/1-fc-bocholt-borussia-moenchengladbach-ii-2425549"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/20-spieltag/1-fc-bocholt-borussia-moenchengladbach-ii-2425549",
+"liga": "Regionalliga West"
 },
 {
 "start": 1802523600,
@@ -1644,7 +1422,8 @@
 "gast": "1. FC Bocholt",
 "tore": null,
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/21-spieltag/sv-roedinghausen-1-fc-bocholt-2425562"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/21-spieltag/sv-roedinghausen-1-fc-bocholt-2425562",
+"liga": "Regionalliga West"
 },
 {
 "start": 1803128400,
@@ -1653,7 +1432,8 @@
 "gast": "SC Paderborn 07 II",
 "tore": null,
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/22-spieltag/1-fc-bocholt-sc-paderborn-07-ii-2425569"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/22-spieltag/1-fc-bocholt-sc-paderborn-07-ii-2425569",
+"liga": "Regionalliga West"
 },
 {
 "start": 1803733200,
@@ -1662,7 +1442,8 @@
 "gast": "1. FC Bocholt",
 "tore": null,
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/23-spieltag/bonner-sc-1-fc-bocholt-2425580"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/23-spieltag/bonner-sc-1-fc-bocholt-2425580",
+"liga": "Regionalliga West"
 },
 {
 "start": 1804338000,
@@ -1671,7 +1452,8 @@
 "gast": "1. FC Bocholt",
 "tore": null,
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/24-spieltag/sportfreunde-siegen-1-fc-bocholt-2425589"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/24-spieltag/sportfreunde-siegen-1-fc-bocholt-2425589",
+"liga": "Regionalliga West"
 },
 {
 "start": 1804942800,
@@ -1680,7 +1462,8 @@
 "gast": "SG Wattenscheid 09",
 "tore": null,
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/25-spieltag/1-fc-bocholt-sg-wattenscheid-09-2425596"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/25-spieltag/1-fc-bocholt-sg-wattenscheid-09-2425596",
+"liga": "Regionalliga West"
 },
 {
 "start": 1805547600,
@@ -1689,7 +1472,8 @@
 "gast": "1. FC Bocholt",
 "tore": null,
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/26-spieltag/sc-wiedenbrueck-1-fc-bocholt-2425602"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/26-spieltag/sc-wiedenbrueck-1-fc-bocholt-2425602",
+"liga": "Regionalliga West"
 },
 {
 "start": 1805999400,
@@ -1698,7 +1482,8 @@
 "gast": "Borussia Dortmund II",
 "tore": null,
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/27-spieltag/1-fc-bocholt-borussia-dortmund-ii-2425612"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/27-spieltag/1-fc-bocholt-borussia-dortmund-ii-2425612",
+"liga": "Regionalliga West"
 },
 {
 "start": 1806753600,
@@ -1707,7 +1492,8 @@
 "gast": "1. FC Bocholt",
 "tore": null,
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/28-spieltag/fc-guetersloh-1-fc-bocholt-2425623"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/28-spieltag/fc-guetersloh-1-fc-bocholt-2425623",
+"liga": "Regionalliga West"
 },
 {
 "start": 1807358400,
@@ -1716,7 +1502,8 @@
 "gast": "Rot-Weiß Oberhausen",
 "tore": null,
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/29-spieltag/1-fc-bocholt-rot-weiss-oberhausen-2425636"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/29-spieltag/1-fc-bocholt-rot-weiss-oberhausen-2425636",
+"liga": "Regionalliga West"
 },
 {
 "start": 1807963200,
@@ -1725,7 +1512,8 @@
 "gast": "1. FC Bocholt",
 "tore": null,
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/30-spieltag/sportfreunde-lotte-1-fc-bocholt-2425638"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/30-spieltag/sportfreunde-lotte-1-fc-bocholt-2425638",
+"liga": "Regionalliga West"
 },
 {
 "start": 1808568000,
@@ -1734,7 +1522,8 @@
 "gast": "VfL Bochum II",
 "tore": null,
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/31-spieltag/1-fc-bocholt-vfl-bochum-ii-2425651"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/31-spieltag/1-fc-bocholt-vfl-bochum-ii-2425651",
+"liga": "Regionalliga West"
 },
 {
 "start": 1809777600,
@@ -1743,7 +1532,8 @@
 "gast": "1. FC Bocholt",
 "tore": null,
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/32-spieltag/1-fc-koeln-ii-1-fc-bocholt-2425655"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/32-spieltag/1-fc-koeln-ii-1-fc-bocholt-2425655",
+"liga": "Regionalliga West"
 },
 {
 "start": 1810382400,
@@ -1752,7 +1542,8 @@
 "gast": "SV Bergisch Gladbach 09",
 "tore": null,
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/33-spieltag/1-fc-bocholt-sv-bergisch-gladbach-09-2425668"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/33-spieltag/1-fc-bocholt-sv-bergisch-gladbach-09-2425668",
+"liga": "Regionalliga West"
 },
 {
 "start": 1810987200,
@@ -1761,7 +1552,390 @@
 "gast": "1. FC Bocholt",
 "tore": null,
 "hinweis": "",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/34-spieltag/sv-westfalia-rhynern-1-fc-bocholt-2425678"
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/34-spieltag/sv-westfalia-rhynern-1-fc-bocholt-2425678",
+"liga": "Regionalliga West"
+}
+],
+"duesseldorf": [
+{
+"start": 1786122000,
+"uhrzeit": true,
+"heim": "SV Waldhof Mannheim",
+"gast": "Fortuna Düsseldorf",
+"tore": "2:1",
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/1-spieltag/sv-waldhof-mannheim-fortuna-duesseldorf-2424087",
+"liga": "3. Liga"
+},
+{
+"start": 1786795200,
+"uhrzeit": true,
+"heim": "Fortuna Düsseldorf",
+"gast": "TSG Hoffenheim II",
+"tore": "0:2",
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/2-spieltag/fortuna-duesseldorf-tsg-hoffenheim-ii-2423660",
+"liga": "3. Liga"
+},
+{
+"start": 1787936400,
+"uhrzeit": true,
+"heim": "Fortuna Düsseldorf",
+"gast": "VfB Stuttgart II",
+"tore": "1:0",
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/3-spieltag/fortuna-duesseldorf-vfb-stuttgart-ii-2423683",
+"liga": "3. Liga"
+},
+{
+"start": 1788715800,
+"uhrzeit": true,
+"heim": "Fortuna Köln",
+"gast": "Fortuna Düsseldorf",
+"tore": "0:0",
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/4-spieltag/fortuna-koeln-fortuna-duesseldorf-2423720",
+"liga": "3. Liga"
+},
+{
+"start": 1789214400,
+"uhrzeit": true,
+"heim": "Fortuna Düsseldorf",
+"gast": "MSV Duisburg",
+"tore": "2:1",
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/5-spieltag/fortuna-duesseldorf-msv-duisburg-2423739",
+"liga": "3. Liga"
+},
+{
+"start": 1789491600,
+"uhrzeit": true,
+"heim": "Jahn Regensburg",
+"gast": "Fortuna Düsseldorf",
+"tore": "1:2",
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/6-spieltag/jahn-regensburg-fortuna-duesseldorf-2423779",
+"liga": "3. Liga"
+},
+{
+"start": 1789819200,
+"uhrzeit": true,
+"heim": "Alemannia Aachen",
+"gast": "Fortuna Düsseldorf",
+"tore": "1:0",
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/7-spieltag/alemannia-aachen-fortuna-duesseldorf-2423803",
+"liga": "3. Liga"
+},
+{
+"start": 1791739800,
+"uhrzeit": true,
+"heim": "Fortuna Düsseldorf",
+"gast": "SC Verl",
+"tore": null,
+"hinweis": "verlegt",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/8-spieltag/fortuna-duesseldorf-sc-verl-2423867",
+"liga": "3. Liga"
+},
+{
+"start": 1791997200,
+"uhrzeit": true,
+"heim": "Preußen Münster",
+"gast": "Fortuna Düsseldorf",
+"tore": "1:2",
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/9-spieltag/preussen-muenster-fortuna-duesseldorf-2423871",
+"liga": "3. Liga"
+},
+{
+"start": 1792238400,
+"uhrzeit": true,
+"heim": "Fortuna Düsseldorf",
+"gast": "1. FC Saarbrücken",
+"tore": "1:3",
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/10-spieltag/fortuna-duesseldorf-1-fc-saarbruecken-2423883",
+"liga": "3. Liga"
+},
+{
+"start": 1792843200,
+"uhrzeit": true,
+"heim": "Hansa Rostock",
+"gast": "Fortuna Düsseldorf",
+"tore": "1:1",
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/11-spieltag/hansa-rostock-fortuna-duesseldorf-2423900",
+"liga": "3. Liga"
+},
+{
+"start": 1793383200,
+"uhrzeit": true,
+"heim": "Fortuna Düsseldorf",
+"gast": "SV Meppen",
+"tore": "0:0",
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/12-spieltag/fortuna-duesseldorf-sv-meppen-2423915",
+"liga": "3. Liga"
+},
+{
+"start": 1794056400,
+"uhrzeit": true,
+"heim": "FC Ingolstadt",
+"gast": "Fortuna Düsseldorf",
+"tore": "3:2",
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/13-spieltag/fc-ingolstadt-fortuna-duesseldorf-2423946",
+"liga": "3. Liga"
+},
+{
+"start": 1795266000,
+"uhrzeit": true,
+"heim": "Fortuna Düsseldorf",
+"gast": "SG Sonnenhof Großaspach",
+"tore": "3:1",
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/14-spieltag/fortuna-duesseldorf-sg-sonnenhof-grossaspach-2423956",
+"liga": "3. Liga"
+},
+{
+"start": 1795870800,
+"uhrzeit": true,
+"heim": "FC Würzburger Kickers",
+"gast": "Fortuna Düsseldorf",
+"tore": "3:2",
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/15-spieltag/fc-wuerzburger-kickers-fortuna-duesseldorf-2423977",
+"liga": "3. Liga"
+},
+{
+"start": 1796484600,
+"uhrzeit": true,
+"heim": "Fortuna Düsseldorf",
+"gast": "SV Wehen Wiesbaden",
+"tore": "0:0",
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/16-spieltag/fortuna-duesseldorf-sv-wehen-wiesbaden-2424015",
+"liga": "3. Liga"
+},
+{
+"start": 1797012000,
+"uhrzeit": true,
+"heim": "FC Viktoria Köln",
+"gast": "Fortuna Düsseldorf",
+"tore": "1:0",
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/17-spieltag/fc-viktoria-koeln-fortuna-duesseldorf-2424027",
+"liga": "3. Liga"
+},
+{
+"start": 1797791400,
+"uhrzeit": true,
+"heim": "Fortuna Düsseldorf",
+"gast": "Rot-Weiss Essen",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/18-spieltag/fortuna-duesseldorf-rot-weiss-essen-2424039",
+"liga": "3. Liga"
+},
+{
+"start": 1800199800,
+"uhrzeit": true,
+"heim": "TSV Havelse",
+"gast": "Fortuna Düsseldorf",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/19-spieltag/tsv-havelse-fortuna-duesseldorf-2424069",
+"liga": "3. Liga"
+},
+{
+"start": 1800709200,
+"uhrzeit": true,
+"heim": "Fortuna Düsseldorf",
+"gast": "SV Waldhof Mannheim",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/20-spieltag/fortuna-duesseldorf-sv-waldhof-mannheim-2424077",
+"liga": "3. Liga"
+},
+{
+"start": 1801393200,
+"uhrzeit": false,
+"heim": "TSG Hoffenheim II",
+"gast": "Fortuna Düsseldorf",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/21-spieltag/tsg-hoffenheim-ii-fortuna-duesseldorf-2424072",
+"liga": "3. Liga"
+},
+{
+"start": 1801998000,
+"uhrzeit": false,
+"heim": "VfB Stuttgart II",
+"gast": "Fortuna Düsseldorf",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/22-spieltag/vfb-stuttgart-ii-fortuna-duesseldorf-2424050",
+"liga": "3. Liga"
+},
+{
+"start": 1802602800,
+"uhrzeit": false,
+"heim": "Fortuna Düsseldorf",
+"gast": "Fortuna Köln",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/23-spieltag/fortuna-duesseldorf-fortuna-koeln-2424018",
+"liga": "3. Liga"
+},
+{
+"start": 1803207600,
+"uhrzeit": false,
+"heim": "MSV Duisburg",
+"gast": "Fortuna Düsseldorf",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/24-spieltag/msv-duisburg-fortuna-duesseldorf-2424002",
+"liga": "3. Liga"
+},
+{
+"start": 1803812400,
+"uhrzeit": false,
+"heim": "Fortuna Düsseldorf",
+"gast": "Jahn Regensburg",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/25-spieltag/fortuna-duesseldorf-jahn-regensburg-2423981",
+"liga": "3. Liga"
+},
+{
+"start": 1804071600,
+"uhrzeit": false,
+"heim": "Fortuna Düsseldorf",
+"gast": "Alemannia Aachen",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/26-spieltag/fortuna-duesseldorf-alemannia-aachen-2423963",
+"liga": "3. Liga"
+},
+{
+"start": 1804417200,
+"uhrzeit": false,
+"heim": "SC Verl",
+"gast": "Fortuna Düsseldorf",
+"tore": null,
+"hinweis": "verlegt",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/27-spieltag/sc-verl-fortuna-duesseldorf-2423945",
+"liga": "3. Liga"
+},
+{
+"start": 1805022000,
+"uhrzeit": false,
+"heim": "Fortuna Düsseldorf",
+"gast": "Preußen Münster",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/28-spieltag/fortuna-duesseldorf-preussen-muenster-2423924",
+"liga": "3. Liga"
+},
+{
+"start": 1805281200,
+"uhrzeit": false,
+"heim": "1. FC Saarbrücken",
+"gast": "Fortuna Düsseldorf",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/29-spieltag/1-fc-saarbruecken-fortuna-duesseldorf-2423918",
+"liga": "3. Liga"
+},
+{
+"start": 1805626800,
+"uhrzeit": false,
+"heim": "Fortuna Düsseldorf",
+"gast": "Hansa Rostock",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/30-spieltag/fortuna-duesseldorf-hansa-rostock-2423866",
+"liga": "3. Liga"
+},
+{
+"start": 1806832800,
+"uhrzeit": false,
+"heim": "SV Meppen",
+"gast": "Fortuna Düsseldorf",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/31-spieltag/sv-meppen-fortuna-duesseldorf-2423860",
+"liga": "3. Liga"
+},
+{
+"start": 1807437600,
+"uhrzeit": false,
+"heim": "Fortuna Düsseldorf",
+"gast": "FC Ingolstadt",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/32-spieltag/fortuna-duesseldorf-fc-ingolstadt-2423807",
+"liga": "3. Liga"
+},
+{
+"start": 1808042400,
+"uhrzeit": false,
+"heim": "SG Sonnenhof Großaspach",
+"gast": "Fortuna Düsseldorf",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/33-spieltag/sg-sonnenhof-grossaspach-fortuna-duesseldorf-2423799",
+"liga": "3. Liga"
+},
+{
+"start": 1808647200,
+"uhrzeit": false,
+"heim": "Fortuna Düsseldorf",
+"gast": "FC Würzburger Kickers",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/34-spieltag/fortuna-duesseldorf-fc-wuerzburger-kickers-2423749",
+"liga": "3. Liga"
+},
+{
+"start": 1808906400,
+"uhrzeit": false,
+"heim": "SV Wehen Wiesbaden",
+"gast": "Fortuna Düsseldorf",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/35-spieltag/sv-wehen-wiesbaden-fortuna-duesseldorf-2423715",
+"liga": "3. Liga"
+},
+{
+"start": 1809856800,
+"uhrzeit": false,
+"heim": "Fortuna Düsseldorf",
+"gast": "FC Viktoria Köln",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/36-spieltag/fortuna-duesseldorf-fc-viktoria-koeln-2423689",
+"liga": "3. Liga"
+},
+{
+"start": 1810461600,
+"uhrzeit": false,
+"heim": "Rot-Weiss Essen",
+"gast": "Fortuna Düsseldorf",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/37-spieltag/rot-weiss-essen-fortuna-duesseldorf-2423669",
+"liga": "3. Liga"
+},
+{
+"start": 1810980000,
+"uhrzeit": false,
+"heim": "Fortuna Düsseldorf",
+"gast": "TSV Havelse",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/38-spieltag/fortuna-duesseldorf-tsv-havelse-2423652",
+"liga": "3. Liga"
 }
 ]
 }
