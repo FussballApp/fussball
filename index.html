@@ -17,7 +17,7 @@
   --accent: #0b7a4b;
   --bl: #c8102e; --bl2: #1d4fa3; --pokal: #8a6a00; --pl: #5b2a86; --cl: #0d1f6b; --prime: #0a7fb0; --other: #4d5b54;
   --laliga: #d4561f; --seriea: #0a6e8f; --ligue1: #2f5d1e; --frauen: #a8326e; --dazn: #8a7a00;
-  --el: #a35a00; --ecl: #0f7d66; --wow: #3348c8; --stern: #c99700; --bocholt: #1859a8;
+  --el: #a35a00; --ecl: #0f7d66; --wow: #3348c8; --stern: #c99700; --bocholt: #1859a8; --fortuna: #c8102e;
   --chip-bg: #e7ece7;
   --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -26,13 +26,13 @@
   --bg: #0f1512; --surface: #18211c; --fg: #e8eee9; --muted: #9aa8a0; --line: #26312b;
   --accent: #3fcf8e; --bl: #ff5a6e; --bl2: #6f9bff; --pokal: #e0b93a; --pl: #b98cf0; --cl: #8fa3ff; --prime: #2ec1f0; --other: #a3b0a9;
   --laliga: #ff8a5c; --seriea: #4fc3e6; --ligue1: #8fd36b; --frauen: #f27ab4; --dazn: #f2e22c;
-  --el: #f0a64a; --ecl: #4fd1b5; --wow: #9fb3ff; --stern: #f2c94c; --bocholt: #6fa5ec;
+  --el: #f0a64a; --ecl: #4fd1b5; --wow: #9fb3ff; --stern: #f2c94c; --bocholt: #6fa5ec; --fortuna: #ff6b7d;
   --chip-bg:#222d27; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0f1512; --surface: #18211c; --fg: #e8eee9; --muted: #9aa8a0; --line: #26312b;
   --accent: #3fcf8e; --bl: #ff5a6e; --bl2: #6f9bff; --pokal: #e0b93a; --pl: #b98cf0; --cl: #8fa3ff; --prime: #2ec1f0; --other: #a3b0a9;
   --laliga: #ff8a5c; --seriea: #4fc3e6; --ligue1: #8fd36b; --frauen: #f27ab4; --dazn: #f2e22c;
-  --el: #f0a64a; --ecl: #4fd1b5; --wow: #9fb3ff; --stern: #f2c94c; --bocholt: #6fa5ec;
+  --el: #f0a64a; --ecl: #4fd1b5; --wow: #9fb3ff; --stern: #f2c94c; --bocholt: #6fa5ec; --fortuna: #ff6b7d;
   --chip-bg: #222d27; color-scheme: dark }
 
 body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.4; }
@@ -124,8 +124,8 @@ a.ziel:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .titel.bt b { font-weight: 800; }
 .bkopf { color: var(--muted); font-size: .82rem; margin: 0 0 14px; }
 .tagleiste[hidden] { display: none; }
-.filter button.bocholt[aria-pressed="true"] { background: var(--bocholt); border-color: var(--bocholt); color: #fff; font-weight: 700; }
-.filter button.bocholt[aria-pressed="true"] .dot { background: #fff; }
+.filter button.verein[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #fff; font-weight: 700; }
+.filter button.verein[aria-pressed="true"] .dot { background: #fff; }
 .zeile.vorbei .ergebnis { opacity: 1; }
 .wahl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px 10px; border-left: 4px solid var(--c);
   background: var(--chip-bg); font-size: .8rem; color: var(--muted); }
@@ -153,7 +153,7 @@ a.ziel:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   <main id="tage">
     <div class="leer">Hier erscheinen die Fußballspiele, die bei WOW (Sky Sport), DAZN und Prime Video laufen — heute zuerst, dann die nächsten Tage.</div>
   </main>
-  <p class="hinweis">Bei laufenden Spielen steht der Spielstand rechts in der Zeile, mit Spielminute; er wird alle 10 Sekunden erneuert, solange die Seite offen ist (Quelle: ESPN; nicht für die Frauen-Bundesliga und die Konferenzen). Ein Tipp auf ein Spiel öffnet die Google-Suche dazu. Der Stern ☆ rechts merkt einen Verein: seine Spiele werden hervorgehoben. Spiele mit deutscher Beteiligung im Europapokal und in ausländischen Ligen stehen in Fettdruck. Der Knopf „Bocholt“ zeigt die Spiele des 1. FC Bocholt in der Regionalliga West mit Ergebnissen (Quelle: DFB-Datencenter, täglich aktualisiert); ein Tipp auf ein Spiel öffnet dort die Spielseite mit Liveticker. Kurznamen oben: 1. BL/2. BL = Bundesliga, CL = Champions League, EL = Europa League, ECL = Conference League, PL = Premier League, EFL = englische Ligen. Große Uhrzeit = Anstoß; der Beginn der Übertragung steht darunter. Bei Re-Live-Sendungen und Spielen ohne bekannten Anstoß gilt der Sendebeginn. Die Samstags-Konferenz und die Sonntagsspiele der Bundesliga laufen live bei DAZN; DAZN zeigt außerdem die Champions League, LaLiga, Serie A, Ligue 1 und die Frauen-Bundesliga. Europa League und Conference League laufen bei WOW. Prime Video zeigt je Champions-League-Spieltag ein Dienstagsspiel; es erscheint hier, sobald Amazon die Partie bekanntgegeben hat. Quellen: wowtv.de/live-sport, dazn.com (Programmkalender), Anstoßzeiten von OpenLigaDB und fixturedownload.com, Prime-Spiele aus der Websuche; täglich mittags aktualisiert.</p>
+  <p class="hinweis">Bei laufenden Spielen steht der Spielstand rechts in der Zeile, mit Spielminute; er wird alle 10 Sekunden erneuert, solange die Seite offen ist (Quelle: ESPN; nicht für die Frauen-Bundesliga und die Konferenzen). Ein Tipp auf ein Spiel öffnet die Google-Suche dazu. Der Stern ☆ rechts merkt einen Verein: seine Spiele werden hervorgehoben. Spiele mit deutscher Beteiligung im Europapokal und in ausländischen Ligen stehen in Fettdruck. Die Knöpfe „Bocholt“ und „Düsseldorf“ zeigen die Ligaspiele des 1. FC Bocholt (Regionalliga West) und von Fortuna Düsseldorf (3. Liga) mit Ergebnissen (Quelle: DFB-Datencenter, täglich aktualisiert); ein Tipp auf ein Spiel öffnet dort die Spielseite mit Liveticker. Kurznamen oben: 1. BL/2. BL = Bundesliga, CL = Champions League, EL = Europa League, ECL = Conference League, PL = Premier League, EFL = englische Ligen. Große Uhrzeit = Anstoß; der Beginn der Übertragung steht darunter. Bei Re-Live-Sendungen und Spielen ohne bekannten Anstoß gilt der Sendebeginn. Die Samstags-Konferenz und die Sonntagsspiele der Bundesliga laufen live bei DAZN; DAZN zeigt außerdem die Champions League, LaLiga, Serie A, Ligue 1 und die Frauen-Bundesliga. Europa League und Conference League laufen bei WOW. Prime Video zeigt je Champions-League-Spieltag ein Dienstagsspiel; es erscheint hier, sobald Amazon die Partie bekanntgegeben hat. Quellen: wowtv.de/live-sport, dazn.com (Programmkalender), Anstoßzeiten von OpenLigaDB und fixturedownload.com, Prime-Spiele aus der Websuche; täglich mittags aktualisiert.</p>
 </div>
 
 <script>
@@ -178,7 +178,12 @@ a.ziel:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   const merken = (k, v) => { try { localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify([...v])); } catch (e) {} };
   let aus = lesen("wow-aus"), anbAus = lesen("wow-anb-aus"), vereine = lesen("wow-vereine");
   const nurMeine = false;          // Reiter „Meine“ entfernt (Guido 10.12.2026); Sterne und Hervorhebung bleiben
-  let bocholtAn = false;           // Reiter „Bocholt“: zeigt statt des Programms die Spiele des 1. FC Bocholt
+  // Vereinsreiter: zeigen statt des Programms die Ligaspiele eines Vereins (DFB-Datencenter, Feld gleichen Namens in spiele.json)
+  const VEREINE = {
+    bocholt: { knopf: "Bocholt", name: "1. FC Bocholt", muster: /bocholt/i, farbe: "--bocholt", liga: "Regionalliga West" },
+    duesseldorf: { knopf: "Düsseldorf", name: "Fortuna Düsseldorf", muster: /fortuna d(ü|ue)sseldorf/i, farbe: "--fortuna", liga: "3. Liga" },
+  };
+  let verein = null;               // null = Programm, sonst Schlüssel aus VEREINE
   let deutsch = new Set();         // kennzeichnende Wörter deutscher Vereine, aus den Bundesliga-/Pokalspielen im Programm
   let daten = null, offen = null, nurTag = null;
 
@@ -216,19 +221,19 @@ a.ziel:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
     const fa = document.getElementById("filter-anbieter"), fw = document.getElementById("filter");
     fa.innerHTML = ""; fw.innerHTML = "";
     const anbs = new Set(daten.spiele.map(anb));
-    // Ein Tipp auf einen Anbieter- oder Wettbewerbsknopf führt aus der Bocholt-Ansicht zurück ins Programm.
+    // Ein Tipp auf einen Anbieter- oder Wettbewerbsknopf führt aus der Vereinsansicht zurück ins Programm.
     Object.keys(ANBIETER).filter(a => anbs.has(a)).forEach(a =>
-      fa.appendChild(knopf(KURZ[a] || a, !anbAus.has(a) && !bocholtAn, () => { if (bocholtAn) { bocholtAn = false; return; } anbAus.has(a) ? anbAus.delete(a) : anbAus.add(a); merken("wow-anb-aus", anbAus); }, ANBIETER[a], null, a)));
-    if (daten.bocholt && daten.bocholt.length)
-      fa.appendChild(knopf("Bocholt", bocholtAn, () => { bocholtAn = !bocholtAn; }, "--bocholt", "bocholt", "Spiele des 1. FC Bocholt"));
+      fa.appendChild(knopf(KURZ[a] || a, !anbAus.has(a) && !verein, () => { if (verein) { verein = null; return; } anbAus.has(a) ? anbAus.delete(a) : anbAus.add(a); merken("wow-anb-aus", anbAus); }, ANBIETER[a], null, a)));
+    Object.entries(VEREINE).filter(([k]) => daten[k] && daten[k].length).forEach(([k, v]) =>
+      fa.appendChild(knopf(v.knopf, verein === k, () => { verein = verein === k ? null : k; }, v.farbe, "verein", "Spiele von " + v.name)));
     const wbs = new Set(daten.spiele.map(s => s.wettbewerb));
     REIHE.concat([...wbs].filter(w => !REIHE.includes(w))).filter(w => wbs.has(w)).forEach(w =>
-      fw.appendChild(knopf(KURZ[w] || w, !aus.has(w) && !bocholtAn, () => { if (bocholtAn) { bocholtAn = false; return; } aus.has(w) ? aus.delete(w) : aus.add(w); merken("wow-aus", aus); }, FARBEN[w] || "--other", null, w)));
+      fw.appendChild(knopf(KURZ[w] || w, !aus.has(w) && !verein, () => { if (verein) { verein = null; return; } aus.has(w) ? aus.delete(w) : aus.add(w); merken("wow-aus", aus); }, FARBEN[w] || "--other", null, w)));
   }
 
   function ansicht() {
-    document.getElementById("tagleiste").hidden = bocholtAn;
-    bocholtAn ? bocholtZeichnen() : zeichnen();
+    document.getElementById("tagleiste").hidden = !!verein;
+    verein ? vereinZeichnen() : zeichnen();
   }
 
   // Deutsche Beteiligung: ein Team des Spiels kommt auch in einem Bundesliga-, 2.-Bundesliga- oder Pokalspiel des Programms vor.
@@ -240,11 +245,11 @@ a.ziel:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   }
   const deutschSpiel = s => { if (NATIONAL.has(s.wettbewerb)) return false; const t = teams(s); return !!t && t.some(n => [...deutsch].some(v => passt(n, v))); };
 
-  // ---------- Reiter „Bocholt“: Regionalliga West, Daten aus dem DFB-Datencenter (täglich mit dem Programm) ----------
-  function bocholtZeile(s, jetzt) {
+  // ---------- Vereinsreiter (Bocholt, Düsseldorf): Daten aus dem DFB-Datencenter (täglich mit dem Programm) ----------
+  function vereinZeile(s, jetzt, v) {
     const datum = new Intl.DateTimeFormat("de-DE", { timeZone: TZ, day: "2-digit", month: "2-digit" }).format(new Date(s.start * 1000));
     const wt = new Intl.DateTimeFormat("de-DE", { timeZone: TZ, weekday: "short" }).format(new Date(s.start * 1000)).replace(".", "");
-    const heim = /bocholt/i.test(s.heim);
+    const heim = v.muster.test(s.heim);
     let erg = "", ergText = "";
     if (s.tore) {
       const [a, b] = s.tore.split(":").map(Number), wir = heim ? a - b : b - a;
@@ -258,22 +263,22 @@ a.ziel:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
     const titel = `${heim ? `<b>${esc(s.heim)}</b>` : esc(s.heim)} – ${heim ? esc(s.gast) : `<b>${esc(s.gast)}</b>`}`;
     const link = /^https:\/\//.test(s.link || "") ? s.link : "https://datencenter.dfb.de/";
     return `<div class="block${laeuft ? " laeuft" : ""}"><div class="zeit bz">${datum}<small>${wt}${s.uhrzeit ? " " + uhr(s.start) : ""}</small></div><div class="spiele">
-      <div class="zeile" style="--c:var(--bocholt)"><a class="ziel" href="${esc(link)}" target="_blank" rel="noopener" aria-label="${esc(s.heim)} gegen ${esc(s.gast)}: Spielseite und Liveticker beim DFB">
+      <div class="zeile" style="--c:var(${v.farbe})"><a class="ziel" href="${esc(link)}" target="_blank" rel="noopener" aria-label="${esc(s.heim)} gegen ${esc(s.gast)}: Spielseite und Liveticker beim DFB">
         <span class="titel bt">${titel}</span>
-        <span class="meta"><span class="wb">Regionalliga West</span><span>${heim ? "Heimspiel" : "Auswärtsspiel"}</span>${badges}</span>
+        <span class="meta"><span class="wb">${esc(s.liga || v.liga)}</span><span>${heim ? "Heimspiel" : "Auswärtsspiel"}</span>${badges}</span>
       </a>${erg}</div></div></div>`;
   }
 
-  function bocholtZeichnen() {
-    const jetzt = Date.now() / 1000, heute = tagKey(jetzt);
-    const alle = daten.bocholt || [];
+  function vereinZeichnen() {
+    const jetzt = Date.now() / 1000, heute = tagKey(jetzt), v = VEREINE[verein];
+    const alle = daten[verein] || [];
     const kommend = alle.filter(s => !s.tore && !(s.hinweis && tagKey(s.start) < heute) && tagKey(s.start) >= heute);
     const gespielt = alle.filter(s => !kommend.includes(s)).reverse();
     let html = "";
-    if (kommend.length) html += `<section class="tag"><h2>Nächste Spiele</h2><div class="liste">${kommend.map(s => bocholtZeile(s, jetzt)).join("")}</div></section>`;
-    if (gespielt.length) html += `<section class="tag"><h2>Ergebnisse</h2><div class="liste">${gespielt.map(s => bocholtZeile(s, jetzt)).join("")}</div></section>`;
-    if (!html) html = `<div class="leer">Keine Spiele des 1. FC Bocholt gefunden.</div>`;
-    document.getElementById("tage").innerHTML = `<p class="bkopf">1. FC Bocholt · Regionalliga West ${esc(saisonText(alle))} · Ein Tipp öffnet die Spielseite mit Liveticker beim DFB.</p>` + html;
+    if (kommend.length) html += `<section class="tag"><h2>Nächste Spiele</h2><div class="liste">${kommend.map(s => vereinZeile(s, jetzt, v)).join("")}</div></section>`;
+    if (gespielt.length) html += `<section class="tag"><h2>Ergebnisse</h2><div class="liste">${gespielt.map(s => vereinZeile(s, jetzt, v)).join("")}</div></section>`;
+    if (!html) html = `<div class="leer">Keine Spiele von ${esc(v.name)} gefunden.</div>`;
+    document.getElementById("tage").innerHTML = `<p class="bkopf">${esc(v.name)} · ${esc((alle[0] && alle[0].liga) || v.liga)} ${esc(saisonText(alle))} · Ein Tipp öffnet die Spielseite mit Liveticker beim DFB.</p>` + html;
   }
   const saisonText = alle => { if (!alle.length) return ""; const j = Number(tagKey(alle[0].start).slice(0, 4)); return `${j}/${String(j + 1).slice(2)}`; };
 
@@ -408,6 +413,7 @@ a.ziel:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   const lgleich = (a, b) => { const A = lnorm(a), B = lnorm(b);
     return A.some(x => B.some(y => x === y || (Math.min(x.length, y.length) >= 5 && (x.startsWith(y) || y.startsWith(x))))); };
   const live = new Map();          // Index in daten.spiele -> { tore, text, zust }
+  const versucht = new Set();      // Spiele, die in diesem Seitenaufruf schon einmal abgefragt wurden
   let liveZeit = null, liveFehler = false, laufend = false;
 
   function statusText(st) {
@@ -453,9 +459,11 @@ a.ziel:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   async function liveHolen() {
     if (laufend || !daten || document.hidden) return;
     const jetzt = Date.now() / 1000, heute = tagKey(jetzt);
-    // Spiele von heute, die angepfiffen sind (15 Minuten Vorlauf) und noch kein Endergebnis haben
+    // Spiele von heute, die angepfiffen sind (15 Minuten Vorlauf) und noch kein Endergebnis haben. Laufend abgefragt wird
+    // bis 5 Stunden nach Anpfiff; ältere Spiele von heute einmal je Seitenaufruf, damit das Endergebnis bis Mitternacht steht.
     const offen = daten.spiele.map((s, i) => ({ s, i })).filter(({ s, i }) => LIGEN[s.wettbewerb] && !s.konferenz && !s.relive && teams(s)
-      && tagKey(zp(s)) === heute && zp(s) - 900 <= jetzt && zp(s) + 5 * 3600 >= jetzt && !(live.get(i) && live.get(i).zust === "post"));
+      && tagKey(zp(s)) === heute && zp(s) - 900 <= jetzt && !(live.get(i) && live.get(i).zust === "post")
+      && (zp(s) + 5 * 3600 >= jetzt || !versucht.has(i)));
     if (!offen.length) return;
     laufend = true;
     const ligen = [...new Set(offen.flatMap(({ s }) => LIGEN[s.wettbewerb]))];
@@ -470,6 +478,7 @@ a.ziel:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
     liveFehler = ok === 0;
     if (ok) liveZeit = Date.now() / 1000;
     for (const { s, i } of offen) {
+      if (ok) versucht.add(i);
       const evs = LIGEN[s.wettbewerb].flatMap(l => events[l] || []);
       const r = zuordnen(s, evs);
       if (r) live.set(i, r);
