@@ -1,85 +1,8 @@
 {
-"stand": 1797419291,
+"stand": 1797505686,
 "quelle": "wowtv.de/live-sport; dazn.com (Programmkalender); Anstoss: openligadb.de, fixturedownload.com; Prime Video: Websuche; 1. FC Bocholt, Fortuna Duesseldorf: datencenter.dfb.de",
 "fehler": [],
 "spiele": [
-{
-"start": 1797444000,
-"dauer": 0,
-"wettbewerb": "Copa del Rey",
-"titel": "Reus FC Reddis - Real Sociedad",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797444000,
-"dauer": 0,
-"wettbewerb": "Copa del Rey",
-"titel": "Girona - Alaves",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797449100,
-"dauer": 7500,
-"wettbewerb": "Fußball",
-"titel": "Crystal Palace - AFC Sunderland",
-"sender": "Sky Sport Mix",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797450900,
-"dauer": 7500,
-"wettbewerb": "Englische Ligen",
-"titel": "FC Liverpool - AFC Bournemouth",
-"sender": "Sky Sport Premier League",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797451200,
-"dauer": 0,
-"wettbewerb": "Copa del Rey",
-"titel": "Arosa - Atletico Madrid",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797451200,
-"dauer": 0,
-"wettbewerb": "Coppa Italia",
-"titel": "Neapel - Fiorentina",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797451200,
-"dauer": 0,
-"wettbewerb": "Copa del Rey",
-"titel": "Sant Andreu - Valencia",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
 {
 "start": 1797537000,
 "dauer": 7800,
@@ -104,7 +27,7 @@
 },
 {
 "start": 1797537000,
-"dauer": 7800,
+"dauer": 9600,
 "wettbewerb": "Conference League",
 "titel": "Kauno Zalgiris - SC Freiburg",
 "sender": "Sky Sport 1",
@@ -115,7 +38,7 @@
 },
 {
 "start": 1797537000,
-"dauer": 7800,
+"dauer": 9600,
 "wettbewerb": "Conference League",
 "titel": "Ajax Amsterdam - FC Getafe",
 "sender": "Sky Sport 2",
@@ -126,7 +49,7 @@
 },
 {
 "start": 1797537000,
-"dauer": 7800,
+"dauer": 9600,
 "wettbewerb": "Conference League",
 "titel": "Atalanta Bergamo - Mjällby AIF",
 "sender": "Sky Sport 3",
@@ -137,7 +60,7 @@
 },
 {
 "start": 1797537000,
-"dauer": 7800,
+"dauer": 9600,
 "wettbewerb": "Conference League",
 "titel": "AS Monaco - FC Lincoln Red Imps",
 "sender": "Sky Sport 4",
@@ -148,7 +71,7 @@
 },
 {
 "start": 1797537000,
-"dauer": 7800,
+"dauer": 9600,
 "wettbewerb": "Conference League",
 "titel": "Roter Stern Belgrad - Trabzonspor",
 "sender": "Sky Sport 5",
@@ -1115,6 +1038,61 @@
 "anstoss": null
 },
 {
+"start": 1799235000,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Juventus - FC Turin",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799244000,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Frosinone - Bologna",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799244000,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Lecce - Parma",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799254800,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Atalanta - Como",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799264700,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Lazio - Inter",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
 "start": 1799433000,
 "dauer": 13500,
 "wettbewerb": "Bundesliga",
@@ -1124,6 +1102,94 @@
 "relive": false,
 "konferenz": false,
 "anstoss": 1799436600
+},
+{
+"start": 1799504100,
+"dauer": 8100,
+"wettbewerb": "Bundesliga",
+"titel": "Eintracht Frankfurt - FC Schalke 04",
+"sender": "Sky Sport Bundesliga 1",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1799505000
+},
+{
+"start": 1799504100,
+"dauer": 8100,
+"wettbewerb": "Bundesliga",
+"titel": "VfB Stuttgart - FC Augsburg",
+"sender": "Sky Sport Bundesliga 2",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1799505000
+},
+{
+"start": 1799504100,
+"dauer": 9000,
+"wettbewerb": "Bundesliga",
+"titel": "1. FC Köln - SC Freiburg",
+"sender": "Sky Sport Bundesliga 3",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1799505000
+},
+{
+"start": 1799504100,
+"dauer": 9000,
+"wettbewerb": "Bundesliga",
+"titel": "SC Paderborn 07 - RB Leipzig",
+"sender": "Sky Sport Bundesliga 4",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1799505000
+},
+{
+"start": 1799504100,
+"dauer": 9000,
+"wettbewerb": "Bundesliga",
+"titel": "TSG Hoffenheim - SV Elversberg",
+"sender": "Sky Sport Bundesliga 5",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1799505000
+},
+{
+"start": 1799512200,
+"dauer": 13500,
+"wettbewerb": "Bundesliga",
+"titel": "Borussia M'gladbach - FC Bayern München, tipico Topspiel der Woche",
+"sender": "Sky Sport Bundesliga",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1799515800
+},
+{
+"start": 1799598600,
+"dauer": 7200,
+"wettbewerb": "Bundesliga",
+"titel": "Werder Bremen - 1. FC Union Berlin",
+"sender": "Sky Sport Bundesliga 2",
+"anbieter": "WOW",
+"relive": true,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799605800,
+"dauer": 7200,
+"wettbewerb": "Bundesliga",
+"titel": "Hamburger SV - Bayer Leverkusen",
+"sender": "Sky Sport Bundesliga 2",
+"anbieter": "WOW",
+"relive": true,
+"konferenz": false,
+"anstoss": null
 }
 ],
 "bocholt": [
