@@ -1,107 +1,8 @@
 {
-"stand": 1797505686,
+"stand": 1797592073,
 "quelle": "wowtv.de/live-sport; dazn.com (Programmkalender); Anstoss: openligadb.de, fixturedownload.com; Prime Video: Websuche; 1. FC Bocholt, Fortuna Duesseldorf: datencenter.dfb.de",
 "fehler": [],
 "spiele": [
-{
-"start": 1797537000,
-"dauer": 7800,
-"wettbewerb": "Fußball",
-"titel": "Konferenz: Ligaphase, 6. Spieltag",
-"sender": "Sky Sport Mix",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": true,
-"anstoss": null
-},
-{
-"start": 1797537300,
-"dauer": 7500,
-"wettbewerb": "Englische Ligen",
-"titel": "Fleetwood Town - FC Everton",
-"sender": "Sky Sport Premier League",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797537000,
-"dauer": 9600,
-"wettbewerb": "Conference League",
-"titel": "Kauno Zalgiris - SC Freiburg",
-"sender": "Sky Sport 1",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797537600
-},
-{
-"start": 1797537000,
-"dauer": 9600,
-"wettbewerb": "Conference League",
-"titel": "Ajax Amsterdam - FC Getafe",
-"sender": "Sky Sport 2",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797537600
-},
-{
-"start": 1797537000,
-"dauer": 9600,
-"wettbewerb": "Conference League",
-"titel": "Atalanta Bergamo - Mjällby AIF",
-"sender": "Sky Sport 3",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797537600
-},
-{
-"start": 1797537000,
-"dauer": 9600,
-"wettbewerb": "Conference League",
-"titel": "AS Monaco - FC Lincoln Red Imps",
-"sender": "Sky Sport 4",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797537600
-},
-{
-"start": 1797537000,
-"dauer": 9600,
-"wettbewerb": "Conference League",
-"titel": "Roter Stern Belgrad - Trabzonspor",
-"sender": "Sky Sport 5",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797537600
-},
-{
-"start": 1797537600,
-"dauer": 0,
-"wettbewerb": "Copa del Rey",
-"titel": "Real Avila - Real Madrid",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797537600,
-"dauer": 0,
-"wettbewerb": "Copa del Rey",
-"titel": "Granada - Bilbao",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
 {
 "start": 1797613200,
 "dauer": 9000,
@@ -345,6 +246,17 @@
 "anstoss": 1797692400
 },
 {
+"start": 1797693300,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "Valencia - Espanyol",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
 "start": 1797699600,
 "dauer": 0,
 "wettbewerb": "Serie A",
@@ -403,7 +315,7 @@
 "start": 1797709500,
 "dauer": 0,
 "wettbewerb": "Serie A",
-"titel": "Roma - Juventus",
+"titel": "AS Rom - Juventus",
 "sender": "DAZN",
 "anbieter": "DAZN",
 "relive": false,
@@ -503,7 +415,7 @@
 "dauer": 7800,
 "wettbewerb": "Premier League",
 "titel": "AFC Sunderland - Crystal Palace",
-"sender": "",
+"sender": "Sky Sport 7",
 "anbieter": "WOW",
 "relive": false,
 "konferenz": false,
@@ -884,6 +796,17 @@
 "anstoss": null
 },
 {
+"start": 1798894800,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "Vallecano - Atletico Madrid",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
 "start": 1798898400,
 "dauer": 0,
 "wettbewerb": "Serie A",
@@ -906,10 +829,32 @@
 "anstoss": null
 },
 {
+"start": 1798902900,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "Levante - Valencia",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
 "start": 1798909200,
 "dauer": 0,
 "wettbewerb": "Serie A",
 "titel": "AS Rom - Frosinone",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1798911000,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "Real Sociedad - Osasuna",
 "sender": "DAZN",
 "anbieter": "DAZN",
 "relive": false,
@@ -941,6 +886,17 @@
 {
 "start": 1798920000,
 "dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "Espanyol - FC Barcelona",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1798920000,
+"dauer": 0,
 "wettbewerb": "Ligue 1",
 "titel": "Le Mans - Lyon",
 "sender": "DAZN",
@@ -954,6 +910,17 @@
 "dauer": 0,
 "wettbewerb": "Serie A",
 "titel": "Inter - Sassuolo",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1798981200,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "Villarreal - FC Sevilla",
 "sender": "DAZN",
 "anbieter": "DAZN",
 "relive": false,
@@ -983,10 +950,43 @@
 "anstoss": null
 },
 {
+"start": 1798989300,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "Real Madrid - Getafe",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
 "start": 1798995600,
 "dauer": 0,
 "wettbewerb": "Serie A",
 "titel": "Parma - Neapel",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1798997400,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "Malaga - Elche",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1798997400,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "Santander - Bilbao",
 "sender": "DAZN",
 "anbieter": "DAZN",
 "relive": false,
@@ -1086,6 +1086,28 @@
 "dauer": 0,
 "wettbewerb": "Serie A",
 "titel": "Lazio - Inter",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799343000,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Sassuolo - Udinese",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799351100,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Neapel - Cagliari",
 "sender": "DAZN",
 "anbieter": "DAZN",
 "relive": false,
