@@ -217,6 +217,10 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
   box-shadow: 0 0 0 2px var(--w, var(--line)), 0 4px 10px rgba(0,0,0,.45); }
 .foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; background: #dfe5ea; }
 .tabelle tr.dabei td { background: rgba(46,240,138,.12); color: var(--fg); }
+.tabelle .auf, .tabelle .ab { font-size: .6rem; margin-left: 2px; vertical-align: 1px; }
+.tabelle .auf { color: var(--accent); } .tabelle .ab { color: #ff5a5f; }
+.tabelle .lv { display: inline-block; font-size: .7rem; font-weight: 700; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #04140b; margin-left: 4px; }
+.tabelle .livehinweis { margin: 6px 12px 4px; font-size: .75rem; color: var(--accent); font-weight: 600; }
 .google { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .badge.live, .ergebnis.in small::before, .stand-gross.in small::before { animation: none; } }
 </style>
@@ -666,7 +670,8 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
   async function seiteHolen() {
     const d = seite;
     if (!d || d.holt || document.hidden) return;
-    if (d.geladen && !d.fehler && (d.tabelle || !d.b)) {
+    // Weiter nachgesehen wird, solange in der Liga ein Spiel läuft oder die Tabelle ein beendetes Spiel noch nicht enthält.
+    if (d.geladen && !d.fehler && (d.tabelle || !d.b) && !ligaOffen(d)) {
       if (d.b && d.b.ev.status.type.state === "post") return;
       // Vor dem Anpfiff genügt eine Abfrage; ab 15 Minuten vorher wird laufend nachgesehen.
       if (zp(d.s) - 900 > Date.now() / 1000) return;
@@ -678,18 +683,68 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     const b = finden(d.s, evs) || d.b;
     d.b = b; d.geladen = true; d.fehler = !ok;
     const liga = b ? b.ev.liga : ligen.length === 1 ? ligen[0] : null;
-    if (!d.tabelle && liga) {
-      // Keine Tabelle im Pokal, in K.-o.-Runden des Europapokals und bei Länderspielen
-      if (POKAL.has(SLUG_WB[liga] || d.s.wettbewerb) || liga === "fifa.friendly" || (b && /^uefa\./.test(liga) && !/league|group/.test(b.ev.season.slug))) d.tabelle = [];
-      else await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${liga}/standings`, { cache: "no-store" })
+    if (ok && liga) d.evs = evs.filter(e => e.liga === liga);
+    const keineTabelle = !liga || POKAL.has(SLUG_WB[liga] || d.s.wettbewerb) || liga === "fifa.friendly" || (b && /^uefa\./.test(liga) && !/league|group/.test(b.ev.season.slug));
+    // Keine Tabelle im Pokal, in K.-o.-Runden des Europapokals und bei Länderspielen
+    if (keineTabelle) { if (liga) d.tabelle = []; }
+    else if (!d.tabelle || (ligaOffen(d) && Date.now() - (d.tabZeit || 0) > 60000)) {
+      // ESPN schreibt die Tabelle erst nach Spielende fort; während laufender Spiele wird sie jede Minute neu geholt.
+      await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${liga}/standings`, { cache: "no-store" })
         .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(j => {
           const gr = (j.children || []).map(c => c.standings.entries), ids = b ? [b.heim.team.id, b.gast.team.id] : [];
           d.tabelle = gr.length > 1 ? gr.find(g => g.some(e => ids.includes(e.team.id))) || [] : gr[0] || [];
+          d.tabZeit = Date.now();
         }).catch(() => {});
     }
+    if (d.tabelle && d.tabelle.length) grundMerken(d);
     d.holt = false;
     if (seite === d) seiteZeichnen();
+  }
+
+  // ---- Live-Tabelle ----
+  // Spiele derselben Liga am selben Tag, die laufen oder beendet sind. Ob die ESPN-Tabelle ein Spiel schon enthält, zeigt die Zahl
+  // der Spiele: Sie wird gemerkt, solange das Spiel noch nicht beendet ist (d.gp0). Ändert sie sich, ist das Spiel eingerechnet.
+  const tw = (e, n) => { const x = e.stats.find(y => y.name === n); return x ? Number(x.value ?? x.displayValue) || 0 : 0; };
+  function ligaSpiele(d) {
+    return (d.evs || []).map(ev => {
+      const c = ev.competitions && ev.competitions[0];
+      const h = c && c.competitors.find(x => x.homeAway === "home"), g = c && c.competitors.find(x => x.homeAway === "away");
+      const n = ev.status.type.name || "";
+      if (!h || !g || /POSTPONED|CANCELED|ABANDONED|SUSPENDED/.test(n)) return null;
+      return { id: ev.id, zust: ev.status.type.state, h: h.team.id, g: g.team.id, th: Number(h.score) || 0, tg: Number(g.score) || 0 };
+    }).filter(x => x && x.zust !== "pre");
+  }
+  function grundMerken(d) {
+    d.gp0 = d.gp0 || {};
+    const gp = {}; d.tabelle.forEach(e => { gp[e.team.id] = tw(e, "gamesPlayed"); });
+    (d.evs || []).forEach(ev => {
+      if (ev.status.type.state === "post") return;
+      (ev.competitions[0].competitors || []).forEach(c => { if (gp[c.team.id] != null && !(c.team.id in d.gp0)) d.gp0[c.team.id] = gp[c.team.id]; });
+    });
+  }
+  // Noch nicht eingerechnet: laufende Spiele und beendete, für die die Tabelle noch den alten Stand zeigt.
+  function offeneSpiele(d) {
+    if (!d.tabelle || !d.tabelle.length) return [];
+    const gp = {}; d.tabelle.forEach(e => { gp[e.team.id] = tw(e, "gamesPlayed"); });
+    const gp0 = d.gp0 || {};
+    return ligaSpiele(d).filter(x => gp[x.h] != null && gp[x.g] != null && gp0[x.h] === gp[x.h] && gp0[x.g] === gp[x.g]);
+  }
+  const ligaOffen = d => !!(d.tabelle && d.tabelle.length) && ((d.evs || []).some(ev => ev.status.type.state === "in") || offeneSpiele(d).length > 0);
+  function liveTabelle(d) {
+    const spiele = offeneSpiele(d);
+    const z = d.tabelle.map(e => ({ e, id: e.team.id, rang0: tw(e, "rank"), sp: tw(e, "gamesPlayed"), tf: tw(e, "pointsFor"), ta: tw(e, "pointsAgainst"), pkt: tw(e, "points"), live: null }));
+    if (!spiele.length) return { zeilen: z.sort((a, b) => a.rang0 - b.rang0).map(x => Object.assign(x, { rang: x.rang0 })), live: false };
+    const nach = new Map(z.map(x => [x.id, x]));
+    spiele.forEach(s => [[s.h, s.th, s.tg], [s.g, s.tg, s.th]].forEach(([id, f, a]) => {
+      const x = nach.get(id); if (!x) return;
+      x.sp++; x.tf += f; x.ta += a; x.pkt += f > a ? 3 : f === a ? 1 : 0;
+      x.live = s.zust === "in" ? `${f}:${a}` : null;
+    }));
+    // Reihenfolge: Punkte, Tordifferenz, Tore; bei Gleichstand die bisherige ESPN-Reihenfolge.
+    z.sort((a, b) => b.pkt - a.pkt || (b.tf - b.ta) - (a.tf - a.ta) || b.tf - a.tf || a.rang0 - b.rang0);
+    z.forEach((x, i) => { x.rang = i + 1; });
+    return { zeilen: z, live: spiele.some(s => s.zust === "in") };
   }
 
   // ---- Wappen-Ersatz und Spielerfotos (Probe) ----
@@ -710,33 +765,73 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     const c = teamFarbe(t), k = t.abbreviation || kuerzel(t.shortDisplayName || t.displayName);
     return `<span class="wappen-ersatz" style="--w:${c};--wt:${schrift(c)}" aria-hidden="true">${esc(k)}</span>`;
   }
-  const FOTO_KEY = "wow-fotos";
+  // Gemerkt wird je Spieler die Bildadresse; nicht Gefundenes als { nicht: Zeitpunkt } und nach 3 Tagen erneut gesucht.
+  const FOTO_KEY = "wow-fotos2";
   const fotoCache = (() => { try { return JSON.parse(localStorage.getItem(FOTO_KEY)) || {}; } catch (e) { return {}; } })();
   const fotoLaeuft = new Map();
+  const fotoUrl = n => typeof fotoCache[n] === "string" ? fotoCache[n] : "";
+  const fotoBekannt = n => typeof fotoCache[n] === "string" || (fotoCache[n] && Date.now() - fotoCache[n].nicht < 3 * 86400000);
   function fotoHtml(sp, team) {
     const c = teamFarbe(team), ini = String(sp.displayName || "").split(/\s+/).map(x => x[0]).slice(0, 2).join("").toUpperCase();
     const head = typeof sp.headshot === "string" ? sp.headshot : sp.headshot && sp.headshot.href;
-    const url = /^https:\/\//.test(head || "") ? head : fotoCache[sp.displayName];
-    return `<span class="foto" style="--w:${c};--wt:${schrift(c)}" data-name="${esc(sp.displayName)}">${url ? `<img src="${esc(url)}" alt="" loading="lazy">` : esc(ini)}</span>`;
+    const url = /^https:\/\//.test(head || "") ? head : fotoUrl(sp.displayName);
+    return `<span class="foto" style="--w:${c};--wt:${schrift(c)}" data-name="${esc(sp.displayName)}" data-team="${esc(team.displayName || "")}">${url ? `<img src="${esc(url)}" alt="" loading="lazy">` : esc(ini)}</span>`;
   }
-  // Foto aus Wikipedia (englisch, dann deutsch); nur, wenn die Seite einen Fußballspieler beschreibt.
-  async function fotoSuchen(name) {
-    for (const sprache of ["en", "de"]) {
-      const u = `https://${sprache}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages%7Cdescription&pithumbsize=160&titles=${encodeURIComponent(name)}`;
+  const ohneAkzent = n => n.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ø/g, "o").replace(/æ/g, "ae").replace(/ß/g, "ss");
+  const FUSSBALL = /football|soccer|fußball/i;
+  const jget = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  // 1. TheSportsDB (freie Spielerdatenbank, viele Fotos auch aus der 2. Bundesliga); bei Namensgleichheit der Spieler des Vereins.
+  async function fotoSportsDb(name, team) {
+    for (const n of [...new Set([name, ohneAkzent(name)])]) {
       try {
-        const j = await fetch(u).then(r => r.json());
-        const p = Object.values((j.query && j.query.pages) || {})[0];
-        if (p && p.thumbnail && /football|soccer|fußball/i.test(p.description || "")) return p.thumbnail.source;
+        const j = await jget(`https://www.thesportsdb.com/api/v1/json/123/searchplayers.php?p=${encodeURIComponent(n.replace(/ /g, "_"))}`);
+        const ps = (j.player || []).filter(p => p.strSport === "Soccer" && (p.strCutout || p.strThumb));
+        const p = ps.find(x => team && x.strTeam && lgleich(team, x.strTeam)) || (ps.length === 1 || !team ? ps[0] : ps.find(x => x.strStatus === "Active") || ps[0]);
+        if (p) return p.strCutout ? p.strCutout + "/small" : p.strThumb + "/small";
       } catch (e) {}
     }
     return "";
   }
+  // 2. Wikipedia: Artikel unter genau dem Namen, sonst Suche „Name footballer“ bzw. „Name Fußballspieler“ (Nachname muss im Titel stehen).
+  async function fotoWikipedia(name) {
+    const nach = ohneAkzent(name.split(/\s+/).pop()).toLowerCase();
+    for (const [sprache, zus] of [["en", "footballer"], ["de", "Fußballspieler"]]) {
+      const basis = `https://${sprache}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages%7Cdescription&pithumbsize=160`;
+      try {
+        const j = await jget(`${basis}&titles=${encodeURIComponent(name)}`);
+        const p = Object.values((j.query && j.query.pages) || {})[0];
+        if (p && p.thumbnail && FUSSBALL.test(p.description || "")) return p.thumbnail.source;
+        const s = await jget(`${basis}&generator=search&gsrlimit=3&gsrsearch=${encodeURIComponent(name + " " + zus)}`);
+        const tr = Object.values((s.query && s.query.pages) || {}).sort((a, b) => (a.index || 9) - (b.index || 9))
+          .find(x => x.thumbnail && FUSSBALL.test(x.description || "") && ohneAkzent(x.title).toLowerCase().includes(nach));
+        if (tr) return tr.thumbnail.source;
+      } catch (e) {}
+    }
+    return "";
+  }
+  // 3. Wikidata: Bild (P18) des Eintrags, der als Fußballspieler beschrieben ist.
+  async function fotoWikidata(name) {
+    try {
+      const j = await jget(`https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language=de&uselang=en&limit=5&search=${encodeURIComponent(name)}`);
+      const tr = (j.search || []).find(x => FUSSBALL.test(x.description || ""));
+      if (!tr) return "";
+      const c = await jget(`https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&property=P18&entity=${tr.id}`);
+      const f = c.claims && c.claims.P18 && c.claims.P18[0].mainsnak.datavalue && c.claims.P18[0].mainsnak.datavalue.value;
+      return f ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/ /g, "_"))}?width=160` : "";
+    } catch (e) { return ""; }
+  }
+  async function fotoSuchen(name, team) {
+    return await fotoSportsDb(name, team) || await fotoWikipedia(name) || await fotoWikidata(name);
+  }
+  // Nacheinander, damit die freien Schnittstellen nicht wegen zu vieler Anfragen sperren.
+  let fotoKette = Promise.resolve();
   function fotosFuellen(wurzel) {
     wurzel.querySelectorAll(".foto[data-name]:not(:has(img))").forEach(el => {
-      const name = el.dataset.name;
-      if (name in fotoCache || fotoLaeuft.has(name)) return;
-      fotoLaeuft.set(name, fotoSuchen(name).then(url => {
-        fotoCache[name] = url;
+      const name = el.dataset.name, team = el.dataset.team;
+      if (fotoBekannt(name) || fotoLaeuft.has(name)) return;
+      fotoLaeuft.set(name, fotoKette = fotoKette.then(() => fotoSuchen(name, team)).then(url => {
+        fotoCache[name] = url || { nicht: Date.now() };
+        fotoLaeuft.delete(name);
         try { localStorage.setItem(FOTO_KEY, JSON.stringify(fotoCache)); } catch (e) {}
         if (url) document.querySelectorAll(".foto[data-name]").forEach(x => {
           if (x.dataset.name === name && !x.querySelector("img")) x.innerHTML = `<img src="${esc(url)}" alt="" loading="lazy">`;
@@ -773,11 +868,14 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     }).join("");
   }
 
-  function tabelleHtml(eintraege, ids) {
-    const w = (e, n) => { const x = e.stats.find(y => y.name === n); return x ? x.displayValue : ""; };
-    const zeilen = eintraege.slice().sort((x, y) => Number(w(x, "rank")) - Number(w(y, "rank"))).map(e =>
-      `<tr${ids.includes(e.team.id) ? ' class="dabei"' : ""}><td>${esc(w(e, "rank"))}</td><td class="v">${esc(vname(e.team.displayName))}</td><td>${esc(w(e, "gamesPlayed"))}</td><td>${esc(w(e, "pointsFor"))}:${esc(w(e, "pointsAgainst"))}</td><td>${esc(w(e, "pointDifferential"))}</td><td>${esc(w(e, "points"))}</td></tr>`);
-    return `<table><thead><tr><th scope="col" aria-label="Platz">#</th><th scope="col" class="v">Verein</th><th scope="col">Sp.</th><th scope="col">Tore</th><th scope="col">Diff.</th><th scope="col">Pkt.</th></tr></thead><tbody>${zeilen.join("")}</tbody></table>`;
+  function tabelleHtml(d, ids) {
+    const { zeilen, live } = liveTabelle(d);
+    const diff = x => { const v = x.tf - x.ta; return v > 0 ? "+" + v : String(v); };
+    const pfeil = x => x.rang < x.rang0 ? '<span class="auf" aria-label="aufgestiegen">▲</span>' : x.rang > x.rang0 ? '<span class="ab" aria-label="abgestiegen">▼</span>' : "";
+    const html = zeilen.map(x =>
+      `<tr class="${ids.includes(x.id) ? "dabei" : ""}${x.live ? " spielt" : ""}"><td>${x.rang}${pfeil(x)}</td><td class="v">${esc(vname(x.e.team.displayName))}${x.live ? ` <span class="lv">${esc(x.live)}</span>` : ""}</td><td>${x.sp}</td><td>${x.tf}:${x.ta}</td><td>${diff(x)}</td><td>${x.pkt}</td></tr>`);
+    const hinweis = live ? `<p class="livehinweis">Live-Tabelle: mit den Zwischenständen der laufenden Spiele</p>` : "";
+    return `${hinweis}<table><thead><tr><th scope="col" aria-label="Platz">#</th><th scope="col" class="v">Verein</th><th scope="col">Sp.</th><th scope="col">Tore</th><th scope="col">Diff.</th><th scope="col">Pkt.</th></tr></thead><tbody>${html.join("")}</tbody></table>`;
   }
 
   function seiteZeichnen() {
@@ -807,7 +905,7 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
       h += `<h2>Tore und Platzverweise</h2>` + (e ? `<div class="karte ereignisse">${e}</div>`
         : `<div class="leer" style="margin-bottom:18px">${tore ? "Die Torschützen sind noch nicht gemeldet." : zust === "post" ? "Keine Tore." : "Bisher keine Tore."}</div>`);
     }
-    if (tabelle && tabelle.length) h += `<h2>Tabelle</h2><div class="karte tabelle">${tabelleHtml(tabelle, b ? [b.heim.team.id, b.gast.team.id] : [])}</div>`;
+    if (tabelle && tabelle.length) h += `<h2>Tabelle</h2><div class="karte tabelle">${tabelleHtml(seite, b ? [b.heim.team.id, b.gast.team.id] : [])}</div>`;
     h += `<a class="google" href="${esc(googleLink(s))}" target="_blank" rel="noopener">Spiel bei Google suchen ›</a>`;
     const ss = document.getElementById("spielseite");
     ss.innerHTML = h;
