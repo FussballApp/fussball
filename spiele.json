@@ -1,261 +1,8 @@
 {
-"stand": 1797678477,
+"stand": 1797764873,
 "quelle": "wowtv.de/live-sport; dazn.com (Programmkalender); Anstoss: openligadb.de, fixturedownload.com; Prime Video: Websuche; 1. FC Bocholt, Fortuna Duesseldorf: datencenter.dfb.de",
 "fehler": [],
 "spiele": [
-{
-"start": 1797678000,
-"dauer": 9000,
-"wettbewerb": "Frauen-Bundesliga",
-"titel": "1. FC Köln - VfB Stuttgart",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797679800,
-"dauer": 9000,
-"wettbewerb": "2. Bundesliga",
-"titel": "FC St. Pauli - Hertha BSC",
-"sender": "Sky Sport Bundesliga 3",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797681600
-},
-{
-"start": 1797679800,
-"dauer": 9000,
-"wettbewerb": "2. Bundesliga",
-"titel": "Karlsruher SC - Dynamo Dresden",
-"sender": "Sky Sport Bundesliga 4",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797681600
-},
-{
-"start": 1797679800,
-"dauer": 9000,
-"wettbewerb": "2. Bundesliga",
-"titel": "VfL Wolfsburg - Arminia Bielefeld",
-"sender": "Sky Sport Bundesliga 5",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797681600
-},
-{
-"start": 1797682800,
-"dauer": 9000,
-"wettbewerb": "Premier League",
-"titel": "FC Brentford - Newcastle United",
-"sender": "Sky Sport Premier League",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797683400
-},
-{
-"start": 1797685200,
-"dauer": 0,
-"wettbewerb": "LaLiga",
-"titel": "FC Sevilla - Santander",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797685200,
-"dauer": 0,
-"wettbewerb": "Frauen-Bundesliga",
-"titel": "1. FC Nürnberg - SV Werder Bremen",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797688800,
-"dauer": 0,
-"wettbewerb": "Serie A",
-"titel": "Sassuolo - Parma",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797685200,
-"dauer": 13500,
-"wettbewerb": "Bundesliga",
-"titel": "Bayer 04 Leverkusen - Eintracht Frankfurt",
-"sender": "Sky Sport Bundesliga 1",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797690600
-},
-{
-"start": 1797685200,
-"dauer": 0,
-"wettbewerb": "Bundesliga",
-"titel": "Bundesliga-Konferenz | 14. Spieltag",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": true,
-"anstoss": 1797690600
-},
-{
-"start": 1797688800,
-"dauer": 9000,
-"wettbewerb": "Bundesliga",
-"titel": "1. FSV Mainz 05 - 1. FC Köln",
-"sender": "Sky Sport Bundesliga 4",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797690600
-},
-{
-"start": 1797688800,
-"dauer": 9000,
-"wettbewerb": "Bundesliga",
-"titel": "FC Augsburg - SC Paderborn 07",
-"sender": "Sky Sport Bundesliga 2",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797690600
-},
-{
-"start": 1797688800,
-"dauer": 9900,
-"wettbewerb": "Bundesliga",
-"titel": "SV Elversberg - Hamburger SV",
-"sender": "Sky Sport Bundesliga 3",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797690600
-},
-{
-"start": 1797691800,
-"dauer": 9000,
-"wettbewerb": "Premier League",
-"titel": "Manchester City - Hull City",
-"sender": "Sky Sport Premier League",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797692400
-},
-{
-"start": 1797691800,
-"dauer": 7800,
-"wettbewerb": "Premier League",
-"titel": "Leeds United - FC Fulham",
-"sender": "Sky Sport Mix",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797692400
-},
-{
-"start": 1797693300,
-"dauer": 0,
-"wettbewerb": "LaLiga",
-"titel": "Valencia - Espanyol",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797699600,
-"dauer": 0,
-"wettbewerb": "Serie A",
-"titel": "Milan - Como",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797697800,
-"dauer": 13500,
-"wettbewerb": "Bundesliga",
-"titel": "RB Leipzig - Borussia Dortmund, tipico Topspiel der Woche",
-"sender": "Sky Sport Bundesliga",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797701400
-},
-{
-"start": 1797700800,
-"dauer": 7800,
-"wettbewerb": "Premier League",
-"titel": "FC Liverpool - Tottenham Hotspur",
-"sender": "Sky Sport Premier League",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797701400
-},
-{
-"start": 1797701400,
-"dauer": 0,
-"wettbewerb": "LaLiga",
-"titel": "Osasuna - Villarreal",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797706800,
-"dauer": 10800,
-"wettbewerb": "2. Bundesliga",
-"titel": "VfL Bochum - 1. FC Magdeburg, tipico Topspiel der Woche",
-"sender": "Sky Sport Bundesliga 2",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797708600
-},
-{
-"start": 1797709500,
-"dauer": 0,
-"wettbewerb": "Serie A",
-"titel": "AS Rom - Juventus",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797710400,
-"dauer": 0,
-"wettbewerb": "LaLiga",
-"titel": "FC Barcelona - Real Sociedad",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
 {
 "start": 1797766200,
 "dauer": 0,
@@ -338,7 +85,7 @@
 "dauer": 7800,
 "wettbewerb": "Premier League",
 "titel": "AFC Sunderland - Crystal Palace",
-"sender": "Sky Sport 7",
+"sender": "",
 "anbieter": "WOW",
 "relive": false,
 "konferenz": false,
@@ -631,6 +378,17 @@
 "anstoss": 1798389000
 },
 {
+"start": 1798397400,
+"dauer": 7800,
+"wettbewerb": "Premier League",
+"titel": "Crystal Palace - FC Arsenal",
+"sender": "Sky Sport Premier League",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1798398000
+},
+{
 "start": 1798572000,
 "dauer": 7800,
 "wettbewerb": "Premier League",
@@ -706,6 +464,39 @@
 "relive": false,
 "konferenz": false,
 "anstoss": 1798659000
+},
+{
+"start": 1798658400,
+"dauer": 7800,
+"wettbewerb": "Premier League",
+"titel": "Newcastle United - Nottingham Forest",
+"sender": "Sky Sport Premier League",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1798659000
+},
+{
+"start": 1798661100,
+"dauer": 7800,
+"wettbewerb": "Premier League",
+"titel": "Aston Villa - FC Liverpool, Match of the Week",
+"sender": "Sky Sport Premier League",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1798661700
+},
+{
+"start": 1798661100,
+"dauer": 7800,
+"wettbewerb": "Premier League",
+"titel": "Ipswich Town - FC Chelsea",
+"sender": "Sky Sport Premier League",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1798661700
 },
 {
 "start": 1798889400,
@@ -798,30 +589,8 @@
 {
 "start": 1798920000,
 "dauer": 0,
-"wettbewerb": "Ligue 1",
-"titel": "Lens - PSG",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1798920000,
-"dauer": 0,
 "wettbewerb": "LaLiga",
 "titel": "Espanyol - FC Barcelona",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1798920000,
-"dauer": 0,
-"wettbewerb": "Ligue 1",
-"titel": "Le Mans - Lyon",
 "sender": "DAZN",
 "anbieter": "DAZN",
 "relive": false,
@@ -855,6 +624,17 @@
 "dauer": 0,
 "wettbewerb": "Serie A",
 "titel": "Como - Lecce",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1798984800,
+"dauer": 0,
+"wettbewerb": "Ligue 1",
+"titel": "Le Mans - Lyon",
 "sender": "DAZN",
 "anbieter": "DAZN",
 "relive": false,
@@ -910,6 +690,17 @@
 "dauer": 0,
 "wettbewerb": "LaLiga",
 "titel": "Santander - Bilbao",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799005500,
+"dauer": 0,
+"wettbewerb": "Ligue 1",
+"titel": "Lens - PSG",
 "sender": "DAZN",
 "anbieter": "DAZN",
 "relive": false,
@@ -1071,6 +862,28 @@
 "anstoss": 1799436600
 },
 {
+"start": 1799503200,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Monza - Frosinone",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799499600,
+"dauer": 0,
+"wettbewerb": "Bundesliga",
+"titel": "Bundesliga-Konferenz | 15. Spieltag",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": true,
+"anstoss": 1799505000
+},
+{
 "start": 1799504100,
 "dauer": 8100,
 "wettbewerb": "Bundesliga",
@@ -1126,6 +939,17 @@
 "anstoss": 1799505000
 },
 {
+"start": 1799514000,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "AS Rom - Milan",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
 "start": 1799512200,
 "dauer": 13500,
 "wettbewerb": "Bundesliga",
@@ -1135,6 +959,17 @@
 "relive": false,
 "konferenz": false,
 "anstoss": 1799515800
+},
+{
+"start": 1799523900,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Bologna - CFC Genua",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
 },
 {
 "start": 1799598600,
