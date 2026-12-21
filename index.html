@@ -1007,7 +1007,7 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     return `<span class="wappen-ersatz" style="--w:${c};--wt:${schrift(c)}" aria-hidden="true">${esc(k)}</span>`;
   }
   // Gemerkt wird je Spieler die Bildadresse; nicht Gefundenes als { nicht: Zeitpunkt } und nach 3 Tagen erneut gesucht.
-  const FOTO_KEY = "wow-fotos2";
+  const FOTO_KEY = "wow-fotos3";
   const fotoCache = (() => { try { return JSON.parse(localStorage.getItem(FOTO_KEY)) || {}; } catch (e) { return {}; } })();
   const fotoLaeuft = new Map();
   const fotoUrl = n => typeof fotoCache[n] === "string" ? fotoCache[n] : "";
@@ -1021,58 +1021,91 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
   const ohneAkzent = n => n.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ø/g, "o").replace(/æ/g, "ae").replace(/ß/g, "ss");
   const FUSSBALL = /football|soccer|fußball/i;
   const jget = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-  // 1. TheSportsDB (freie Spielerdatenbank, viele Fotos auch aus der 2. Bundesliga); bei Namensgleichheit der Spieler des Vereins.
+  const namWorte = n => ohneAkzent(n).replace(/ı/g, "i").replace(/ł/g, "l").replace(/đ/g, "d").toLowerCase().replace(/-/g, " ").replace(/[^a-z ]/g, "").split(/ +/).filter(Boolean);
+  // 1. Premier League: Spielerfotos der Liga über fotos-pl.json (Vereinsname wie bei ESPN -> Namenswörter und Bildnummer), auch für ganz junge Spieler.
+  let plListe = null;
+  async function fotoPremierLeague(name, team) {
+    plListe = plListe || jget("fotos-pl.json").catch(() => ({}));
+    const k = (await plListe)[team], w = namWorte(name);
+    if (!k || !w.length) return "";
+    let tr = k.filter(([n]) => { const x = n.split(" "); return w.every(y => x.includes(y)); });
+    if (!tr.length) tr = k.filter(([n]) => n.split(" ").includes(w[w.length - 1]));
+    return tr.length === 1 ? `https://resources.premierleague.com/premierleague25/photos/players/110x140/${tr[0][1]}.png` : "";
+  }
+  // Frühere Spieler gleichen Namens: Geburtsjahr vor 1980 in der Beschreibung
+  const zuAlt = d => /\b1[89]\d\d\b/.test(d || "") && !/\b(19[89]|20)\d\d?\b/.test(d);
+  const wikiPasst = p => p && p.thumbnail && FUSSBALL.test(p.description || "") && !zuAlt(p.description);
+  const wikiBasis = s => `https://${s}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages%7Cdescription&pithumbsize=160`;
+  // 2. Wikipedia: Artikel unter genau dem Namen
+  async function fotoWikipedia(name) {
+    for (const s of ["en", "de"]) {
+      const j = await jget(`${wikiBasis(s)}&titles=${encodeURIComponent(name)}`), p = Object.values((j.query && j.query.pages) || {})[0];
+      if (wikiPasst(p)) return p.thumbnail.source;
+    }
+    return "";
+  }
+  // 3. TheSportsDB: nur der Spieler des richtigen Vereins (sonst erscheinen Namensvettern). Erlaubt sind 30 Anfragen je Minute, daher Abstand.
+  // Nach einer Sperre gut eine Minute gar nicht fragen, sonst dauert sie an.
+  let sdbZuletzt = 0, sdbPause = 0;
   async function fotoSportsDb(name, team) {
     for (const n of [...new Set([name, ohneAkzent(name)])]) {
-      try {
-        const j = await jget(`https://www.thesportsdb.com/api/v1/json/123/searchplayers.php?p=${encodeURIComponent(n.replace(/ /g, "_"))}`);
-        const ps = (j.player || []).filter(p => p.strSport === "Soccer" && (p.strCutout || p.strThumb));
-        const p = ps.find(x => team && x.strTeam && lgleich(team, x.strTeam)) || (ps.length === 1 || !team ? ps[0] : ps.find(x => x.strStatus === "Active") || ps[0]);
-        if (p) return p.strCutout ? p.strCutout + "/small" : p.strThumb + "/small";
-      } catch (e) {}
+      if (Date.now() < sdbPause) throw new Error("Pause");
+      const warten = sdbZuletzt + 2200 - Date.now();
+      if (warten > 0) await new Promise(r => setTimeout(r, warten));
+      sdbZuletzt = Date.now();
+      const j = await jget(`https://www.thesportsdb.com/api/v1/json/123/searchplayers.php?p=${encodeURIComponent(n.replace(/ /g, "_"))}`).catch(e => { sdbPause = Date.now() + 65000; throw e; });
+      const p = (j.player || []).find(x => x.strSport === "Soccer" && (x.strCutout || x.strThumb) && team && x.strTeam && lgleich(team, x.strTeam));
+      if (p) return (p.strCutout || p.strThumb) + "/small";
+      if ((j.player || []).length) break;
     }
     return "";
   }
-  // 2. Wikipedia: Artikel unter genau dem Namen, sonst Suche „Name footballer“ bzw. „Name Fußballspieler“ (Nachname muss im Titel stehen).
-  async function fotoWikipedia(name) {
-    const nach = ohneAkzent(name.split(/\s+/).pop()).toLowerCase();
-    for (const [sprache, zus] of [["en", "footballer"], ["de", "Fußballspieler"]]) {
-      const basis = `https://${sprache}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages%7Cdescription&pithumbsize=160`;
-      try {
-        const j = await jget(`${basis}&titles=${encodeURIComponent(name)}`);
-        const p = Object.values((j.query && j.query.pages) || {})[0];
-        if (p && p.thumbnail && FUSSBALL.test(p.description || "")) return p.thumbnail.source;
-        const s = await jget(`${basis}&generator=search&gsrlimit=3&gsrsearch=${encodeURIComponent(name + " " + zus)}`);
-        const tr = Object.values((s.query && s.query.pages) || {}).sort((a, b) => (a.index || 9) - (b.index || 9))
-          .find(x => x.thumbnail && FUSSBALL.test(x.description || "") && ohneAkzent(x.title).toLowerCase().includes(nach));
-        if (tr) return tr.thumbnail.source;
-      } catch (e) {}
+  // Gleicher Name: alle Namensteile kommen vor; besteht der Name nur aus einem Wort (Copete), muss er genau stimmen.
+  const gleicherName = (name, titel) => { const w = namWorte(name), x = namWorte(String(titel || "").replace(/\(.*?\)/g, "")); return w.length > 0 && w.every(y => x.includes(y)) && (w.length > 1 || x.length === 1); };
+  // 4. Wikipedia-Suche „Name footballer“ bzw. „Name Fußballspieler“: alle Namensteile müssen im Titel stehen.
+  async function fotoWikiSuche(name) {
+    for (const [s, zus] of [["en", "footballer"], ["de", "Fußballspieler"]]) {
+      const j = await jget(`${wikiBasis(s)}&generator=search&gsrlimit=3&gsrsearch=${encodeURIComponent(name + " " + zus)}`);
+      const tr = Object.values((j.query && j.query.pages) || {}).sort((a, b) => (a.index || 9) - (b.index || 9))
+        .find(x => wikiPasst(x) && gleicherName(name, x.title));
+      if (tr) return tr.thumbnail.source;
     }
     return "";
   }
-  // 3. Wikidata: Bild (P18) des Eintrags, der als Fußballspieler beschrieben ist.
+  // 5. Wikidata: Bild (P18) des Eintrags, der als Fußballspieler beschrieben ist.
   async function fotoWikidata(name) {
-    try {
+    {
       const j = await jget(`https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language=de&uselang=en&limit=5&search=${encodeURIComponent(name)}`);
-      const tr = (j.search || []).find(x => FUSSBALL.test(x.description || ""));
+      const tr = (j.search || []).find(x => FUSSBALL.test(x.description || "") && !zuAlt(x.description) && gleicherName(name, x.label));
       if (!tr) return "";
       const c = await jget(`https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&property=P18&entity=${tr.id}`);
       const f = c.claims && c.claims.P18 && c.claims.P18[0].mainsnak.datavalue && c.claims.P18[0].mainsnak.datavalue.value;
       return f ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/ /g, "_"))}?width=160` : "";
-    } catch (e) { return ""; }
+    }
   }
+  // Antwortet eine Quelle nicht (Sperre, Funkloch), ist das Ergebnis null: nicht als „kein Bild“ merken, sondern später erneut suchen.
   async function fotoSuchen(name, team) {
-    return await fotoSportsDb(name, team) || await fotoWikipedia(name) || await fotoWikidata(name);
+    let offen = false;
+    for (const f of [fotoPremierLeague, fotoWikipedia, fotoSportsDb, fotoWikiSuche, fotoWikidata]) {
+      try { const u = await f(name, team); if (u) return u; } catch (e) { offen = true; }
+    }
+    return offen ? null : "";
   }
+  const fotoSpaeter = new Map();   // Name -> Zeitpunkt, ab dem erneut gesucht wird
   // Nacheinander, damit die freien Schnittstellen nicht wegen zu vieler Anfragen sperren.
   let fotoKette = Promise.resolve();
   function fotosFuellen(wurzel) {
     wurzel.querySelectorAll(".foto[data-name]:not(:has(img))").forEach(el => {
       const name = el.dataset.name, team = el.dataset.team;
-      if (fotoBekannt(name) || fotoLaeuft.has(name)) return;
+      if (fotoBekannt(name) || fotoLaeuft.has(name) || fotoSpaeter.get(name) > Date.now()) return;
       fotoLaeuft.set(name, fotoKette = fotoKette.then(() => fotoSuchen(name, team)).then(url => {
-        fotoCache[name] = url || { nicht: Date.now() };
         fotoLaeuft.delete(name);
+        if (url === null) {
+          fotoSpaeter.set(name, Date.now() + 69000);
+          setTimeout(() => fotosFuellen(document.getElementById("spielseite")), 70000);
+          return;
+        }
+        fotoCache[name] = url || { nicht: Date.now() };
         try { localStorage.setItem(FOTO_KEY, JSON.stringify(fotoCache)); } catch (e) {}
         if (url) document.querySelectorAll(".foto[data-name]").forEach(x => {
           if (x.dataset.name === name && !x.querySelector("img")) x.innerHTML = `<img src="${esc(url)}" alt="" loading="lazy">`;
@@ -1092,7 +1125,7 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
 
   // ---- Torschütze groß ----
   // In der Liste stehen kleine Bildfassungen; hier wird die größere geladen. Bis sie da ist (oder falls es sie nicht gibt), steht die kleine.
-  const grossUrl = u => /thesportsdb\.com/.test(u) ? u.replace(/\/small$/, "") : /\/thumb\/.*\/\d+px-/.test(u) ? u.replace(/\/\d+px-/, "/500px-") : u.replace(/([?&]width=)160$/, "$1500");
+  const grossUrl = u => /resources\.premierleague/.test(u) ? u.replace("/110x140/", "/500x500/") : /thesportsdb\.com/.test(u) ? u.replace(/\/small$/, "") : /\/thumb\/.*\/\d+px-/.test(u) ? u.replace(/\/\d+px-/, "/500px-") : u.replace(/([?&]width=)160$/, "$1500");
   const gross = document.getElementById("grossbild");
   function grossZeigen(el) {
     const img = el.querySelector("img");
