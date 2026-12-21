@@ -1,250 +1,8 @@
 {
-"stand": 1797764873,
+"stand": 1797851433,
 "quelle": "wowtv.de/live-sport; dazn.com (Programmkalender); Anstoss: openligadb.de, fixturedownload.com; Prime Video: Websuche; 1. FC Bocholt, Fortuna Duesseldorf: datencenter.dfb.de",
 "fehler": [],
 "spiele": [
-{
-"start": 1797766200,
-"dauer": 0,
-"wettbewerb": "Serie A",
-"titel": "Fiorentina - Bologna",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797768000,
-"dauer": 9000,
-"wettbewerb": "2. Bundesliga",
-"titel": "1. FC Heidenheim - Eintracht Braunschweig",
-"sender": "Sky Sport Bundesliga 3",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797769800
-},
-{
-"start": 1797768000,
-"dauer": 9000,
-"wettbewerb": "2. Bundesliga",
-"titel": "Hannover 96 - 1. FC Kaiserslautern",
-"sender": "Sky Sport Bundesliga 2",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797769800
-},
-{
-"start": 1797768000,
-"dauer": 9000,
-"wettbewerb": "2. Bundesliga",
-"titel": "SV Darmstadt 98 - SpVgg Greuther Fürth",
-"sender": "Sky Sport Bundesliga 4",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797769800
-},
-{
-"start": 1797771600,
-"dauer": 0,
-"wettbewerb": "LaLiga",
-"titel": "Vallecano - Malaga",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797771600,
-"dauer": 0,
-"wettbewerb": "Frauen-Bundesliga",
-"titel": "RB Leipzig - TSG Hoffenheim",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797774600,
-"dauer": 7800,
-"wettbewerb": "Premier League",
-"titel": "Nottingham Forest - FC Everton",
-"sender": "Sky Sport 6",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797775200
-},
-{
-"start": 1797774600,
-"dauer": 7800,
-"wettbewerb": "Premier League",
-"titel": "AFC Sunderland - Crystal Palace",
-"sender": "",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797775200
-},
-{
-"start": 1797775200,
-"dauer": 0,
-"wettbewerb": "Serie A",
-"titel": "FC Turin - Cagliari",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797775200,
-"dauer": 0,
-"wettbewerb": "Serie A",
-"titel": "Venedig - Monza",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797774300,
-"dauer": 0,
-"wettbewerb": "Bundesliga",
-"titel": "SC Freiburg - VfB Stuttgart",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797777000
-},
-{
-"start": 1797778800,
-"dauer": 0,
-"wettbewerb": "Frauen-Bundesliga",
-"titel": "Hamburger SV - FC Bayern München",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797779700,
-"dauer": 0,
-"wettbewerb": "LaLiga",
-"titel": "Celta Vigo - Atletico Madrid",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797782400,
-"dauer": 9000,
-"wettbewerb": "Premier League",
-"titel": "FC Arsenal - Manchester United, Match of the Week",
-"sender": "Sky Sport Premier League",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797784200
-},
-{
-"start": 1797782400,
-"dauer": 0,
-"wettbewerb": "Bundesliga",
-"titel": "1. FC Union Berlin - TSG Hoffenheim",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797784200
-},
-{
-"start": 1797786000,
-"dauer": 0,
-"wettbewerb": "Serie A",
-"titel": "CFC Genua - Udinese",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797787800,
-"dauer": 0,
-"wettbewerb": "LaLiga",
-"titel": "Getafe - Levante",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797787800,
-"dauer": 0,
-"wettbewerb": "LaLiga",
-"titel": "Alaves - Elche",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797787800,
-"dauer": 0,
-"wettbewerb": "Frauen-Bundesliga",
-"titel": "1. FSV Mainz 05 - Bayer Leverkusen",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797788700,
-"dauer": 0,
-"wettbewerb": "Bundesliga",
-"titel": "FC Schalke 04 - Borussia M'gladbach",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797791400
-},
-{
-"start": 1797795900,
-"dauer": 0,
-"wettbewerb": "Serie A",
-"titel": "Atalanta - Neapel",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797796800,
-"dauer": 0,
-"wettbewerb": "LaLiga",
-"titel": "A Coruna - Real Madrid",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
 {
 "start": 1797872400,
 "dauer": 0,
@@ -541,6 +299,39 @@
 "relive": false,
 "konferenz": false,
 "anstoss": null
+},
+{
+"start": 1798901400,
+"dauer": 7800,
+"wettbewerb": "Premier League",
+"titel": "FC Liverpool - Coventry City",
+"sender": "Sky Sport Premier League",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1798902000
+},
+{
+"start": 1798901400,
+"dauer": 7800,
+"wettbewerb": "Premier League",
+"titel": "Nottingham Forest - FC Fulham",
+"sender": "Sky Sport 2",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1798902000
+},
+{
+"start": 1798901400,
+"dauer": 7800,
+"wettbewerb": "Premier League",
+"titel": "FC Arsenal - Ipswich Town",
+"sender": "",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1798902000
 },
 {
 "start": 1798902900,
@@ -972,13 +763,68 @@
 "anstoss": null
 },
 {
-"start": 1799598600,
-"dauer": 7200,
+"start": 1799580600,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Como - Lazio",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799589600,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Fiorentina - Lecce",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799589600,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Parma - Venedig",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799589600,
+"dauer": 0,
 "wettbewerb": "Bundesliga",
-"titel": "Werder Bremen - 1. FC Union Berlin",
-"sender": "Sky Sport Bundesliga 2",
-"anbieter": "WOW",
-"relive": true,
+"titel": "SV Werder Bremen - 1. FC Union Berlin",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": 1799591400
+},
+{
+"start": 1799596800,
+"dauer": 0,
+"wettbewerb": "Bundesliga",
+"titel": "Hamburger SV - Bayer Leverkusen",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": 1799598600
+},
+{
+"start": 1799600400,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "FC Turin - Atalanta",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
 "konferenz": false,
 "anstoss": null
 },
@@ -992,6 +838,17 @@
 "relive": true,
 "konferenz": false,
 "anstoss": null
+},
+{
+"start": 1799610300,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Inter - Juventus",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
 }
 ],
 "bocholt": [
@@ -1003,7 +860,8 @@
 "tore": "0:0",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/1-spieltag/vfb-03-hilden-1-fc-bocholt-2425378",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 1200
 },
 {
 "start": 1786190400,
@@ -1013,7 +871,8 @@
 "tore": "4:5",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/2-spieltag/1-fc-bocholt-fc-schalke-04-ii-2425386",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 3310
 },
 {
 "start": 1786795200,
@@ -1023,7 +882,8 @@
 "tore": "2:3",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/3-spieltag/borussia-moenchengladbach-ii-1-fc-bocholt-2425396",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 422
 },
 {
 "start": 1787400000,
@@ -1033,7 +893,8 @@
 "tore": "2:2",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/4-spieltag/1-fc-bocholt-sv-roedinghausen-2425407",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 2239
 },
 {
 "start": 1788004800,
@@ -1043,7 +904,8 @@
 "tore": "2:4",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/5-spieltag/sc-paderborn-07-ii-1-fc-bocholt-2425416",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 251
 },
 {
 "start": 1788283800,
@@ -1053,7 +915,8 @@
 "tore": "2:2",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/6-spieltag/1-fc-bocholt-bonner-sc-2425425",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 2664
 },
 {
 "start": 1788609600,
@@ -1063,7 +926,8 @@
 "tore": "1:3",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/7-spieltag/1-fc-bocholt-sportfreunde-siegen-2425434",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 2407
 },
 {
 "start": 1789214400,
@@ -1073,7 +937,8 @@
 "tore": "1:1",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/8-spieltag/sg-wattenscheid-09-1-fc-bocholt-2425443",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 1031
 },
 {
 "start": 1789819200,
@@ -1083,7 +948,8 @@
 "tore": "2:1",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/9-spieltag/1-fc-bocholt-sc-wiedenbrueck-2425449",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 2407
 },
 {
 "start": 1790424000,
@@ -1093,7 +959,8 @@
 "tore": "4:2",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/10-spieltag/borussia-dortmund-ii-1-fc-bocholt-2425465",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 1743
 },
 {
 "start": 1791028800,
@@ -1103,7 +970,8 @@
 "tore": "3:4",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/11-spieltag/1-fc-bocholt-fc-guetersloh-2425467",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 2547
 },
 {
 "start": 1791633600,
@@ -1113,7 +981,8 @@
 "tore": "3:1",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/12-spieltag/rot-weiss-oberhausen-1-fc-bocholt-2425484",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 3725
 },
 {
 "start": 1792238400,
@@ -1123,7 +992,8 @@
 "tore": "1:0",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/13-spieltag/1-fc-bocholt-sportfreunde-lotte-2425485",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 2307
 },
 {
 "start": 1792843200,
@@ -1133,7 +1003,8 @@
 "tore": "3:3",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/14-spieltag/vfl-bochum-ii-1-fc-bocholt-2425497",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 350
 },
 {
 "start": 1793552400,
@@ -1143,7 +1014,8 @@
 "tore": "2:2",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/15-spieltag/1-fc-bocholt-1-fc-koeln-ii-2425503",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 2811
 },
 {
 "start": 1794056400,
@@ -1153,7 +1025,8 @@
 "tore": "4:5",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/16-spieltag/sv-bergisch-gladbach-09-1-fc-bocholt-2425516",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 225
 },
 {
 "start": 1795266000,
@@ -1163,7 +1036,8 @@
 "tore": "0:0",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/17-spieltag/1-fc-bocholt-sv-westfalia-rhynern-2425524",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 2337
 },
 {
 "start": 1795863600,
@@ -1183,7 +1057,8 @@
 "tore": "2:2",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/19-spieltag/fc-schalke-04-ii-1-fc-bocholt-2425539",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 310
 },
 {
 "start": 1797080400,
@@ -1193,7 +1068,8 @@
 "tore": "0:1",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/20-spieltag/1-fc-bocholt-borussia-moenchengladbach-ii-2425549",
-"liga": "Regionalliga West"
+"liga": "Regionalliga West",
+"besucher": 2110
 },
 {
 "start": 1802523600,
@@ -1345,7 +1221,8 @@
 "tore": "2:1",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/1-spieltag/sv-waldhof-mannheim-fortuna-duesseldorf-2424087",
-"liga": "3. Liga"
+"liga": "3. Liga",
+"besucher": 19007
 },
 {
 "start": 1786795200,
@@ -1355,7 +1232,8 @@
 "tore": "0:2",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/2-spieltag/fortuna-duesseldorf-tsg-hoffenheim-ii-2423660",
-"liga": "3. Liga"
+"liga": "3. Liga",
+"besucher": 27419
 },
 {
 "start": 1787936400,
@@ -1365,7 +1243,8 @@
 "tore": "1:0",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/3-spieltag/fortuna-duesseldorf-vfb-stuttgart-ii-2423683",
-"liga": "3. Liga"
+"liga": "3. Liga",
+"besucher": 25805
 },
 {
 "start": 1788715800,
@@ -1375,7 +1254,8 @@
 "tore": "0:0",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/4-spieltag/fortuna-koeln-fortuna-duesseldorf-2423720",
-"liga": "3. Liga"
+"liga": "3. Liga",
+"besucher": 9544
 },
 {
 "start": 1789214400,
@@ -1385,7 +1265,8 @@
 "tore": "2:1",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/5-spieltag/fortuna-duesseldorf-msv-duisburg-2423739",
-"liga": "3. Liga"
+"liga": "3. Liga",
+"besucher": 49325
 },
 {
 "start": 1789491600,
@@ -1395,7 +1276,8 @@
 "tore": "1:2",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/6-spieltag/jahn-regensburg-fortuna-duesseldorf-2423779",
-"liga": "3. Liga"
+"liga": "3. Liga",
+"besucher": 8027
 },
 {
 "start": 1789819200,
@@ -1405,7 +1287,8 @@
 "tore": "1:0",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/7-spieltag/alemannia-aachen-fortuna-duesseldorf-2423803",
-"liga": "3. Liga"
+"liga": "3. Liga",
+"besucher": 30083
 },
 {
 "start": 1791739800,
@@ -1425,7 +1308,8 @@
 "tore": "1:2",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/9-spieltag/preussen-muenster-fortuna-duesseldorf-2423871",
-"liga": "3. Liga"
+"liga": "3. Liga",
+"besucher": 13945
 },
 {
 "start": 1792238400,
@@ -1435,7 +1319,8 @@
 "tore": "1:3",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/10-spieltag/fortuna-duesseldorf-1-fc-saarbruecken-2423883",
-"liga": "3. Liga"
+"liga": "3. Liga",
+"besucher": 34050
 },
 {
 "start": 1792843200,
@@ -1445,7 +1330,8 @@
 "tore": "1:1",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/11-spieltag/hansa-rostock-fortuna-duesseldorf-2423900",
-"liga": "3. Liga"
+"liga": "3. Liga",
+"besucher": 25762
 },
 {
 "start": 1793383200,
@@ -1455,7 +1341,8 @@
 "tore": "0:0",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/12-spieltag/fortuna-duesseldorf-sv-meppen-2423915",
-"liga": "3. Liga"
+"liga": "3. Liga",
+"besucher": 32027
 },
 {
 "start": 1794056400,
@@ -1465,7 +1352,8 @@
 "tore": "3:2",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/13-spieltag/fc-ingolstadt-fortuna-duesseldorf-2423946",
-"liga": "3. Liga"
+"liga": "3. Liga",
+"besucher": 5900
 },
 {
 "start": 1795266000,
@@ -1475,7 +1363,8 @@
 "tore": "3:1",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/14-spieltag/fortuna-duesseldorf-sg-sonnenhof-grossaspach-2423956",
-"liga": "3. Liga"
+"liga": "3. Liga",
+"besucher": 26142
 },
 {
 "start": 1795870800,
@@ -1485,7 +1374,8 @@
 "tore": "3:2",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/15-spieltag/fc-wuerzburger-kickers-fortuna-duesseldorf-2423977",
-"liga": "3. Liga"
+"liga": "3. Liga",
+"besucher": 5500
 },
 {
 "start": 1796484600,
@@ -1495,7 +1385,8 @@
 "tore": "0:0",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/16-spieltag/fortuna-duesseldorf-sv-wehen-wiesbaden-2424015",
-"liga": "3. Liga"
+"liga": "3. Liga",
+"besucher": 26327
 },
 {
 "start": 1797012000,
@@ -1505,17 +1396,19 @@
 "tore": "1:0",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/17-spieltag/fc-viktoria-koeln-fortuna-duesseldorf-2424027",
-"liga": "3. Liga"
+"liga": "3. Liga",
+"besucher": 8300
 },
 {
 "start": 1797791400,
 "uhrzeit": true,
 "heim": "Fortuna Düsseldorf",
 "gast": "Rot-Weiss Essen",
-"tore": null,
+"tore": "2:1",
 "hinweis": "",
 "link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/18-spieltag/fortuna-duesseldorf-rot-weiss-essen-2424039",
-"liga": "3. Liga"
+"liga": "3. Liga",
+"besucher": 49044
 },
 {
 "start": 1800199800,
