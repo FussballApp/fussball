@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#07090d">
 <meta name="robots" content="noindex">
 <title>Fußball bei WOW, DAZN &amp; Prime</title>
+<link rel="apple-touch-icon" href="symbol.png">
+<link rel="icon" type="image/png" href="symbol.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
@@ -232,6 +234,46 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
 #grossbild strong { display: block; margin-top: 14px; font: 700 1.7rem/1.1 var(--display); letter-spacing: .02em; }
 #grossbild span { display: block; margin-top: 4px; color: var(--muted); }
 #grossbild button { margin-top: 14px; min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--surface2); color: var(--fg); font: 600 .95rem var(--body); cursor: pointer; }
+.ereignis .h, .ereignis .g { gap: 8px; }
+.ereignis .foto { width: 40px; height: 40px; }
+.ereignis .wer strong { font-size: .82rem; }
+/* Anbieter- und Vereinsknöpfe: Breite nach Textlänge, damit „Düsseldorf“ ganz zu lesen ist */
+#filter-anbieter { display: flex; flex-wrap: wrap; }
+#filter-anbieter button { flex: 1 1 auto; padding-inline: 8px; }
+/* Sprungknöpfe, Statistik und Aufstellung auf der Spielseite */
+.sprung { display: flex; gap: 6px; margin: 0 0 18px; }
+.sprung button { flex: 1 1 auto; min-height: 40px; border: 0; border-radius: 999px; background: var(--surface); color: var(--fg); font: 600 .84rem var(--body); cursor: pointer; padding: 0 10px; }
+.sprung button:active { background: var(--surface2); }
+.sprung button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#spielseite h2 { scroll-margin-top: 12px; }
+.statz { padding: 7px 0; }
+.statz .w { display: grid; grid-template-columns: 4.2rem 1fr 4.2rem; align-items: baseline; font-variant-numeric: tabular-nums; font-weight: 700; }
+.statz .w span { text-align: center; font-size: .82rem; font-weight: 500; color: var(--muted); }
+.statz .w b:last-child { text-align: right; }
+.statz .b { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 5px; }
+.statz .b i { display: block; height: 6px; border-radius: 999px; background: var(--surface2); overflow: hidden; }
+.statz .b i::before { content: ""; display: block; height: 100%; width: var(--p); border-radius: 999px; background: #66758a; }
+.statz .b i:first-child::before { margin-left: auto; }
+.statz .b i.vorn::before { background: var(--accent); }
+.karte.feld { padding: 0; overflow: hidden; background: repeating-linear-gradient(180deg, #14613b 0 52px, #125836 52px 104px); position: relative; }
+.feld .mannschaft { display: flex; justify-content: space-between; gap: 8px; padding: 9px 14px; background: rgba(4,14,9,.45); font-weight: 700; font-size: .86rem; position: relative; z-index: 1; }
+.feld .haelfte { display: flex; flex-direction: column; gap: 10px; padding: 14px 4px; }
+.feld .haelfte.g { border-top: 2px solid rgba(255,255,255,.35); }
+.feld .haelfte.g::before { content: ""; position: absolute; left: 50%; width: 92px; height: 92px; margin: -61px 0 0 -46px; border: 2px solid rgba(255,255,255,.28); border-radius: 50%; box-sizing: border-box; pointer-events: none; }
+.feld .reihe { display: flex; justify-content: space-around; position: relative; z-index: 1; }
+.sp { flex: 1 1 0; min-width: 0; max-width: 84px; text-align: center; }
+.sp .nr { position: relative; display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 50%; background: var(--w); color: var(--wt);
+  font: 700 1.05rem var(--display); box-shadow: 0 0 0 2px rgba(255,255,255,.75), 0 3px 8px rgba(0,0,0,.45); }
+.sp .nr .kt { position: absolute; top: -4px; right: -7px; width: 9px; height: 13px; border-radius: 2px; background: #ffd23f; box-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.sp .nr .kt.r { background: #e3202f; }
+.sp .nr .tr { position: absolute; top: -7px; left: -11px; font: 700 .72rem/1 var(--body); color: #fff; white-space: nowrap; text-shadow: 0 1px 3px #000; }
+.sp .n { display: block; margin-top: 4px; font: 600 .9rem/1.1 var(--display); letter-spacing: .01em; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+.sp .aus { display: block; font: 600 .7rem/1.2 var(--body); color: #ffc2c6; }
+.wechsel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; font-size: .82rem; }
+.wechsel h3 { margin: 0 0 6px; font: 700 .95rem var(--display); letter-spacing: .02em; }
+.wechsel p { margin: 0 0 7px; line-height: 1.3; overflow-wrap: break-word; }
+.wechsel .mi { color: var(--accent); font-weight: 700; }
+.wechsel .fuer, .wechsel .bank { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .badge.live, .ergebnis.in small::before, .stand-gross.in small::before { animation: none; } }
 </style>
 </head>
@@ -253,7 +295,7 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
   <main id="tage">
     <div class="leer">Hier erscheinen die Fußballspiele, die bei WOW (Sky Sport), DAZN und Prime Video laufen — heute zuerst, dann die nächsten Tage.</div>
   </main>
-  <p class="hinweis">Bei laufenden Spielen steht der Spielstand rechts in der Zeile, mit Spielminute; er wird alle 10 Sekunden erneuert, solange die Seite offen ist (Quelle: ESPN; nicht für die Frauen-Bundesliga und die Konferenzen). Ein Tipp auf ein Spiel öffnet die Spielseite mit Spielstand, Zuschauerzahl (soweit gemeldet), Torschützen und – bei Ligaspielen – der Tabelle; ein Tipp auf das Bild eines Torschützen vergrößert es; bei der Frauen-Bundesliga, den Konferenzen und Re-Live-Sendungen öffnet er die Google-Suche. Pokalspiele tragen das Etikett „Pokal“. Der Stern ☆ rechts merkt einen Verein: seine Spiele werden hervorgehoben. Spiele mit deutscher Beteiligung im Europapokal und in ausländischen Ligen stehen in Fettdruck. Die Knöpfe „Bocholt“ und „Düsseldorf“ zeigen die Ligaspiele des 1. FC Bocholt (Regionalliga West) und von Fortuna Düsseldorf (3. Liga) mit Ergebnissen (Quelle: DFB-Datencenter, täglich aktualisiert; laufender Spielstand von Düsseldorf: OpenLigaDB, ohne Spielminute, kann etwas verzögert sein); ein Tipp auf ein Spiel öffnet dort die Spielseite mit Liveticker. Kurznamen oben: 1. BL/2. BL = Bundesliga, CL = Champions League, EL = Europa League, ECL = Conference League, PL = Premier League, EFL = 2. bis 4. englische Liga, L-Cup = englischer Ligapokal (League Cup). Große Uhrzeit = Anstoß; der Beginn der Übertragung steht darunter. Bei Re-Live-Sendungen und Spielen ohne bekannten Anstoß gilt der Sendebeginn. Die Samstags-Konferenz und die Sonntagsspiele der Bundesliga laufen live bei DAZN; DAZN zeigt außerdem die Champions League, LaLiga, Serie A, Ligue 1 und die Frauen-Bundesliga. Europa League und Conference League laufen bei WOW. Prime Video zeigt je Champions-League-Spieltag ein Dienstagsspiel; es erscheint hier, sobald Amazon die Partie bekanntgegeben hat. Quellen: wowtv.de/live-sport, dazn.com (Programmkalender), Anstoßzeiten von OpenLigaDB und fixturedownload.com, Prime-Spiele aus der Websuche; täglich mittags aktualisiert.</p>
+  <p class="hinweis">Bei laufenden Spielen steht der Spielstand rechts in der Zeile, mit Spielminute; er wird alle 10 Sekunden erneuert, solange die Seite offen ist (Quelle: ESPN; nicht für die Konferenzen). Bei der Frauen-Bundesliga kommt der Stand von OpenLigaDB, oft erst kurz nach Spielende. Ein Tipp auf ein Spiel öffnet die Spielseite mit Spielstand, Zuschauerzahl (soweit gemeldet), Torschützen, Statistik, Aufstellung (ab etwa einer Stunde vor Anpfiff, nicht bei der Frauen-Bundesliga) und – bei Ligaspielen – der Tabelle; ein Tipp auf das Bild eines Torschützen vergrößert es; bei den Konferenzen und Re-Live-Sendungen öffnet er die Google-Suche. Pokalspiele tragen das Etikett „Pokal“. Der Stern ☆ rechts merkt einen Verein: seine Spiele werden hervorgehoben. Spiele mit deutscher Beteiligung im Europapokal und in ausländischen Ligen stehen in Fettdruck. Die Knöpfe „Bocholt“ und „Düsseldorf“ zeigen die Ligaspiele des 1. FC Bocholt (Regionalliga West) und von Fortuna Düsseldorf (3. Liga) mit Ergebnissen (Quelle: DFB-Datencenter, täglich aktualisiert; laufender Spielstand von Düsseldorf: OpenLigaDB, ohne Spielminute, kann etwas verzögert sein); ein Tipp auf ein Spiel öffnet dort die Spielseite mit Liveticker. Kurznamen oben: 1. BL/2. BL = Bundesliga, CL = Champions League, EL = Europa League, ECL = Conference League, PL = Premier League, EFL = 2. bis 4. englische Liga, L-Cup = englischer Ligapokal (League Cup). Große Uhrzeit = Anstoß; der Beginn der Übertragung steht darunter. Bei Re-Live-Sendungen und Spielen ohne bekannten Anstoß gilt der Sendebeginn. Die Samstags-Konferenz und die Sonntagsspiele der Bundesliga laufen live bei DAZN; DAZN zeigt außerdem die Champions League, LaLiga, Serie A, Ligue 1 und die Frauen-Bundesliga. Europa League und Conference League laufen bei WOW. Prime Video zeigt je Champions-League-Spieltag ein Dienstagsspiel; es erscheint hier, sobald Amazon die Partie bekanntgegeben hat. Quellen: wowtv.de/live-sport, dazn.com (Programmkalender), Anstoßzeiten von OpenLigaDB und fixturedownload.com, Prime-Spiele aus der Websuche; täglich mittags aktualisiert.</p>
   </div>
 </div>
 
@@ -567,7 +609,7 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
   const LIGEN = { "Bundesliga": ["ger.1"], "2. Bundesliga": ["ger.2"], "DFB-Pokal": ["ger.dfb_pokal"], "Champions League": ["uefa.champions"],
     "Europa League": ["uefa.europa"], "Conference League": ["uefa.europa.conf"], "Premier League": ["eng.1"], "LaLiga": ["esp.1"],
     "Serie A": ["ita.1"], "Ligue 1": ["fra.1"], "FA Cup": ["eng.fa"], "Copa del Rey": ["esp.copa_del_rey"], "Coppa Italia": ["ita.coppa_italia"],
-    "League Cup": ["eng.league_cup"], "Nations League": ["uefa.nations"], "Länderspiel": ["fifa.friendly"],
+    "Frauen-Bundesliga": ["oldb.ffb1"], "League Cup": ["eng.league_cup"], "Nations League": ["uefa.nations"], "Länderspiel": ["fifa.friendly"],
     "Englische Ligen": ["eng.2", "eng.3", "eng.4", "eng.league_cup", "eng.fa"],
     // Sammelbegriff des WOW-Programms ohne Wettbewerbsangabe: alles abfragen, was dort laufen kann
     "Fußball": ["eng.league_cup", "eng.fa", "eng.1", "eng.2", "eng.3", "eng.4", "uefa.europa", "uefa.europa.conf", "uefa.nations", "fifa.friendly"] };
@@ -576,7 +618,56 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     "eng.4": "Englische Ligen", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League", "uefa.nations": "Nations League", "fifa.friendly": "Länderspiel" };
   const ligenVon = s => s.slug ? [s.slug] : LIGEN[s.wettbewerb] || [];
   const espnDatum = ts => tagKey(ts).replace(/-/g, "");
-  const espnHolen = (liga, datum) => fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${liga}/scoreboard?dates=${datum}`, { cache: "no-store" })
+  // Frauen-Bundesliga: ESPN führt sie nicht, OpenLigaDB schon. Die Spiele werden in die Form der ESPN-Daten gebracht, damit Übersicht und
+  // Spielseite sie ohne Sonderweg zeigen. Eingetragen wird dort von Hand, oft erst bei Spielende: Ohne gemeldeten Stand steht „–:–“, nie 0:0.
+  const istOldb = liga => /^oldb\./.test(liga || "");
+  const oldbSaison = () => { const [j, m] = tagKey(Date.now() / 1000).split("-").map(Number); return m >= 7 ? j : j - 1; };
+  const oldbMerk = {};             // Liga -> { spiele: Map, zeit: { Spieltag: Zeitpunkt } }
+  const ohneFrauen = n => String(n || "").replace(/\s+(Frauen|\(F\))\s*$/, "");
+  const oldbTeam = t => ({ id: String(t.teamId), displayName: ohneFrauen(t.teamName), shortDisplayName: ohneFrauen(t.shortName), logo: t.teamIconUrl });
+  function oldbEvent(m, liga) {
+    const jetzt = Date.now() / 1000, start = Date.parse(m.matchDateTimeUTC) / 1000;
+    const erg = (m.matchResults || []).find(x => x.resultTypeID === 2), h = String(m.team1.teamId), g = String(m.team2.teamId);
+    const tore = (m.goals || []).slice().sort((a, b) => a.scoreTeam1 + a.scoreTeam2 - b.scoreTeam1 - b.scoreTeam2), letztes = tore[tore.length - 1];
+    let state = "pre", name = "", stand = [null, null];
+    if (m.matchIsFinished && erg) { state = "post"; stand = [erg.pointsTeam1, erg.pointsTeam2]; }
+    else if (jetzt >= start) {
+      if (jetzt > start + 9000) { state = "post"; name = "OFFEN"; }
+      else { state = "in"; if (letztes) stand = [letztes.scoreTeam1, letztes.scoreTeam2]; }
+    }
+    let a = 0;
+    const details = tore.map(t => {
+      const heim = t.scoreTeam1 > a; a = t.scoreTeam1;
+      return { scoringPlay: true, ownGoal: t.isOwnGoal, penaltyKick: t.isPenalty, team: { id: heim ? h : g }, clock: { displayValue: t.matchMinute ? t.matchMinute + "'" : "" },
+        athletesInvolved: t.goalGetterName ? [{ displayName: t.goalGetterName, team: { id: heim !== !!t.isOwnGoal ? h : g } }] : null };
+    });
+    return { id: "o" + m.matchID, date: m.matchDateTimeUTC, liga, season: { slug: "" }, status: { type: { name, state } },
+      competitions: [{ attendance: m.numberOfViewers || 0, details, competitors: [
+        { homeAway: "home", score: stand[0], team: oldbTeam(m.team1) }, { homeAway: "away", score: stand[1], team: oldbTeam(m.team2) }] }] };
+  }
+  async function oldbHolen(liga, datum) {
+    const basis = `https://api.openligadb.de/getmatchdata/${liga.slice(5)}/${oldbSaison()}`;
+    const laden = u => fetch(u, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const k = oldbMerk[liga] = oldbMerk[liga] || { spiele: new Map(), zeit: {}, erst: null };
+    // Einmal je Seitenaufruf der ganze Spielplan, danach höchstens alle 30 Sekunden der Spieltag des gefragten Datums.
+    const erste = !k.erst;
+    if (erste) k.erst = laden(basis).then(ms => ms.forEach(m => k.spiele.set(m.matchID, m)));
+    try { await k.erst; } catch (e) { k.erst = null; throw e; }
+    const amTag = () => [...k.spiele.values()].filter(m => espnDatum(Date.parse(m.matchDateTimeUTC) / 1000) === datum);
+    for (const st of new Set(amTag().filter(m => !m.matchIsFinished && Date.parse(m.matchDateTimeUTC) < Date.now()).map(m => m.group.groupOrderID))) {
+      if (erste) k.zeit[st] = Date.now();
+      if (Date.now() - (k.zeit[st] || 0) < 30000) continue;
+      k.zeit[st] = Date.now();
+      (await laden(`${basis}/${st}`)).forEach(m => k.spiele.set(m.matchID, m));
+    }
+    return amTag().map(m => oldbEvent(m, liga));
+  }
+  // Tabelle von OpenLigaDB in der Form der ESPN-Tabelle
+  const oldbTabelle = liga => fetch(`https://api.openligadb.de/getbltable/${liga.slice(5)}/${oldbSaison()}`, { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(z => [{ standings: { entries: z.map((x, i) => ({ team: { id: String(x.teamInfoId), displayName: ohneFrauen(x.teamName) },
+      stats: Object.entries({ rank: i + 1, gamesPlayed: x.matches, pointsFor: x.goals, pointsAgainst: x.opponentGoals, points: x.points }).map(([name, value]) => ({ name, value })) })) } }]);
+  const espnHolen = (liga, datum) => istOldb(liga) ? oldbHolen(liga, datum) : fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${liga}/scoreboard?dates=${datum}`, { cache: "no-store" })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(j => (j.events || []).map(e => Object.assign(e, { liga })));
   // Deutsche Namen in den Programmtiteln -> Schreibweise bei ESPN
@@ -595,6 +686,7 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
   function statusText(st) {
     const n = st.type.name || "";
     if (/POSTPONED|CANCELED|ABANDONED|SUSPENDED/.test(n)) return "abgesagt";
+    if (n === "OFFEN") return "Ergebnis folgt";
     if (st.type.state === "post") return /AET/.test(n) ? "Ende n. V." : /PEN/.test(n) ? "Ende i. E." : "Ende";
     if (/HALFTIME/.test(n)) return "Halbzeit";
     if (/SHOOTOUT/.test(n)) return "Elfmeter";
@@ -644,7 +736,7 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     // Spiele von heute, die angepfiffen sind (15 Minuten Vorlauf) und noch kein Endergebnis haben. Laufend abgefragt wird
     // bis 5 Stunden nach Anpfiff; ältere Spiele von heute einmal je Seitenaufruf, damit das Endergebnis bis Mitternacht steht.
     const offen = daten.spiele.map((s, i) => ({ s, i })).filter(({ s, i }) => ligenVon(s).length && !s.konferenz && !s.relive && teams(s)
-      && tagKey(zp(s)) === heute && zp(s) - 900 <= jetzt && !(live.get(i) && live.get(i).zust === "post")
+      && tagKey(zp(s)) === heute && zp(s) - 900 <= jetzt && !(live.get(i) && live.get(i).zust === "post" && live.get(i).text !== "Ergebnis folgt")
       && (zp(s) + 5 * 3600 >= jetzt || !versucht.has(i)));
     if (!offen.length) return;
     laufend = true;
@@ -732,6 +824,8 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
   window.addEventListener("hashchange", route);
   document.getElementById("tage").addEventListener("click", ev => { if (ev.target.closest('a[href^="#spiel="]')) ausListe = true; });
   document.getElementById("spielseite").addEventListener("click", ev => {
+    const sprung = ev.target.closest("[data-ziel]");
+    if (sprung) { const z = document.getElementById(sprung.dataset.ziel); if (z) z.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); return; }
     if (!ev.target.closest(".zurueck")) return;
     if (ausListe) history.back(); else { history.replaceState(null, "", location.pathname + location.search); route(); }
   });
@@ -741,9 +835,9 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     if (!d || d.holt || document.hidden) return;
     // Weiter nachgesehen wird, solange in der Liga ein Spiel läuft oder die Tabelle ein beendetes Spiel noch nicht enthält.
     if (d.geladen && !d.fehler && (d.tabelle || !d.b) && !ligaOffen(d)) {
-      if (d.b && d.b.ev.status.type.state === "post") return;
+      if (d.b && d.b.ev.status.type.state === "post" && d.b.ev.status.type.name !== "OFFEN") { detailsHolen(d); return; }
       // Vor dem Anpfiff genügt eine Abfrage; ab 15 Minuten vorher wird laufend nachgesehen.
-      if (zp(d.s) - 900 > Date.now() / 1000) return;
+      if (zp(d.s) - 900 > Date.now() / 1000) { detailsHolen(d); return; }
     }
     d.holt = true;
     let ok = 0;
@@ -756,19 +850,97 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     const keineTabelle = !liga || POKAL.has(SLUG_WB[liga] || d.s.wettbewerb) || liga === "fifa.friendly" || (b && /^uefa\./.test(liga) && !/league|group/.test(b.ev.season.slug));
     // Keine Tabelle im Pokal, in K.-o.-Runden des Europapokals und bei Länderspielen
     if (keineTabelle) { if (liga) d.tabelle = []; }
-    else if (!d.tabelle || (ligaOffen(d) && Date.now() - (d.tabZeit || 0) > 60000)) {
+    else if (!d.tabelle || (ligaOffen(d) && Date.now() - (d.tabZeit || 0) > 60000) || (istOldb(liga) && b && b.ev.status.type.state !== d.tabZust)) {
       // ESPN schreibt die Tabelle erst nach Spielende fort; während laufender Spiele wird sie jede Minute neu geholt.
-      await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${liga}/standings`, { cache: "no-store" })
-        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(j => {
-          const gr = (j.children || []).map(c => c.standings.entries), ids = b ? [b.heim.team.id, b.gast.team.id] : [];
+      await (istOldb(liga) ? oldbTabelle(liga) : fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${liga}/standings`, { cache: "no-store" })
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => j.children || []))
+        .then(children => {
+          const gr = children.map(c => c.standings.entries), ids = b ? [b.heim.team.id, b.gast.team.id] : [];
           d.tabelle = gr.length > 1 ? gr.find(g => g.some(e => ids.includes(e.team.id))) || [] : gr[0] || [];
-          d.tabZeit = Date.now();
+          d.tabZeit = Date.now(); d.tabZust = b && b.ev.status.type.state;
         }).catch(() => {});
     }
     if (d.tabelle && d.tabelle.length) grundMerken(d);
     d.holt = false;
     if (seite === d) seiteZeichnen();
+    detailsHolen(d);
+  }
+
+  // ---- Statistik und Aufstellung ----
+  // ESPN-Spielbericht: ab 75 Minuten vor Anpfiff jede Minute (Aufstellung), im Spiel alle 30 Sekunden, nach dem Ende noch einmal.
+  async function detailsHolen(d) {
+    const b = d.b;
+    if (!b || istOldb(b.ev.liga) || d.dholt || document.hidden) return;
+    const zust = b.ev.status.type.state, alt = Date.now() - (d.dzeit || 0);
+    if (zust === "pre" && zp(d.s) - 4500 > Date.now() / 1000) return;
+    if (d.details && d.dzust === zust && (zust === "post" || alt < (zust === "in" ? 30000 : 60000))) return;
+    if (!d.details && alt < 30000) return;
+    d.dholt = true; d.dzeit = Date.now();
+    try {
+      const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${b.ev.liga}/summary?event=${b.ev.id}`, { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json();
+      d.details = { kader: j.rosters || [], stat: (j.boxscore && j.boxscore.teams) || [] }; d.dzust = zust;
+    } catch (e) {}
+    d.dholt = false;
+    if (seite === d && d.details) seiteZeichnen();
+  }
+  const STAT = [["possessionPct", "Ballbesitz", " %"], ["totalShots", "Schüsse"], ["shotsOnTarget", "Schüsse aufs Tor"], ["wonCorners", "Ecken"], ["PASS", "Angekommene Pässe", " %"],
+    ["foulsCommitted", "Fouls"], ["offsides", "Abseits"], ["yellowCards", "Gelbe Karten"], ["redCards", "Rote Karten"]];
+  function statistikHtml(d) {
+    const werte = seiteHG => { const t = d.details.stat.find(x => x.homeAway === seiteHG); if (!t) return {};
+      const w = {}; (t.statistics || []).forEach(x => { const n = parseFloat(x.displayValue); if (!isNaN(n)) w[x.name] = n; });
+      if (w.totalPasses) w.PASS = Math.round(100 * w.accuratePasses / w.totalPasses);
+      return w; };
+    const h = werte("home"), g = werte("away");
+    if (h.possessionPct == null || !(h.possessionPct + g.possessionPct)) return "";
+    // Ballbesitz gerundet so, dass beide Seiten zusammen 100 ergeben
+    h.possessionPct = Math.round(h.possessionPct); g.possessionPct = 100 - h.possessionPct;
+    return STAT.filter(([k]) => h[k] != null && g[k] != null && !(k === "redCards" && !h[k] && !g[k])).map(([k, name, einheit = ""]) => {
+      const max = einheit ? 100 : (h[k] + g[k]) || 1;
+      const balken = (x, y) => `<i class="${x > y ? "vorn" : ""}" style="--p:${Math.round(100 * x / max)}%"></i>`;
+      return `<div class="statz"><div class="w"><b>${zahl(h[k])}${einheit}</b><span>${name}</span><b>${zahl(g[k])}${einheit}</b></div><div class="b" aria-hidden="true">${balken(h[k], g[k])}${balken(g[k], h[k])}</div></div>`;
+    }).join("");
+  }
+  // Reihen auf dem Feld: ESPN nennt Position und Spielsystem. Sortiert wird von hinten nach vorn, dann nach dem System aufgeteilt (4-2-3-1).
+  const tiefe = p => /^G/.test(p) ? 0 : /^(SW|CD|LB|RB|LWB|RWB)/.test(p) ? 1 : /^(DM|LDM|RDM)/.test(p) ? 2 : /^CM/.test(p) ? 3 : /^(LM|RM)/.test(p) ? 3.5 : /^AM/.test(p) ? 4 : p === "F" ? 6 : 5;
+  const quer = p => /-L$/.test(p) ? -1 : /-R$/.test(p) ? 1 : /^LC/.test(p) ? -1 : /^RC/.test(p) ? 1 : /^L/.test(p) ? -2 : /^R/.test(p) ? 2 : 0;
+  function reihen(k) {
+    const elf = (k.roster || []).filter(p => p.starter).map((p, i) => ({ p, i, pos: (p.position && p.position.abbreviation) || "" }));
+    if (elf.length !== 11) return null;
+    elf.sort((a, b) => tiefe(a.pos) - tiefe(b.pos) || a.i - b.i);
+    let sys = String(k.formation || "").split("-").map(Number).filter(n => n > 0);
+    // Ohne brauchbares System: Reihen nach Abwehr, Mittelfeld, Angriff
+    if (sys.reduce((a, n) => a + n, 0) !== 10) sys = [x => x <= 1, x => x > 1 && x < 5, x => x >= 5].map(f => elf.slice(1).filter(x => f(tiefe(x.pos))).length).filter(n => n);
+    const r = [[elf[0]]]; let n = 1;
+    sys.forEach(z => { r.push(elf.slice(n, n + z).sort((a, b) => quer(a.pos) - quer(b.pos) || a.i - b.i)); n += z; });
+    return r.map(z => z.map(x => x.p));
+  }
+  const wert = (p, n) => { const x = (p.stats || []).find(y => y.name === n); return x ? Number(x.value) || 0 : 0; };
+  const minute = p => { const x = (p.plays || []).find(y => y.substitution); return (x && x.clock && x.clock.displayValue) || ""; };
+  const nachname = a => (a && (a.lastName || a.displayName)) || "";
+  function spielerHtml(p, c) {
+    const tore = wert(p, "totalGoals"), rot = wert(p, "redCards"), gelb = wert(p, "yellowCards"), m = minute(p);
+    return `<div class="sp" title="${esc(p.athlete.displayName)}"><span class="nr" style="--w:${c};--wt:${schrift(c)}">${esc(p.jersey || "")}${tore ? `<span class="tr" role="img" aria-label="${tore} Tore">⚽${tore > 1 ? tore : ""}</span>` : ""}${rot || gelb ? `<span class="kt${rot ? " r" : ""}" role="img" aria-label="${rot ? "Platzverweis" : "Gelbe Karte"}"></span>` : ""}</span><span class="n">${esc(nachname(p.athlete))}</span>${p.subbedOut ? `<span class="aus" aria-label="ausgewechselt ${esc(m)}">▼ ${esc(m)}</span>` : ""}</div>`;
+  }
+  function aufstellungHtml(d) {
+    const { b } = d, kh = d.details.kader.find(x => x.homeAway === "home"), kg = d.details.kader.find(x => x.homeAway === "away");
+    const rh = kh && reihen(kh), rg = kg && reihen(kg);
+    if (!rh || !rg) return "";
+    const ch = teamFarbe(b.heim.team); let cg = teamFarbe(b.gast.team);
+    // Gleiche Farben (z. B. zweimal Rot): der Gast bekommt seine Zweitfarbe, sonst Weiß.
+    const nah = (x, y) => [1, 3, 5].reduce((s, i) => s + Math.abs(parseInt(x.substr(i, 2), 16) - parseInt(y.substr(i, 2), 16)), 0) < 140;
+    if (nah(ch, cg)) { const z = hex(b.gast.team.alternateColor); cg = z && !nah(ch, z) ? z : nah(ch, "#ffffff") ? "#20262e" : "#ffffff"; }
+    const reihe = (r, c) => `<div class="reihe">${r.map(p => spielerHtml(p, c)).join("")}</div>`;
+    const kopf = (k, x) => `<div class="mannschaft"><span>${esc(vname(x.team.displayName))}</span><span>${esc(String(k.formation || "").replace(/-[a-z]+$/i, ""))}</span></div>`;
+    // Heim spielt nach unten, dort liegt die linke Seite rechts im Bild.
+    const feld = `<div class="karte feld">${kopf(kh, b.heim)}<div class="haelfte">${rh.map(r => reihe(r.slice().reverse(), ch)).join("")}</div><div class="haelfte g">${rg.slice().reverse().map(r => reihe(r, cg)).join("")}</div>${kopf(kg, b.gast)}</div>`;
+    const bank = (k, x) => {
+      const ein = k.roster.filter(p => p.subbedIn).sort((a, c) => (parseInt(minute(a)) || 0) - (parseInt(minute(c)) || 0)), rest = k.roster.filter(p => !p.starter && !p.subbedIn);
+      const zeichen = p => (wert(p, "totalGoals") ? " ⚽" + (wert(p, "totalGoals") > 1 ? wert(p, "totalGoals") : "") : "") + (wert(p, "redCards") ? " 🟥" : wert(p, "yellowCards") ? " 🟨" : "");
+      return `<div><h3>${esc(vname(x.team.displayName))}</h3>${ein.map(p => `<p><span class="mi">${esc(minute(p))}</span> ${esc(p.athlete.displayName)}${zeichen(p)}${p.subbedInFor && p.subbedInFor.athlete ? ` <span class="fuer">für ${esc(p.subbedInFor.athlete.displayName)}</span>` : ""}</p>`).join("")}${rest.length ? `<p class="bank">Bank: ${rest.map(p => esc(nachname(p.athlete))).join(", ")}</p>` : ""}</div>`;
+    };
+    return feld + `<h2>Wechsel und Bank</h2><div class="karte wechsel">${bank(kh, b.heim)}${bank(kg, b.gast)}</div>`;
   }
 
   // ---- Live-Tabelle ----
@@ -794,7 +966,7 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
   }
   // Noch nicht eingerechnet: laufende Spiele und beendete, für die die Tabelle noch den alten Stand zeigt.
   function offeneSpiele(d) {
-    if (!d.tabelle || !d.tabelle.length) return [];
+    if (!d.tabelle || !d.tabelle.length || (d.b && istOldb(d.b.ev.liga))) return [];
     const gp = {}; d.tabelle.forEach(e => { gp[e.team.id] = tw(e, "gamesPlayed"); });
     const gp0 = d.gp0 || {};
     return ligaSpiele(d).filter(x => gp[x.h] != null && gp[x.g] != null && gp0[x.h] === gp[x.h] && gp0[x.g] === gp[x.g]);
@@ -983,22 +1155,28 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     const zusatz = b ? LIGANAME[b.ev.liga] || rundeText(b.ev) : "";
     // ESPN schreibt 0, solange keine Zahl gemeldet ist.
     const zuschauer = gespielt ? Number(b.ev.competitions[0].attendance) || dfbZahl(s) : 0;
-    const besuch = zuschauer ? `${zahl(zuschauer)} Zuschauer` : gespielt ? "Zuschauerzahl noch nicht gemeldet" : "";
+    const besuch = zuschauer ? `${zahl(zuschauer)} Zuschauer` : gespielt && !istOldb(b.ev.liga) ? "Zuschauerzahl noch nicht gemeldet" : "";
     let h = `<button type="button" class="zurueck">‹ Zurück zur Übersicht</button>
       <div class="karte kopf" style="--c:${farbe(s.wettbewerb)}${b ? `;--th:${teamFarbe(b.heim.team, .55)};--tg:${teamFarbe(b.gast.team, .55)}` : ""}">
         <div class="meta"><span class="wb">${esc(s.wettbewerb)}</span>${zusatz ? `<span>${esc(zusatz)}</span>` : ""}${pokalEtikett(s)}</div>
         <div class="paarung"><div class="team">${logo(b && b.heim)}${esc(nh)}</div>${mitte}<div class="team">${logo(b && b.gast)}${esc(ng)}</div></div>
         <div class="meta"><span>${esc(tagName(zp(s)))}</span><span class="anb" style="--a:var(${ANBIETER[a] || "--other"})">${esc(a)}</span>${s.sender && s.sender !== a ? `<span>${esc(s.sender)}</span>` : ""}<span>Übertragung ab ${uhr(s.start)}</span></div>
         ${besuch ? `<div class="meta besuch"><span>${besuch}</span></div>` : ""}
-      </div>`;
+      </div><!--sprung-->`;
     if (!geladen) h += `<div class="leer">Spielstand wird geladen …</div>`;
     else if (!b) h += `<div class="leer">${fehler ? "Der Spielstand ist gerade nicht abrufbar. Die Seite versucht es alle 10 Sekunden erneut." : "Zu diesem Spiel liegen noch keine Daten vor."}</div>`;
     else if (gespielt) {
       const e = ereignisse(b), tore = Number(b.heim.score) + Number(b.gast.score);
-      h += `<h2>Tore und Platzverweise</h2>` + (e ? `<div class="karte ereignisse">${e}</div>`
-        : `<div class="leer" style="margin-bottom:18px">${tore ? "Die Torschützen sind noch nicht gemeldet." : zust === "post" ? "Keine Tore." : "Bisher keine Tore."}</div>`);
+      h += `<h2>${istOldb(b.ev.liga) ? "Tore" : "Tore und Platzverweise"}</h2>` + (e ? `<div class="karte ereignisse">${e}</div>`
+        : `<div class="leer" style="margin-bottom:18px">${tore ? "Die Torschützen sind noch nicht gemeldet." : text === "Ergebnis folgt" ? "Das Ergebnis ist noch nicht gemeldet." : b.heim.score == null ? "Zwischenstände sind noch nicht gemeldet." : zust === "post" ? "Keine Tore." : "Bisher keine Tore."}</div>`);
     }
-    if (tabelle && tabelle.length) h += `<h2>Tabelle</h2><div class="karte tabelle">${tabelleHtml(seite, b ? [b.heim.team.id, b.gast.team.id] : [])}</div>`;
+    const stat = gespielt && seite.details ? statistikHtml(seite) : "", elf = b && seite.details ? aufstellungHtml(seite) : "";
+    if (stat) h += `<h2 id="s-stat">Statistik</h2><div class="karte">${stat}</div>`;
+    if (elf) h += `<h2 id="s-elf">Aufstellung</h2>${elf}`;
+    const hatTab = tabelle && tabelle.length;
+    // Sprungknöpfe unter dem Kopf, sobald es mehr als die Tabelle gibt
+    if (stat || elf) h = h.replace("<!--sprung-->", `<div class="sprung">${[[stat, "s-stat", "Statistik"], [elf, "s-elf", "Aufstellung"], [hatTab, "s-tab", "Tabelle"]].filter(x => x[0]).map(x => `<button type="button" data-ziel="${x[1]}">${x[2]}</button>`).join("")}</div>`);
+    if (hatTab) h += `<h2 id="s-tab">Tabelle</h2><div class="karte tabelle">${tabelleHtml(seite, b ? [b.heim.team.id, b.gast.team.id] : [])}</div>`;
     h += `<a class="google" href="${esc(googleLink(s))}" target="_blank" rel="noopener">Spiel bei Google suchen ›</a>`;
     const ss = document.getElementById("spielseite");
     ss.innerHTML = h;
