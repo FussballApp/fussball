@@ -281,7 +281,7 @@ button.wer { padding: 0; border: 0; background: none; text-align: inherit; }
         <p>Ein Tipp auf ein Spiel öffnet die Spielseite mit den Unterpunkten Infos, Ticker, Statistik (mit Schusskarte), Aufstellung und Tabelle. Unter „Spiele“ steht jeder Tag der Saison; bei Spielen im Programm von WOW, DAZN oder Prime Video ist der Anbieter genannt. Ein Tipp auf einen Spieler zeigt seine Werte, ein Tipp auf einen Verein Form, Kader und Statistik. Die Aufstellung steht ab etwa einer Stunde vor Anpfiff bereit, nicht bei der Frauen-Bundesliga. Ein Tipp auf das Bild eines Torschützen vergrößert es. Bei Konferenzen und Re-Live-Sendungen öffnet sich die Google-Suche.</p>
         <p>Die Uhrzeit ist der Anstoß; der Beginn der Übertragung steht darunter. Bei Re-Live-Sendungen und Spielen ohne bekannten Anstoß gilt der Sendebeginn. Spiele mit deutscher Beteiligung im Europapokal und in ausländischen Ligen stehen in Fettdruck. Der Stern merkt einen Verein für die Favoriten.</p>
         <p>Die Samstags-Konferenz und die Sonntagsspiele der Bundesliga laufen live bei DAZN; DAZN zeigt außerdem die Champions League, LaLiga, Serie A, Ligue 1 und die Frauen-Bundesliga. Europa League und Conference League laufen bei WOW. Prime Video zeigt je Champions-League-Spieltag ein Dienstagsspiel; es erscheint hier, sobald Amazon die Partie bekanntgegeben hat.</p>
-        <p>Bocholt und Düsseldorf (unter Favoriten): Ergebnisse vom DFB-Datencenter, täglich aktualisiert; laufender Spielstand von Düsseldorf von OpenLigaDB, ohne Spielminute, kann etwas verzögert sein.</p>
+        <p>Unter „Favoriten“ stehen nur die Vereine und Ligen, die du selbst gewählt hast.</p>
         <p>Quellen: wowtv.de/live-sport, dazn.com (Programmkalender), Anstoßzeiten von OpenLigaDB und fixturedownload.com, Prime-Spiele aus der Websuche; täglich mittags aktualisiert. News: kicker.</p>
       </details>
     </div>
@@ -1081,7 +1081,7 @@ button.wer { padding: 0; border: 0; background: none; text-align: inherit; }
       <section class="tag abstand"><h2>Ligen und Pokale<span>${favLigen.size} gewählt</span></h2>${LIGA.map(ligaZeile).join("")}</section>`;
   }
   function favoritenZeichnen() {
-    const punkte = [["meine", "Spiele"], ["wahl", "Auswählen"], ...Object.entries(VEREINE).filter(([k]) => daten[k] && daten[k].length).map(([k, v]) => [k, v.knopf])];
+    const punkte = [["meine", "Spiele"], ["wahl", "Auswählen"]];
     setz(document.getElementById("fav-unter"), unterHtml(punkte, favPunkt));
     const el = document.getElementById("favoriten");
     if (favPunkt === "wahl") { auswahlZeichnen(); return; }
