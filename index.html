@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="Fußball">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<title>Fußball bei WOW, DAZN &amp; Prime</title>
+<title>Fußball</title>
 <link rel="apple-touch-icon" href="symbol.png">
 <link rel="icon" type="image/png" href="symbol.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -256,7 +256,7 @@ button.wer { padding: 0; border: 0; background: none; text-align: inherit; }
   <div id="spielseite" hidden></div>
   <div id="uebersicht">
     <header class="kopfzeile">
-      <h1 id="titel">Fußball bei WOW, DAZN &amp; Prime</h1>
+      <h1 id="titel">Fußball</h1>
       <button type="button" id="modus" aria-label="Zwischen hell und dunkel wechseln"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
     </header>
     <div data-blick="spiele">
@@ -380,7 +380,7 @@ button.wer { padding: 0; border: 0; background: none; text-align: inherit; }
   // ---------- Menüpunkte ----------
   // Adresse: #spiele (oder leer), #news, #ligen, #liga=<Kürzel>, #favoriten, #suche; #spiel=… ist die Spielseite.
   let blick = "spiele", ligaOffenName = null, ligaPunkt = "spiele", favPunkt = "meine", newsPunkt = "fussball", spielPunkt = "tv";
-  const TITEL = { spiele: "Fußball bei WOW, DAZN & Prime", verein: "Verein", news: "News", ligen: "Ligen", favoriten: "Favoriten", suche: "Suche" };
+  const TITEL = { spiele: "Fußball", verein: "Verein", news: "News", ligen: "Ligen", favoriten: "Favoriten", suche: "Suche" };
   const kurzform = w => w.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
   // Zeichnet den offenen Menüpunkt neu (nach neuen Spielständen und jede Minute)
@@ -772,7 +772,12 @@ button.wer { padding: 0; border: 0; background: none; text-align: inherit; }
   // Zweite Mannschaften sind eigene Vereine
   const ZWEITE = / (II|U23|U21)$/;
   const gemerkt = n => ZWEITE.test(n) ? vereine.has(kenn(n)) : meins(n);
+  const fremdBekannt = new Map();   // Name -> Verein aus der weltweiten Suche oder von der Vereinsseite
+  let fremde = [];
+  try { fremde = JSON.parse(localStorage.getItem("wow-fremde") || "[]") || []; } catch (e) {}
   function vereinMerken(n) {
+    const f = fremdBekannt.get(n);
+    if (f && !gemerkt(n) && !fremde.some(x => x.id === f.id)) { fremde.push(f); merken("wow-fremde", JSON.stringify(fremde)); }
     if (gemerkt(n)) vereine = new Set([...vereine].filter(x => x !== kenn(n) && (ZWEITE.test(n) || !passt(n, x))));
     else if (kenn(n)) vereine.add(kenn(n));
     merken("wow-vereine", vereine);
@@ -1016,8 +1021,9 @@ button.wer { padding: 0; border: 0; background: none; text-align: inherit; }
     const el = document.getElementById("verein"), { liga, id } = vereinOffen, e = vereinHolen(liga, id), v = e.wert;
     document.getElementById("titel").textContent = v ? v.name : "Verein";
     if (!v) { setz(el, `<button type="button" class="zurueck" data-zurueck>‹ Zurück</button><div class="leer">${ladeText(e, "")}</div>`); return; }
-    const mitKader = !istOldb(v.liga) && ligaSlug.has(v.liga), jetzt = Date.now() / 1000;
+    const mitKader = !istOldb(v.liga) && v.liga !== "all", jetzt = Date.now() / 1000;
     const punkte = [["uebersicht", "Übersicht"], ["spiele", "Spiele"], ...(mitKader ? [["kader", "Kader"]] : []), ["zahlen", "Statistik"]], punkt = punkte.some(([k]) => k === vereinPunkt) ? vereinPunkt : "uebersicht";
+    if (!istOldb(v.liga) && !alleVereine().some(x => x.id === String(id))) fremdBekannt.set(v.name, { liga: v.liga, id: String(id), name: v.name, logo: v.logo || "" });
     const alle = pflicht(v.sp), inLiga = alle.filter(x => x.liga === v.liga), kommend = v.sp.filter(x => x.status.type.state !== "post" && evZeit(x) > jetzt - 14400);
     const tab = ligaTabHolen(v.liga), platz = ((tab && tab.tabelle) || []).find(x => String(x.team.id) === String(id));
     let h = `<div class="reihe-kopf"><button type="button" class="zurueck" data-zurueck>‹ Zurück</button>${sternKnopf(`data-vereinstern="${esc(v.name)}"`, gemerkt(v.name), v.name)}</div>
@@ -1063,7 +1069,7 @@ button.wer { padding: 0; border: 0; background: none; text-align: inherit; }
       .concat(((wappen.andere || {})[l.slug] || []).map(t => ({ liga: l.slug, id: t[1], name: t[0], logo: t[2] }))).sort((a, b) => a.name.localeCompare(b.name, "de")));
     return vereinsliste;
   }
-  const favVereine = () => { const l = alleVereine(); return [...vereine].map(v => l.find(x => kenn(x.name) === v) || l.find(x => passt(x.name, v) && !ZWEITE.test(x.name))).filter((x, i, a) => x && a.indexOf(x) === i); };
+  const favVereine = () => { const l = alleVereine().concat(fremde); return [...vereine].map(v => l.find(x => kenn(x.name) === v) || l.find(x => passt(x.name, v) && !ZWEITE.test(x.name))).filter((x, i, a) => x && a.indexOf(x) === i); };
   const vereinWahl = v => `<div class="ligazeile"><a class="zeilenlink" href="${esc(vHref(v.liga, v.id))}">${logoBild(v.logo, v.name)}<b>${esc(v.name)}</b></a>${sternKnopf(`data-vereinstern="${esc(v.name)}"`, gemerkt(v.name), v.name)}</div>`;
   function auswahlZeichnen(neu) {
     const el = document.getElementById("favoriten");
@@ -1105,21 +1111,36 @@ button.wer { padding: 0; border: 0; background: none; text-align: inherit; }
   // Sucht im geladenen Programm und in den Spielen von Bocholt und Düsseldorf; dafür wird nichts abgerufen.
   const suchform = t => ohneAkzent(String(t).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue"));
   const suchtext = t => suchform(t) + " " + ohneAkzent(String(t).toLowerCase());
+  let suchFern = "", suchWarten = null;
+  // Vereine außerhalb der geführten Ligen: Suche bei ESPN
+  const fernSuche = q => abrufen("q" + q, 3600000, () => jget(`https://site.web.api.espn.com/apis/common/v3/search?query=${encodeURIComponent(q)}&type=team&sport=soccer&limit=25`)
+    .then(j => (j.items || []).map(t => ({ liga: t.defaultLeagueSlug || t.league || "all", id: String(t.id), name: vname(t.displayName), logo: (t.logos && t.logos[0] && t.logos[0].href) || "" }))), () => { if (blick === "suche") sucheZeichnen(); });
   function sucheZeichnen() {
-    const w = document.getElementById("suchfeld").value.trim().split(/\s+/).filter(Boolean), el = document.getElementById("treffer");
-    if (!w.length) { el.innerHTML = `<div class="leer">Durchsucht wird das Programm von WOW, DAZN und Prime Video sowie die Spiele von Bocholt und Düsseldorf.</div>`; return; }
+    const roh = document.getElementById("suchfeld").value.trim(), w = roh.split(/\s+/).filter(Boolean), el = document.getElementById("treffer");
+    if (!w.length) { el.innerHTML = `<div class="leer">Suche nach einem Verein oder einer Liga.</div>`; return; }
     const trifft = text => { const t = suchtext(text); return w.every(x => t.includes(suchform(x)) || t.includes(ohneAkzent(x.toLowerCase()))); };
-    const jetzt = Date.now() / 1000, heute = tagKey(jetzt);
-    const ligen = ligenListe().filter(x => trifft(x + " " + (KURZ[x] || "")));
-    const spiele = abHeute().filter(s => trifft([s.titel, s.wettbewerb, KURZ[s.wettbewerb] || "", anb(s), s.sender || ""].join(" ")));
-    const eigene = Object.entries(VEREINE).flatMap(([k, v]) => (daten[k] || []).filter(s => tagKey(s.start) >= heute && trifft(`${s.heim} ${s.gast} ${s.liga || v.liga}`)).map(s => vereinZeile(s, jetzt, v)));
+    const ligen = LIGA.filter(x => trifft(x.name + " " + x.land + " " + (KURZ[x.name] || "")));
+    const eigene = alleVereine().filter(x => trifft(x.name)).slice(0, 40);
+    let welt = [], laedt = false;
+    if (suchFern === roh && roh.length >= 3) {
+      const e = fernSuche(roh);
+      laedt = !e.wert && !e.fehler;
+      const da = new Set(eigene.map(x => x.id)), namen = new Set(eigene.map(x => kenn(x.name)));
+      welt = (e.wert || []).filter(x => !da.has(x.id) && !namen.has(kenn(x.name)));
+      welt.forEach(x => fremdBekannt.set(x.name, x));
+    }
+    const spiele = abHeute().filter(x => trifft([x.titel, x.wettbewerb, KURZ[x.wettbewerb] || ""].join(" ")));
     let h = "";
-    if (ligen.length) h += `<section class="tag"><h2>Ligen</h2>${ligen.map(x => `<a class="zeilenlink" href="#liga=${kurzform(x)}"><b>${esc(x)}</b></a>`).join("")}</section>`;
+    if (ligen.length) h += `<section class="tag"><h2>Ligen</h2>${ligen.map(ligaZeile).join("")}</section>`;
+    if (eigene.length) h += `<section class="tag"><h2>Vereine</h2>${eigene.map(vereinWahl).join("")}</section>`;
+    if (welt.length) h += `<section class="tag"><h2>Weitere Vereine</h2>${welt.map(vereinWahl).join("")}</section>`;
     h += tageHtml(tageBilden(spiele));
-    if (eigene.length) h += `<section class="tag"><h2>3. Liga und Regionalliga</h2>${eigene.join("")}</section>`;
-    el.innerHTML = h || `<div class="leer">Nichts gefunden.</div>`;
+    el.innerHTML = h || `<div class="leer">${laedt || (suchFern !== roh && roh.length >= 3) ? "Wird gesucht …" : "Nichts gefunden."}</div>`;
   }
-  document.getElementById("suchfeld").addEventListener("input", () => { if (daten) sucheZeichnen(); });
+  document.getElementById("suchfeld").addEventListener("input", ev => {
+    if (daten) sucheZeichnen();
+    clearTimeout(suchWarten); suchWarten = setTimeout(() => { suchFern = ev.target.value.trim(); if (daten && blick === "suche") sucheZeichnen(); }, 400);
+  });
 
   // ---------- News ----------
   // Öffentlicher Nachrichten-Feed des kicker; abgerufen nur beim Öffnen, je Rubrik höchstens alle 5 Minuten.
