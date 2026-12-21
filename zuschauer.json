@@ -1,0 +1,53 @@
+{
+"spiele": [
+{
+"start": 1797791400,
+"heim": "Fortuna Düsseldorf",
+"gast": "Rot-Weiss Essen",
+"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/18-spieltag/fortuna-duesseldorf-rot-weiss-essen-2424039",
+"zahl": 49044
+},
+{
+"start": 1797777000,
+"heim": "SC Freiburg",
+"gast": "VfB Stuttgart",
+"link": "https://datencenter.dfb.de/datencenter/bundesliga/2026-2027/14-spieltag/sc-freiburg-vfb-stuttgart-2419487",
+"zahl": 34700
+},
+{
+"start": 1797784200,
+"heim": "1. FC Union Berlin",
+"gast": "TSG Hoffenheim",
+"link": "https://datencenter.dfb.de/datencenter/bundesliga/2026-2027/14-spieltag/1-fc-union-berlin-tsg-hoffenheim-2419496",
+"zahl": 20000
+},
+{
+"start": 1797791400,
+"heim": "FC Schalke 04",
+"gast": "Borussia Mönchengladbach",
+"link": "https://datencenter.dfb.de/datencenter/bundesliga/2026-2027/14-spieltag/fc-schalke-04-borussia-moenchengladbach-2419499",
+"zahl": 62278
+},
+{
+"start": 1797769800,
+"heim": "1. FC Heidenheim",
+"gast": "Eintracht Braunschweig",
+"link": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/16-spieltag/1-fc-heidenheim-eintracht-braunschweig-2419486",
+"zahl": 14500
+},
+{
+"start": 1797769800,
+"heim": "Hannover 96",
+"gast": "1. FC Kaiserslautern",
+"link": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/16-spieltag/hannover-96-1-fc-kaiserslautern-2419489",
+"zahl": 40300
+},
+{
+"start": 1797769800,
+"heim": "SV Darmstadt 98",
+"gast": "SpVgg Greuther Fürth",
+"link": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/16-spieltag/sv-darmstadt-98-spvgg-greuther-fuerth-2419491",
+"zahl": 16633
+}
+]
+}
