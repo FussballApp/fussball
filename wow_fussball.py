@@ -274,6 +274,24 @@ def verein_laden(schluessel, fehler):
     fehler.append(f"{schluessel}: keine Spiele gefunden")
     return []
 
+def besucher_ergaenzen(vereine, alt):
+    """Zuschauerzahl der gespielten Vereinsspiele ("Besucher: 49044" auf der Spielseite des DFB). Bekannte Zahlen kommen aus der
+    bisherigen spiele.json; fehlt eine, wird die Spielseite abgerufen, hoechstens 40 je Lauf. Fehler sind unschaedlich."""
+    bekannt = {s["link"]: s["besucher"] for k in vereine for s in alt.get(k, []) if s.get("besucher")}
+    n = 0
+    for liste in vereine.values():
+        for s in reversed(liste):
+            if not s["tore"]: continue
+            if s["link"] in bekannt: s["besucher"] = bekannt[s["link"]]; continue
+            if n >= 40 or not s["link"].startswith("https://datencenter.dfb.de/"): continue
+            n += 1
+            try:
+                m = re.search(r"Besucher:\s*([\d.]+)", holen(s["link"]))
+                if m: s["besucher"] = int(m.group(1).replace(".", ""))
+            except Exception:
+                pass
+            time.sleep(1)
+
 def main(ziel, prime=None):
     roh, fehler = [], []
     for slug in SEITEN:
@@ -327,17 +345,18 @@ def main(ziel, prime=None):
         if s["anstoss"] is None and not s["relive"] and s["wettbewerb"] in quelle: ohne += 1
     if prime: spiele += prime_laden(prime, fehler)
     spiele.sort(key=lambda s: (s["anstoss"] or s["start"], s["start"]))
+    # Letzter Stand neben dem Skript: Rueckfall, wenn das DFB-Datencenter nicht erreichbar ist, und Speicher der Zuschauerzahlen
+    try:
+        import os
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "spiele.json"), encoding="utf-8") as f: alt = json.load(f)
+    except Exception:
+        alt = {}
     vereine = {}
     for k in VEREINE:
         vereine[k] = verein_laden(k, fehler)
         if not vereine[k]:
-            # DFB-Datencenter nicht erreichbar: letzte bekannte Spiele aus der spiele.json neben dem Skript behalten
-            try:
-                import os
-                with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "spiele.json"), encoding="utf-8") as f:
-                    vereine[k] = json.load(f).get(k, [])
-            except Exception:
-                pass
+            vereine[k] = alt.get(k, [])
+    besucher_ergaenzen(vereine, alt)
     daten = {"stand": int(time.time()),
              "quelle": "wowtv.de/live-sport; dazn.com (Programmkalender); Anstoss: openligadb.de, fixturedownload.com; Prime Video: Websuche; 1. FC Bocholt, Fortuna Duesseldorf: datencenter.dfb.de",
              "fehler": fehler, "spiele": spiele, **vereine}

@@ -222,11 +222,22 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
 .tabelle .lv { display: inline-block; font-size: .7rem; font-weight: 700; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #04140b; margin-left: 4px; }
 .tabelle .livehinweis { margin: 6px 12px 4px; font-size: .75rem; color: var(--accent); font-weight: 600; }
 .google { color: var(--accent); }
+.kopf .meta.besuch { margin-top: 6px; font-size: .88rem; font-weight: 600; }
+.foto:has(img) { cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+.foto:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* Torschütze groß: öffnet sich beim Tipp auf das Bild, jeder weitere Tipp schließt */
+#grossbild { border: 0; padding: 0; margin: auto; background: none; color: var(--fg); max-width: 92vw; text-align: center; cursor: zoom-out; }
+#grossbild::backdrop { background: rgba(4,8,12,.88); }
+#grossbild img { display: block; margin: 0 auto; width: min(84vw, 420px); max-height: 70vh; object-fit: contain; border-radius: 20px; background: #dfe5ea; }
+#grossbild strong { display: block; margin-top: 14px; font: 700 1.7rem/1.1 var(--display); letter-spacing: .02em; }
+#grossbild span { display: block; margin-top: 4px; color: var(--muted); }
+#grossbild button { margin-top: 14px; min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--surface2); color: var(--fg); font: 600 .95rem var(--body); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .badge.live, .ergebnis.in small::before, .stand-gross.in small::before { animation: none; } }
 </style>
 </head>
 <body>
 
+<dialog id="grossbild" aria-label="Bild des Spielers"></dialog>
 <div class="wrap">
   <div id="spielseite" hidden></div>
   <div id="uebersicht">
@@ -242,7 +253,7 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
   <main id="tage">
     <div class="leer">Hier erscheinen die Fußballspiele, die bei WOW (Sky Sport), DAZN und Prime Video laufen — heute zuerst, dann die nächsten Tage.</div>
   </main>
-  <p class="hinweis">Bei laufenden Spielen steht der Spielstand rechts in der Zeile, mit Spielminute; er wird alle 10 Sekunden erneuert, solange die Seite offen ist (Quelle: ESPN; nicht für die Frauen-Bundesliga und die Konferenzen). Ein Tipp auf ein Spiel öffnet die Spielseite mit Spielstand, Torschützen und – bei Ligaspielen – der Tabelle; bei der Frauen-Bundesliga, den Konferenzen und Re-Live-Sendungen öffnet er die Google-Suche. Pokalspiele tragen das Etikett „Pokal“. Der Stern ☆ rechts merkt einen Verein: seine Spiele werden hervorgehoben. Spiele mit deutscher Beteiligung im Europapokal und in ausländischen Ligen stehen in Fettdruck. Die Knöpfe „Bocholt“ und „Düsseldorf“ zeigen die Ligaspiele des 1. FC Bocholt (Regionalliga West) und von Fortuna Düsseldorf (3. Liga) mit Ergebnissen (Quelle: DFB-Datencenter, täglich aktualisiert); ein Tipp auf ein Spiel öffnet dort die Spielseite mit Liveticker. Kurznamen oben: 1. BL/2. BL = Bundesliga, CL = Champions League, EL = Europa League, ECL = Conference League, PL = Premier League, EFL = 2. bis 4. englische Liga, L-Cup = englischer Ligapokal (League Cup). Große Uhrzeit = Anstoß; der Beginn der Übertragung steht darunter. Bei Re-Live-Sendungen und Spielen ohne bekannten Anstoß gilt der Sendebeginn. Die Samstags-Konferenz und die Sonntagsspiele der Bundesliga laufen live bei DAZN; DAZN zeigt außerdem die Champions League, LaLiga, Serie A, Ligue 1 und die Frauen-Bundesliga. Europa League und Conference League laufen bei WOW. Prime Video zeigt je Champions-League-Spieltag ein Dienstagsspiel; es erscheint hier, sobald Amazon die Partie bekanntgegeben hat. Quellen: wowtv.de/live-sport, dazn.com (Programmkalender), Anstoßzeiten von OpenLigaDB und fixturedownload.com, Prime-Spiele aus der Websuche; täglich mittags aktualisiert.</p>
+  <p class="hinweis">Bei laufenden Spielen steht der Spielstand rechts in der Zeile, mit Spielminute; er wird alle 10 Sekunden erneuert, solange die Seite offen ist (Quelle: ESPN; nicht für die Frauen-Bundesliga und die Konferenzen). Ein Tipp auf ein Spiel öffnet die Spielseite mit Spielstand, Zuschauerzahl (soweit gemeldet), Torschützen und – bei Ligaspielen – der Tabelle; ein Tipp auf das Bild eines Torschützen vergrößert es; bei der Frauen-Bundesliga, den Konferenzen und Re-Live-Sendungen öffnet er die Google-Suche. Pokalspiele tragen das Etikett „Pokal“. Der Stern ☆ rechts merkt einen Verein: seine Spiele werden hervorgehoben. Spiele mit deutscher Beteiligung im Europapokal und in ausländischen Ligen stehen in Fettdruck. Die Knöpfe „Bocholt“ und „Düsseldorf“ zeigen die Ligaspiele des 1. FC Bocholt (Regionalliga West) und von Fortuna Düsseldorf (3. Liga) mit Ergebnissen (Quelle: DFB-Datencenter, täglich aktualisiert; laufender Spielstand von Düsseldorf: OpenLigaDB, ohne Spielminute, kann etwas verzögert sein); ein Tipp auf ein Spiel öffnet dort die Spielseite mit Liveticker. Kurznamen oben: 1. BL/2. BL = Bundesliga, CL = Champions League, EL = Europa League, ECL = Conference League, PL = Premier League, EFL = 2. bis 4. englische Liga, L-Cup = englischer Ligapokal (League Cup). Große Uhrzeit = Anstoß; der Beginn der Übertragung steht darunter. Bei Re-Live-Sendungen und Spielen ohne bekannten Anstoß gilt der Sendebeginn. Die Samstags-Konferenz und die Sonntagsspiele der Bundesliga laufen live bei DAZN; DAZN zeigt außerdem die Champions League, LaLiga, Serie A, Ligue 1 und die Frauen-Bundesliga. Europa League und Conference League laufen bei WOW. Prime Video zeigt je Champions-League-Spieltag ein Dienstagsspiel; es erscheint hier, sobald Amazon die Partie bekanntgegeben hat. Quellen: wowtv.de/live-sport, dazn.com (Programmkalender), Anstoßzeiten von OpenLigaDB und fixturedownload.com, Prime-Spiele aus der Websuche; täglich mittags aktualisiert.</p>
   </div>
 </div>
 
@@ -273,7 +284,7 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
   // Vereinsreiter: zeigen statt des Programms die Ligaspiele eines Vereins (DFB-Datencenter, Feld gleichen Namens in spiele.json)
   const VEREINE = {
     bocholt: { knopf: "Bocholt", name: "1. FC Bocholt", muster: /bocholt/i, farbe: "--bocholt", liga: "Regionalliga West" },
-    duesseldorf: { knopf: "Düsseldorf", name: "Fortuna Düsseldorf", muster: /fortuna d(ü|ue)sseldorf/i, farbe: "--fortuna", liga: "3. Liga" },
+    duesseldorf: { knopf: "Düsseldorf", name: "Fortuna Düsseldorf", muster: /fortuna d(ü|ue)sseldorf/i, farbe: "--fortuna", liga: "3. Liga", oldb: "Düsseldorf" },
   };
   let verein = null;               // null = Programm, sonst Schlüssel aus VEREINE
   let deutsch = new Set();         // kennzeichnende Wörter deutscher Vereine, aus den Bundesliga-/Pokalspielen im Programm
@@ -343,7 +354,9 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     const wt = new Intl.DateTimeFormat("de-DE", { timeZone: TZ, weekday: "short" }).format(new Date(s.start * 1000)).replace(".", "");
     const heim = v.muster.test(s.heim);
     let erg = "", ergText = "";
-    if (s.tore) {
+    if (s.live) {
+      erg = `<div class="ergebnis in" aria-label="Spielstand ${esc(s.live)}"><b>${esc(s.live)}</b><small>läuft</small></div>`;
+    } else if (s.tore) {
       const [a, b] = s.tore.split(":").map(Number), wir = heim ? a - b : b - a;
       ergText = wir > 0 ? "Sieg" : wir < 0 ? "Niederlage" : "Remis";
       erg = `<div class="ergebnis ${wir > 0 ? "sieg" : wir < 0 ? "nied" : ""}"><b>${esc(s.tore)}</b><small>${ergText}</small></div>`;
@@ -357,7 +370,7 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     return `<div class="block${laeuft ? " laeuft" : ""}"><div class="zeit bz">${datum}<small>${wt}${s.uhrzeit ? " " + uhr(s.start) : ""}</small></div><div class="spiele">
       <div class="zeile" style="--c:var(${v.farbe})"><a class="ziel" href="${esc(link)}" target="_blank" rel="noopener" aria-label="${esc(s.heim)} gegen ${esc(s.gast)}: Spielseite und Liveticker beim DFB">
         <span class="titel bt">${titel}</span>
-        <span class="meta"><span class="wb">${esc(s.liga || v.liga)}</span><span>${heim ? "Heimspiel" : "Auswärtsspiel"}</span>${badges}</span>
+        <span class="meta"><span class="wb">${esc(s.liga || v.liga)}</span><span>${heim ? "Heimspiel" : "Auswärtsspiel"}</span>${s.besucher ? `<span>${zahl(s.besucher)} Zuschauer</span>` : ""}${badges}</span>
       </a>${erg}</div></div></div>`;
   }
 
@@ -372,6 +385,39 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     if (!html) html = `<div class="leer">Keine Spiele von ${esc(v.name)} gefunden.</div>`;
     document.getElementById("tage").innerHTML = `<p class="bkopf">${esc(v.name)} · ${esc((alle[0] && alle[0].liga) || v.liga)} ${esc(saisonText(alle))} · Ein Tipp öffnet die Spielseite mit Liveticker beim DFB.</p>` + html;
   }
+  // Laufender Stand der Vereinsreiter: ESPN führt die 3. Liga nicht, OpenLigaDB schon (die Regionalliga West nicht, daher kein Stand für Bocholt).
+  // Abgefragt wird nur, wenn ein Spiel angepfiffen ist und noch kein Ergebnis in spiele.json steht.
+  const OLDB = { "3. Liga": "bl3", "2. Bundesliga": "bl2", "Bundesliga": "bl1" };
+  let vereinHolt = false, vereinZeit = 0;
+  async function vereinLiveHolen() {
+    const jetzt = Date.now() / 1000;
+    if (vereinHolt || !daten || document.hidden || jetzt - vereinZeit < 25) return;
+    vereinHolt = true; vereinZeit = jetzt;
+    let neu = false;
+    for (const [k, v] of Object.entries(VEREINE)) {
+      const offene = (daten[k] || []).filter(s => v.oldb && !s.tore && !s.hinweis && s.uhrzeit && OLDB[s.liga] && s.start <= jetzt && s.start > jetzt - 3 * 86400);
+      if (!offene.length) continue;
+      const saison = saisonText(daten[k]).slice(0, 4);
+      try {
+        const r = await fetch(`https://api.openligadb.de/getmatchdata/${OLDB[offene[0].liga]}/${saison}/${encodeURIComponent(v.oldb)}`, { cache: "no-store" });
+        if (!r.ok) throw new Error(r.status);
+        const ms = await r.json();
+        for (const s of offene) {
+          const m = ms.find(x => Math.abs(Date.parse(x.matchDateTimeUTC) / 1000 - s.start) < 3 * 3600);
+          if (!m) continue;
+          const erg = (m.matchResults || []).find(x => x.resultTypeID === 2);
+          const tor = (m.goals || []).reduce((a, g) => !a || g.scoreTeam1 + g.scoreTeam2 >= a.scoreTeam1 + a.scoreTeam2 ? g : a, null);
+          s.live = null;
+          if (m.matchIsFinished && erg) s.tore = `${erg.pointsTeam1}:${erg.pointsTeam2}`;
+          else if (jetzt < s.start + 9000) s.live = tor ? `${tor.scoreTeam1}:${tor.scoreTeam2}` : "0:0";
+          neu = true;
+        }
+      } catch (e) {}
+    }
+    vereinHolt = false;
+    if (neu && verein) ansicht();
+  }
+  const zahl = n => Number(n).toLocaleString("de-DE");
   const saisonText = alle => { if (!alle.length) return ""; const j = Number(tagKey(alle[0].start).slice(0, 4)); return `${j}/${String(j + 1).slice(2)}`; };
 
   const googleLink = s => "https://www.google.com/search?q=" + encodeURIComponent(s.konferenz ? `${s.wettbewerb} Ergebnisse` : s.titel.split(",")[0].replace(/\s+[-–]\s+/, " "));
@@ -597,7 +643,7 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     }
     standZeigen(); ansicht();
   }
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) { liveHolen(); seiteHolen(); } });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { liveHolen(); seiteHolen(); vereinLiveHolen(); } });
 
   // ---------- Wettbewerb klären ----------
   // WOW führt manche Spiele nur als „Fußball“ oder „Englische Ligen“ (z. B. den League Cup). Bei ESPN steht, zu welchem Wettbewerb
@@ -775,7 +821,7 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     const c = teamFarbe(team), ini = String(sp.displayName || "").split(/\s+/).map(x => x[0]).slice(0, 2).join("").toUpperCase();
     const head = typeof sp.headshot === "string" ? sp.headshot : sp.headshot && sp.headshot.href;
     const url = /^https:\/\//.test(head || "") ? head : fotoUrl(sp.displayName);
-    return `<span class="foto" style="--w:${c};--wt:${schrift(c)}" data-name="${esc(sp.displayName)}" data-team="${esc(team.displayName || "")}">${url ? `<img src="${esc(url)}" alt="" loading="lazy">` : esc(ini)}</span>`;
+    return `<span class="foto" style="--w:${c};--wt:${schrift(c)}" data-name="${esc(sp.displayName)}" data-team="${esc(team.displayName || "")}" role="button" tabindex="0" aria-label="Bild von ${esc(sp.displayName)} vergrößern">${url ? `<img src="${esc(url)}" alt="" loading="lazy">` : esc(ini)}</span>`;
   }
   const ohneAkzent = n => n.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ø/g, "o").replace(/æ/g, "ae").replace(/ß/g, "ss");
   const FUSSBALL = /football|soccer|fußball/i;
@@ -849,6 +895,26 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     }
   }, true);
 
+  // ---- Torschütze groß ----
+  // In der Liste stehen kleine Bildfassungen; hier wird die größere geladen. Bis sie da ist (oder falls es sie nicht gibt), steht die kleine.
+  const grossUrl = u => /thesportsdb\.com/.test(u) ? u.replace(/\/small$/, "") : /\/thumb\/.*\/\d+px-/.test(u) ? u.replace(/\/\d+px-/, "/500px-") : u.replace(/([?&]width=)160$/, "$1500");
+  const gross = document.getElementById("grossbild");
+  function grossZeigen(el) {
+    const img = el.querySelector("img");
+    if (!img) return;
+    gross.innerHTML = `<img src="${esc(img.src)}" alt="${esc(el.dataset.name)}"><strong>${esc(el.dataset.name)}</strong><span>${esc(vname(el.dataset.team))}</span><button type="button">Schließen</button>`;
+    gross.showModal();
+    const g = grossUrl(img.src), ziel = gross.querySelector("img");
+    if (g !== img.src) { const vor = new Image(); vor.onload = () => { if (ziel.isConnected) ziel.src = g; }; vor.src = g; }
+  }
+  gross.addEventListener("click", () => gross.close());
+  window.addEventListener("hashchange", () => gross.close());
+  document.getElementById("spielseite").addEventListener("click", ev => { const f = ev.target.closest(".foto"); if (f) grossZeigen(f); });
+  document.getElementById("spielseite").addEventListener("keydown", ev => {
+    const f = ev.target.closest(".foto");
+    if (f && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); grossZeigen(f); }
+  });
+
   function ereignisse(b) {
     const h = b.heim.team.id;
     let a = 0, c = 0;
@@ -892,11 +958,15 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
       mitte = `<div class="stand-gross ${zust}"><b>${esc(b.heim.score ?? "–")}:${esc(b.gast.score ?? "–")}</b><small>${esc(text)}</small>${elf}</div>`;
     } else mitte = `<div class="stand-gross"><b>${uhr(b ? Date.parse(b.ev.date) / 1000 : zp(s))}</b><small>${b || s.anstoss ? "Anstoß" : "Sendebeginn"}</small></div>`;
     const zusatz = b ? LIGANAME[b.ev.liga] || rundeText(b.ev) : "";
+    // ESPN schreibt 0, solange keine Zahl gemeldet ist.
+    const zuschauer = gespielt ? Number(b.ev.competitions[0].attendance) || 0 : 0;
+    const besuch = zuschauer ? `${zahl(zuschauer)} Zuschauer` : gespielt ? "Zuschauerzahl nicht gemeldet" : "";
     let h = `<button type="button" class="zurueck">‹ Zurück zur Übersicht</button>
       <div class="karte kopf" style="--c:${farbe(s.wettbewerb)}${b ? `;--th:${teamFarbe(b.heim.team, .55)};--tg:${teamFarbe(b.gast.team, .55)}` : ""}">
         <div class="meta"><span class="wb">${esc(s.wettbewerb)}</span>${zusatz ? `<span>${esc(zusatz)}</span>` : ""}${pokalEtikett(s)}</div>
         <div class="paarung"><div class="team">${logo(b && b.heim)}${esc(nh)}</div>${mitte}<div class="team">${logo(b && b.gast)}${esc(ng)}</div></div>
         <div class="meta"><span>${esc(tagName(zp(s)))}</span><span class="anb" style="--a:var(${ANBIETER[a] || "--other"})">${esc(a)}</span>${s.sender && s.sender !== a ? `<span>${esc(s.sender)}</span>` : ""}<span>Übertragung ab ${uhr(s.start)}</span></div>
+        ${besuch ? `<div class="meta besuch"><span>${besuch}</span></div>` : ""}
       </div>`;
     if (!geladen) h += `<div class="leer">Spielstand wird geladen …</div>`;
     else if (!b) h += `<div class="leer">${fehler ? "Der Spielstand ist gerade nicht abrufbar. Die Seite versucht es alle 10 Sekunden erneut." : "Zu diesem Spiel liegen noch keine Daten vor."}</div>`;
@@ -920,6 +990,8 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
       deutschBauen(); filterBauen(); standZeigen(); zeichnen();
       route();
       klaeren().then(liveHolen);
+      vereinLiveHolen();
+      setInterval(vereinLiveHolen, 30000);
       setInterval(seiteHolen, 10000);
       setInterval(ansicht, 60000);
       setInterval(liveHolen, 10000);   // Spielstände alle 10 Sekunden (nur wenn heute ein Spiel läuft)
