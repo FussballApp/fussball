@@ -385,6 +385,29 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     if (!html) html = `<div class="leer">Keine Spiele von ${esc(v.name)} gefunden.</div>`;
     document.getElementById("tage").innerHTML = `<p class="bkopf">${esc(v.name)} · ${esc((alle[0] && alle[0].liga) || v.liga)} ${esc(saisonText(alle))} · Ein Tipp öffnet die Spielseite mit Liveticker beim DFB.</p>` + html;
   }
+  // Zuschauerzahlen vom DFB (Bundesliga, 2. Bundesliga, Bocholt, Düsseldorf): Ein GitHub-Ablauf schreibt sie abends stündlich in
+  // zuschauer.json. Gelesen wird die Datei direkt aus der Ablage, weil seine Änderungen die Seite selbst nicht neu veröffentlichen.
+  let dfbZahlen = [];
+  async function zuschauerHolen() {
+    if (!daten || document.hidden) return;
+    try {
+      const r = await fetch("https://raw.githubusercontent.com/FussballApp/fussball/main/zuschauer.json", { cache: "no-store" });
+      if (!r.ok) return;
+      dfbZahlen = (await r.json()).spiele || [];
+    } catch (e) { return; }
+    Object.keys(VEREINE).forEach(k => (daten[k] || []).forEach(s => {
+      const z = dfbZahlen.find(x => x.link === s.link);
+      if (z && !s.besucher) s.besucher = z.zahl;
+    }));
+    if (verein) ansicht();
+    if (seite) seiteZeichnen();
+  }
+  const dfbZahl = s => {
+    const t = teams(s);
+    if (!t || !["Bundesliga", "2. Bundesliga"].includes(s.wettbewerb)) return 0;
+    const z = dfbZahlen.find(x => Math.abs(x.start - zp(s)) < 3 * 3600 && lgleich(t[0], x.heim) && lgleich(t[1], x.gast));
+    return z ? z.zahl : 0;
+  };
   // Laufender Stand der Vereinsreiter: ESPN führt die 3. Liga nicht, OpenLigaDB schon (die Regionalliga West nicht, daher kein Stand für Bocholt).
   // Abgefragt wird nur, wenn ein Spiel angepfiffen ist und noch kein Ergebnis in spiele.json steht.
   const OLDB = { "3. Liga": "bl3", "2. Bundesliga": "bl2", "Bundesliga": "bl1" };
@@ -643,7 +666,7 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     }
     standZeigen(); ansicht();
   }
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) { liveHolen(); seiteHolen(); vereinLiveHolen(); } });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { liveHolen(); seiteHolen(); vereinLiveHolen(); zuschauerHolen(); } });
 
   // ---------- Wettbewerb klären ----------
   // WOW führt manche Spiele nur als „Fußball“ oder „Englische Ligen“ (z. B. den League Cup). Bei ESPN steht, zu welchem Wettbewerb
@@ -959,8 +982,8 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
     } else mitte = `<div class="stand-gross"><b>${uhr(b ? Date.parse(b.ev.date) / 1000 : zp(s))}</b><small>${b || s.anstoss ? "Anstoß" : "Sendebeginn"}</small></div>`;
     const zusatz = b ? LIGANAME[b.ev.liga] || rundeText(b.ev) : "";
     // ESPN schreibt 0, solange keine Zahl gemeldet ist.
-    const zuschauer = gespielt ? Number(b.ev.competitions[0].attendance) || 0 : 0;
-    const besuch = zuschauer ? `${zahl(zuschauer)} Zuschauer` : gespielt ? "Zuschauerzahl nicht gemeldet" : "";
+    const zuschauer = gespielt ? Number(b.ev.competitions[0].attendance) || dfbZahl(s) : 0;
+    const besuch = zuschauer ? `${zahl(zuschauer)} Zuschauer` : gespielt ? "Zuschauerzahl noch nicht gemeldet" : "";
     let h = `<button type="button" class="zurueck">‹ Zurück zur Übersicht</button>
       <div class="karte kopf" style="--c:${farbe(s.wettbewerb)}${b ? `;--th:${teamFarbe(b.heim.team, .55)};--tg:${teamFarbe(b.gast.team, .55)}` : ""}">
         <div class="meta"><span class="wb">${esc(s.wettbewerb)}</span>${zusatz ? `<span>${esc(zusatz)}</span>` : ""}${pokalEtikett(s)}</div>
@@ -991,6 +1014,8 @@ button.tz { border: 0; background: var(--surface); border-radius: 12px; }
       route();
       klaeren().then(liveHolen);
       vereinLiveHolen();
+      zuschauerHolen();
+      setInterval(zuschauerHolen, 300000);
       setInterval(vereinLiveHolen, 30000);
       setInterval(seiteHolen, 10000);
       setInterval(ansicht, 60000);
