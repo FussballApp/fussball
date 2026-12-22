@@ -1,41 +1,8 @@
 {
-"stand": 1797851433,
+"stand": 1797937686,
 "quelle": "wowtv.de/live-sport; dazn.com (Programmkalender); Anstoss: openligadb.de, fixturedownload.com; Prime Video: Websuche; 1. FC Bocholt, Fortuna Duesseldorf: datencenter.dfb.de",
 "fehler": [],
 "spiele": [
-{
-"start": 1797872400,
-"dauer": 0,
-"wettbewerb": "Frauen-Bundesliga",
-"titel": "VfL Wolfsburg - 1. FC Union Berlin",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1797882900,
-"dauer": 7500,
-"wettbewerb": "Premier League",
-"titel": "FC Chelsea - Aston Villa",
-"sender": "Sky Sport Premier League",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1797883200
-},
-{
-"start": 1797883200,
-"dauer": 0,
-"wettbewerb": "LaLiga",
-"titel": "Bilbao - Real Betis",
-"sender": "DAZN",
-"anbieter": "DAZN",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
 {
 "start": 1798287600,
 "dauer": 7800,
@@ -48,11 +15,22 @@
 "anstoss": 1798288200
 },
 {
+"start": 1798295400,
+"dauer": 10200,
+"wettbewerb": "Premier League",
+"titel": "Live PL: Samstags-Konferenz",
+"sender": "Sky Sport Premier League",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": true,
+"anstoss": 1798297200
+},
+{
 "start": 1798296600,
 "dauer": 7800,
 "wettbewerb": "Premier League",
-"titel": "FC Everton - AFC Sunderland",
-"sender": "Sky Sport Premier League",
+"titel": "FC Fulham - Brighton & Hove Albion",
+"sender": "Sky Sport Mix",
 "anbieter": "WOW",
 "relive": false,
 "konferenz": false,
@@ -62,8 +40,8 @@
 "start": 1798296600,
 "dauer": 7800,
 "wettbewerb": "Premier League",
-"titel": "FC Fulham - Brighton & Hove Albion",
-"sender": "Sky Sport Premier League",
+"titel": "FC Everton - AFC Sunderland",
+"sender": "Sky Sport 2",
 "anbieter": "WOW",
 "relive": false,
 "konferenz": false,
@@ -74,7 +52,7 @@
 "dauer": 7800,
 "wettbewerb": "Premier League",
 "titel": "Ipswich Town - FC Brentford",
-"sender": "Sky Sport Premier League",
+"sender": "",
 "anbieter": "WOW",
 "relive": false,
 "konferenz": false,
@@ -85,7 +63,7 @@
 "dauer": 7800,
 "wettbewerb": "Premier League",
 "titel": "Tottenham Hotspur - AFC Bournemouth",
-"sender": "Sky Sport Premier League",
+"sender": "",
 "anbieter": "WOW",
 "relive": false,
 "konferenz": false,
@@ -115,7 +93,7 @@
 },
 {
 "start": 1798379400,
-"dauer": 7800,
+"dauer": 9000,
 "wettbewerb": "Premier League",
 "titel": "Coventry City - FC Chelsea",
 "sender": "Sky Sport Premier League",
@@ -125,8 +103,8 @@
 "anstoss": 1798380000
 },
 {
-"start": 1798387200,
-"dauer": 7800,
+"start": 1798388400,
+"dauer": 9000,
 "wettbewerb": "Premier League",
 "titel": "Manchester United - Nottingham Forest",
 "sender": "Sky Sport Premier League",
@@ -334,10 +312,32 @@
 "anstoss": 1798902000
 },
 {
+"start": 1798901400,
+"dauer": 7800,
+"wettbewerb": "Premier League",
+"titel": "FC Brentford - Crystal Palace",
+"sender": "",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1798902000
+},
+{
 "start": 1798902900,
 "dauer": 0,
 "wettbewerb": "LaLiga",
 "titel": "Levante - Valencia",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1798905600,
+"dauer": 0,
+"wettbewerb": "Ligue 1",
+"titel": "Brest - Marseille",
 "sender": "DAZN",
 "anbieter": "DAZN",
 "relive": false,
@@ -382,6 +382,50 @@
 "dauer": 0,
 "wettbewerb": "LaLiga",
 "titel": "Espanyol - FC Barcelona",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1798920000,
+"dauer": 0,
+"wettbewerb": "Ligue 1",
+"titel": "Monaco - Nizza",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1798920000,
+"dauer": 0,
+"wettbewerb": "Ligue 1",
+"titel": "Lorient - Auxerre",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1798920000,
+"dauer": 0,
+"wettbewerb": "Ligue 1",
+"titel": "Troyes - Rennes",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1798920000,
+"dauer": 0,
+"wettbewerb": "Ligue 1",
+"titel": "Toulouse - Angers",
 "sender": "DAZN",
 "anbieter": "DAZN",
 "relive": false,
@@ -448,6 +492,28 @@
 "dauer": 0,
 "wettbewerb": "LaLiga",
 "titel": "Real Madrid - Getafe",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1798992900,
+"dauer": 0,
+"wettbewerb": "Ligue 1",
+"titel": "Lille - Straßburg",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1798992900,
+"dauer": 0,
+"wettbewerb": "Ligue 1",
+"titel": "Paris FC - Le Havre",
 "sender": "DAZN",
 "anbieter": "DAZN",
 "relive": false,
@@ -849,6 +915,28 @@
 "relive": false,
 "konferenz": false,
 "anstoss": null
+},
+{
+"start": 1799688600,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Cagliari - Sassuolo",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799696700,
+"dauer": 0,
+"wettbewerb": "Serie A",
+"titel": "Udinese - Neapel",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
 }
 ],
 "bocholt": [
@@ -1040,16 +1128,6 @@
 "besucher": 2337
 },
 {
-"start": 1795863600,
-"uhrzeit": false,
-"heim": "1. FC Bocholt",
-"gast": "VfB 03 Hilden",
-"tore": null,
-"hinweis": "verlegt",
-"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/18-spieltag/1-fc-bocholt-vfb-03-hilden-2425536",
-"liga": "Regionalliga West"
-},
-{
 "start": 1796409000,
 "uhrzeit": true,
 "heim": "FC Schalke 04 II",
@@ -1070,6 +1148,16 @@
 "link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/20-spieltag/1-fc-bocholt-borussia-moenchengladbach-ii-2425549",
 "liga": "Regionalliga West",
 "besucher": 2110
+},
+{
+"start": 1801918800,
+"uhrzeit": true,
+"heim": "1. FC Bocholt",
+"gast": "VfB 03 Hilden",
+"tore": null,
+"hinweis": "",
+"link": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/18-spieltag/1-fc-bocholt-vfb-03-hilden-2425536",
+"liga": "Regionalliga West"
 },
 {
 "start": 1802523600,
