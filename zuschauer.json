@@ -1,18 +1,3 @@
 {
-"spiele": [
-{
-"start": 1797791400,
-"heim": "Fortuna Düsseldorf",
-"gast": "Rot-Weiss Essen",
-"link": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/18-spieltag/fortuna-duesseldorf-rot-weiss-essen-2424039",
-"zahl": 49044
-},
-{
-"start": 1797791400,
-"heim": "FC Schalke 04",
-"gast": "Borussia Mönchengladbach",
-"link": "https://datencenter.dfb.de/datencenter/bundesliga/2026-2027/14-spieltag/fc-schalke-04-borussia-moenchengladbach-2419499",
-"zahl": 62278
-}
-]
+"spiele": []
 }
