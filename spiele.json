@@ -1,5 +1,5 @@
 {
-"stand": 1797937686,
+"stand": 1798024083,
 "quelle": "wowtv.de/live-sport; dazn.com (Programmkalender); Anstoss: openligadb.de, fixturedownload.com; Prime Video: Websuche; 1. FC Bocholt, Fortuna Duesseldorf: datencenter.dfb.de",
 "fehler": [],
 "spiele": [
@@ -18,7 +18,7 @@
 "start": 1798295400,
 "dauer": 10200,
 "wettbewerb": "Premier League",
-"titel": "Live PL: Samstags-Konferenz",
+"titel": "Live PL: Samstags-Konferenz, 17. Spieltag",
 "sender": "Sky Sport Premier League",
 "anbieter": "WOW",
 "relive": false,
@@ -52,7 +52,7 @@
 "dauer": 7800,
 "wettbewerb": "Premier League",
 "titel": "Ipswich Town - FC Brentford",
-"sender": "",
+"sender": "Sky Sport 3",
 "anbieter": "WOW",
 "relive": false,
 "konferenz": false,
@@ -63,7 +63,7 @@
 "dauer": 7800,
 "wettbewerb": "Premier League",
 "titel": "Tottenham Hotspur - AFC Bournemouth",
-"sender": "",
+"sender": "Sky Sport 1",
 "anbieter": "WOW",
 "relive": false,
 "konferenz": false,
@@ -293,6 +293,17 @@
 "start": 1798901400,
 "dauer": 7800,
 "wettbewerb": "Premier League",
+"titel": "FC Arsenal - Ipswich Town",
+"sender": "Sky Sport 1",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1798902000
+},
+{
+"start": 1798901400,
+"dauer": 7800,
+"wettbewerb": "Premier League",
 "titel": "Nottingham Forest - FC Fulham",
 "sender": "Sky Sport 2",
 "anbieter": "WOW",
@@ -304,19 +315,8 @@
 "start": 1798901400,
 "dauer": 7800,
 "wettbewerb": "Premier League",
-"titel": "FC Arsenal - Ipswich Town",
-"sender": "",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1798902000
-},
-{
-"start": 1798901400,
-"dauer": 7800,
-"wettbewerb": "Premier League",
 "titel": "FC Brentford - Crystal Palace",
-"sender": "",
+"sender": "Sky Sport 3",
 "anbieter": "WOW",
 "relive": false,
 "konferenz": false,
@@ -631,6 +631,17 @@
 "anstoss": null
 },
 {
+"start": 1799179200,
+"dauer": 0,
+"wettbewerb": "Copa del Rey",
+"titel": "Majadahonda - Atletico Madrid",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
 "start": 1799235000,
 "dauer": 0,
 "wettbewerb": "Serie A",
@@ -664,10 +675,32 @@
 "anstoss": null
 },
 {
+"start": 1799249400,
+"dauer": 0,
+"wettbewerb": "Copa del Rey",
+"titel": "Antequera - Real Sociedad",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
 "start": 1799254800,
 "dauer": 0,
 "wettbewerb": "Serie A",
 "titel": "Atalanta - Como",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799257500,
+"dauer": 0,
+"wettbewerb": "Copa del Rey",
+"titel": "Bilbao - A Coruna",
 "sender": "DAZN",
 "anbieter": "DAZN",
 "relive": false,
@@ -686,6 +719,17 @@
 "anstoss": null
 },
 {
+"start": 1799265600,
+"dauer": 0,
+"wettbewerb": "Copa del Rey",
+"titel": "CE Europa - Real Madrid",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
 "start": 1799343000,
 "dauer": 0,
 "wettbewerb": "Serie A",
@@ -697,10 +741,54 @@
 "anstoss": null
 },
 {
+"start": 1799344800,
+"dauer": 0,
+"wettbewerb": "Copa del Rey",
+"titel": "Castellon - Real Betis",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799348400,
+"dauer": 0,
+"wettbewerb": "Copa del Rey",
+"titel": "Teneriffa - FC Sevilla",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
 "start": 1799351100,
 "dauer": 0,
 "wettbewerb": "Serie A",
 "titel": "Neapel - Cagliari",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799352000,
+"dauer": 0,
+"wettbewerb": "Copa del Rey",
+"titel": "Gijon - FC Barcelona",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799352000,
+"dauer": 0,
+"wettbewerb": "Copa del Rey",
+"titel": "Valencia - Alaves",
 "sender": "DAZN",
 "anbieter": "DAZN",
 "relive": false,
@@ -741,55 +829,55 @@
 "anstoss": 1799505000
 },
 {
-"start": 1799504100,
-"dauer": 8100,
-"wettbewerb": "Bundesliga",
-"titel": "Eintracht Frankfurt - FC Schalke 04",
-"sender": "Sky Sport Bundesliga 1",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1799505000
-},
-{
-"start": 1799504100,
-"dauer": 8100,
-"wettbewerb": "Bundesliga",
-"titel": "VfB Stuttgart - FC Augsburg",
-"sender": "Sky Sport Bundesliga 2",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1799505000
-},
-{
-"start": 1799504100,
+"start": 1799503200,
 "dauer": 9000,
 "wettbewerb": "Bundesliga",
 "titel": "1. FC Köln - SC Freiburg",
-"sender": "Sky Sport Bundesliga 3",
+"sender": "Sky Sport Bundesliga, Sky Sport Bundesliga 3",
 "anbieter": "WOW",
 "relive": false,
 "konferenz": false,
 "anstoss": 1799505000
 },
 {
-"start": 1799504100,
+"start": 1799503200,
+"dauer": 9000,
+"wettbewerb": "Bundesliga",
+"titel": "Eintracht Frankfurt - FC Schalke 04",
+"sender": "Sky Sport Bundesliga, Sky Sport Bundesliga 1",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1799505000
+},
+{
+"start": 1799503200,
 "dauer": 9000,
 "wettbewerb": "Bundesliga",
 "titel": "SC Paderborn 07 - RB Leipzig",
-"sender": "Sky Sport Bundesliga 4",
+"sender": "Sky Sport Bundesliga, Sky Sport Bundesliga 4",
 "anbieter": "WOW",
 "relive": false,
 "konferenz": false,
 "anstoss": 1799505000
 },
 {
-"start": 1799504100,
+"start": 1799503200,
 "dauer": 9000,
 "wettbewerb": "Bundesliga",
 "titel": "TSG Hoffenheim - SV Elversberg",
-"sender": "Sky Sport Bundesliga 5",
+"sender": "Sky Sport Bundesliga, Sky Sport Bundesliga 5",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1799505000
+},
+{
+"start": 1799503200,
+"dauer": 9000,
+"wettbewerb": "Bundesliga",
+"titel": "VfB Stuttgart - FC Augsburg",
+"sender": "Sky Sport Bundesliga, Sky Sport Bundesliga 2",
 "anbieter": "WOW",
 "relive": false,
 "konferenz": false,
@@ -808,9 +896,9 @@
 },
 {
 "start": 1799512200,
-"dauer": 13500,
+"dauer": 12600,
 "wettbewerb": "Bundesliga",
-"titel": "Borussia M'gladbach - FC Bayern München, tipico Topspiel der Woche",
+"titel": "Borussia M'gladbach - Bayern München, tipico Topspiel der Woche",
 "sender": "Sky Sport Bundesliga",
 "anbieter": "WOW",
 "relive": false,
@@ -898,7 +986,7 @@
 "start": 1799605800,
 "dauer": 7200,
 "wettbewerb": "Bundesliga",
-"titel": "Hamburger SV - Bayer Leverkusen",
+"titel": "Hamburger SV - Bayer 04 Leverkusen",
 "sender": "Sky Sport Bundesliga 2",
 "anbieter": "WOW",
 "relive": true,
@@ -937,6 +1025,171 @@
 "relive": false,
 "konferenz": false,
 "anstoss": null
+},
+{
+"start": 1799771400,
+"dauer": 9000,
+"wettbewerb": "Bundesliga",
+"titel": "RB Leipzig - VfB Stuttgart",
+"sender": "Sky Sport Bundesliga",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1799775000
+},
+{
+"start": 1799780400,
+"dauer": 9000,
+"wettbewerb": "Bundesliga",
+"titel": "1. FC Köln - Borussia Dortmund",
+"sender": "Sky Sport Bundesliga",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1799782200
+},
+{
+"start": 1799780400,
+"dauer": 9000,
+"wettbewerb": "Bundesliga",
+"titel": "1. FSV Mainz 05 - TSG Hoffenheim",
+"sender": "Sky Sport Bundesliga",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1799782200
+},
+{
+"start": 1799780400,
+"dauer": 9000,
+"wettbewerb": "Bundesliga",
+"titel": "FC Augsburg - Borussia M'gladbach",
+"sender": "Sky Sport Bundesliga",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1799782200
+},
+{
+"start": 1799782200,
+"dauer": 0,
+"wettbewerb": "Bundesliga",
+"titel": "Dienstags-Konferenz | 16. Spieltag",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": true,
+"anstoss": 1799782200
+},
+{
+"start": 1799859600,
+"dauer": 9000,
+"wettbewerb": "Bundesliga",
+"titel": "SV Elversberg - Eintracht Frankfurt",
+"sender": "Sky Sport Bundesliga",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1799861400
+},
+{
+"start": 1800032400,
+"dauer": 9000,
+"wettbewerb": "2. Bundesliga",
+"titel": "Arminia Bielefeld - Hannover 96",
+"sender": "Sky Sport Bundesliga",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1800034200
+},
+{
+"start": 1800032400,
+"dauer": 9000,
+"wettbewerb": "2. Bundesliga",
+"titel": "SpVgg Greuther Fürth - Karlsruher SC",
+"sender": "Sky Sport Bundesliga",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1800034200
+},
+{
+"start": 1800099000,
+"dauer": 9000,
+"wettbewerb": "2. Bundesliga",
+"titel": "1. FC Magdeburg - 1. FC Heidenheim",
+"sender": "Sky Sport Bundesliga",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1800100800
+},
+{
+"start": 1800099000,
+"dauer": 9000,
+"wettbewerb": "2. Bundesliga",
+"titel": "Eintracht Braunschweig - FC St. Pauli",
+"sender": "Sky Sport Bundesliga",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1800100800
+},
+{
+"start": 1800099000,
+"dauer": 9000,
+"wettbewerb": "2. Bundesliga",
+"titel": "Holstein Kiel - VfL Bochum",
+"sender": "Sky Sport Bundesliga",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1800100800
+},
+{
+"start": 1800126000,
+"dauer": 10800,
+"wettbewerb": "2. Bundesliga",
+"titel": "Hertha BSC - 1. FC Nürnberg, tipico Topspiel der Woche",
+"sender": "Sky Sport Bundesliga",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1800127800
+},
+{
+"start": 1800187200,
+"dauer": 9000,
+"wettbewerb": "2. Bundesliga",
+"titel": "1. FC Kaiserslautern - Energie Cottbus",
+"sender": "Sky Sport Bundesliga",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1800189000
+},
+{
+"start": 1800187200,
+"dauer": 9000,
+"wettbewerb": "2. Bundesliga",
+"titel": "Dynamo Dresden - VfL Wolfsburg",
+"sender": "Sky Sport Bundesliga",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1800189000
+},
+{
+"start": 1800187200,
+"dauer": 9000,
+"wettbewerb": "2. Bundesliga",
+"titel": "VfL Osnabrück - SV Darmstadt 98",
+"sender": "Sky Sport Bundesliga",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1800189000
 }
 ],
 "bocholt": [
@@ -1519,8 +1772,8 @@
 "liga": "3. Liga"
 },
 {
-"start": 1801393200,
-"uhrzeit": false,
+"start": 1801245600,
+"uhrzeit": true,
 "heim": "TSG Hoffenheim II",
 "gast": "Fortuna Düsseldorf",
 "tore": null,
@@ -1529,8 +1782,8 @@
 "liga": "3. Liga"
 },
 {
-"start": 1801998000,
-"uhrzeit": false,
+"start": 1802014200,
+"uhrzeit": true,
 "heim": "VfB Stuttgart II",
 "gast": "Fortuna Düsseldorf",
 "tore": null,
@@ -1539,8 +1792,8 @@
 "liga": "3. Liga"
 },
 {
-"start": 1802602800,
-"uhrzeit": false,
+"start": 1802523600,
+"uhrzeit": true,
 "heim": "Fortuna Düsseldorf",
 "gast": "Fortuna Köln",
 "tore": null,
@@ -1549,8 +1802,8 @@
 "liga": "3. Liga"
 },
 {
-"start": 1803207600,
-"uhrzeit": false,
+"start": 1803060000,
+"uhrzeit": true,
 "heim": "MSV Duisburg",
 "gast": "Fortuna Düsseldorf",
 "tore": null,
