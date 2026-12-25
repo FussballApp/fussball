@@ -1,5 +1,5 @@
 {
-"stand": 1798110475,
+"stand": 1798196873,
 "quelle": "wowtv.de/live-sport; dazn.com (Programmkalender); Anstoss: openligadb.de, fixturedownload.com; Prime Video: Websuche; 1. FC Bocholt, Fortuna Duesseldorf: datencenter.dfb.de",
 "fehler": [],
 "spiele": [
@@ -829,6 +829,28 @@
 "anstoss": 1799436600
 },
 {
+"start": 1799438400,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "Elche - Getafe",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799499600,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "Atletico Madrid - Santander",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
 "start": 1799503200,
 "dauer": 0,
 "wettbewerb": "Serie A",
@@ -906,6 +928,17 @@
 "anstoss": 1799505000
 },
 {
+"start": 1799507700,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "A Coruna - Vallecano",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
 "start": 1799514000,
 "dauer": 0,
 "wettbewerb": "Serie A",
@@ -939,10 +972,32 @@
 "anstoss": null
 },
 {
+"start": 1799524800,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "Real Madrid - Levante",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
 "start": 1799580600,
 "dauer": 0,
 "wettbewerb": "Serie A",
 "titel": "Como - Lazio",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799586000,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "Alaves - Real Sociedad",
 "sender": "DAZN",
 "anbieter": "DAZN",
 "relive": false,
@@ -983,6 +1038,28 @@
 "anstoss": 1799591400
 },
 {
+"start": 1799594100,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "Valencia - Malaga",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799594100,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "Espanyol - Real Betis",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
 "start": 1799596800,
 "dauer": 0,
 "wettbewerb": "Bundesliga",
@@ -1005,6 +1082,17 @@
 "anstoss": null
 },
 {
+"start": 1799602200,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "Bilbao - Villarreal",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
 "start": 1799605800,
 "dauer": 7200,
 "wettbewerb": "Bundesliga",
@@ -1012,6 +1100,17 @@
 "sender": "Sky Sport Bundesliga 2",
 "anbieter": "WOW",
 "relive": true,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799611200,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "Osasuna - FC Barcelona",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
 "konferenz": false,
 "anstoss": null
 },
@@ -1031,6 +1130,17 @@
 "dauer": 0,
 "wettbewerb": "Serie A",
 "titel": "Udinese - Neapel",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799697600,
+"dauer": 0,
+"wettbewerb": "LaLiga",
+"titel": "FC Sevilla - Celta Vigo",
 "sender": "DAZN",
 "anbieter": "DAZN",
 "relive": false,
