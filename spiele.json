@@ -1,52 +1,8 @@
 {
-"stand": 1798801687,
+"stand": 1798888079,
 "quelle": "wowtv.de/live-sport; dazn.com (Programmkalender); Anstoss: openligadb.de, fixturedownload.com; Prime Video: Websuche; 1. FC Bocholt, Fortuna Duesseldorf: datencenter.dfb.de",
 "fehler": [],
 "spiele": [
-{
-"start": 1798806300,
-"dauer": 7500,
-"wettbewerb": "Englische Ligen",
-"titel": "FC Millwall - Wolverhampton Wanderers",
-"sender": "Sky Sport Premier League",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1798815300,
-"dauer": 7500,
-"wettbewerb": "Englische Ligen",
-"titel": "AFC Wrexham - Bolton Wanderers",
-"sender": "Sky Sport Premier League",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1798824300,
-"dauer": 7500,
-"wettbewerb": "Englische Ligen",
-"titel": "FC Burnley - Sheffield United",
-"sender": "Sky Sport Premier League",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": null
-},
-{
-"start": 1798833000,
-"dauer": 7800,
-"wettbewerb": "Premier League",
-"titel": "Leeds United - FC Everton",
-"sender": "Sky Sport Premier League",
-"anbieter": "WOW",
-"relive": false,
-"konferenz": false,
-"anstoss": 1798833600
-},
 {
 "start": 1798889400,
 "dauer": 0,
@@ -785,6 +741,39 @@
 "anstoss": 1799436600
 },
 {
+"start": 1799436600,
+"dauer": 0,
+"wettbewerb": "FA Cup",
+"titel": "Wolverhampton - Everton",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799436600,
+"dauer": 0,
+"wettbewerb": "FA Cup",
+"titel": "Southampton - Millwall",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
+"start": 1799437500,
+"dauer": 0,
+"wettbewerb": "FA Cup",
+"titel": "Bradford - Arsenal",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
+},
+{
 "start": 1799438400,
 "dauer": 0,
 "wettbewerb": "LaLiga",
@@ -1467,6 +1456,17 @@
 "anstoss": 1800111600
 },
 {
+"start": 1800111000,
+"dauer": 7800,
+"wettbewerb": "Premier League",
+"titel": "Manchester City - Nottingham Forest",
+"sender": "Sky Sport Premier League",
+"anbieter": "WOW",
+"relive": false,
+"konferenz": false,
+"anstoss": 1800111600
+},
+{
 "start": 1800116100,
 "dauer": 0,
 "wettbewerb": "Ligue 1",
@@ -1883,6 +1883,17 @@
 "relive": false,
 "konferenz": false,
 "anstoss": 1800639000
+},
+{
+"start": 1800639000,
+"dauer": 0,
+"wettbewerb": "Frauen-Bundesliga",
+"titel": "1. FSV Mainz 05 - FC Bayern München",
+"sender": "DAZN",
+"anbieter": "DAZN",
+"relive": false,
+"konferenz": false,
+"anstoss": null
 },
 {
 "start": 1800703800,
